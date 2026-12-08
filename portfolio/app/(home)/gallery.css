@@ -1,0 +1,486 @@
+/* Gallery page. Builds on the tokens and shared pieces in portfolio.css. */
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.gallery-hero {
+  padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 72px);
+}
+.gallery-hero > * {
+  animation: pf-rise 0.9s var(--pf-ease) both;
+}
+.gallery-hero > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.gallery-hero > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.gallery-hero > :nth-child(4) {
+  animation-delay: 0.16s;
+}
+.gallery-hero > :nth-child(5) {
+  animation-delay: 0.24s;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--pf-subtle);
+  transition: color 0.2s;
+}
+.back-link:hover {
+  color: var(--pf-accent-ink);
+}
+.back-link svg {
+  transition: transform 0.3s var(--pf-ease);
+}
+.back-link:hover svg {
+  transform: translateX(-4px);
+}
+.gallery-hero h1 {
+  font-size: clamp(44px, 7.5vw, 108px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  max-width: 14ch;
+}
+.gallery-hero h1 > span {
+  color: var(--pf-accent-ink);
+}
+.gallery-intro {
+  margin-top: 24px;
+  max-width: 52ch;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.8;
+  color: var(--pf-subtle);
+}
+
+/* The route: a transit line with one stop per trip, the last one still ahead. */
+.route {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(76px, 1fr);
+  max-width: 720px;
+  margin-top: 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.route li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 24px 12px 4px 0;
+}
+.route li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pf-accent-ink);
+}
+.route li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px solid var(--pf-line);
+}
+.route li:nth-last-child(2)::after {
+  border-top-style: dashed;
+  border-color: var(--pf-accent-ink);
+}
+.route b {
+  font-family: var(--app-font-mono);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.route span {
+  font-size: 13px;
+}
+.route small {
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-subtle);
+}
+.route .is-next::before {
+  background: var(--pf-paper);
+  border: 2px solid var(--pf-accent-ink);
+  box-sizing: border-box;
+}
+.route .is-next b {
+  color: var(--pf-subtle);
+}
+.route .is-next small {
+  color: var(--pf-accent-ink);
+}
+
+/* ── Contact sheet ──────────────────────────────────────────────────────── */
+.sheet-section {
+  border-top: 1px solid var(--pf-line);
+  padding: clamp(28px, 4vw, 44px) 0 clamp(48px, 6vw, 80px);
+}
+.sheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.sheet-count {
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-subtle);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 36px 20px;
+}
+.frame {
+  animation: pf-rise 0.6s var(--pf-ease) both;
+}
+.frame button {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+}
+.frame-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pf-radius-panel);
+  overflow: hidden;
+  isolation: isolate;
+  transition: translate 0.5s var(--pf-ease);
+}
+.frame button:is(:hover, :focus-visible) .frame-photo {
+  translate: 0 -4px;
+}
+.frame button:is(:hover, :focus-visible) .artwork {
+  transform: scale(1.05);
+}
+.frame-caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.frame-caption i {
+  grid-row: span 2;
+  padding-top: 3px;
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  font-style: normal;
+  color: var(--pf-accent-ink);
+}
+.frame-caption strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.frame-caption small {
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--pf-subtle);
+}
+
+/* Locked frames show only a blurred placeholder. */
+.is-locked .artwork {
+  filter: blur(14px) saturate(0.6) brightness(0.85);
+  transform: scale(1.2);
+}
+.frame.is-locked button:is(:hover, :focus-visible) .artwork {
+  filter: blur(10px) saturate(0.8);
+  transform: scale(1.22);
+}
+.frame-lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 50%;
+  background: rgb(14 16 11 / 0.45);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.frame button:hover .frame-lock {
+  background: var(--pf-accent);
+  color: var(--pf-accent-contrast);
+}
+
+/* A quiet line instead of a banner. */
+.private-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 0 64px;
+  border-top: 1px dashed var(--pf-line);
+  font-size: 14px;
+  color: var(--pf-subtle);
+}
+.private-note button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--pf-accent-ink);
+  font-weight: 500;
+}
+.private-note button svg {
+  transition: transform 0.3s var(--pf-ease);
+}
+.private-note button:hover svg {
+  transform: translateX(4px);
+}
+
+/* ── Dialogs ────────────────────────────────────────────────────────────── */
+.pf-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  color: var(--pf-ink);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+.pf-dialog::backdrop {
+  background: rgb(10 12 8 / 0.72);
+  backdrop-filter: blur(8px);
+}
+.pf-dialog[open] {
+  animation: pf-fade-scale 0.45s var(--pf-ease) both;
+}
+.pf-dialog :is(a, button, input):focus-visible {
+  outline: 2px solid var(--pf-accent-ink);
+  outline-offset: 3px;
+}
+/* Zero specificity so styled buttons keep their fill. */
+:where(.pf-dialog button) {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+}
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.dialog-close:hover {
+  background: var(--pf-panel);
+}
+.dialog-card {
+  position: relative;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 32px;
+  border: 1px solid var(--pf-line);
+  border-radius: 20px;
+  background: var(--pf-paper);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+}
+.dialog-lock {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 16px;
+  color: var(--pf-accent-ink);
+}
+.dialog-card h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.dialog-subject {
+  margin-top: 4px;
+  font-family: var(--app-font-mono);
+  font-size: 12px;
+  color: var(--pf-accent-ink);
+}
+.dialog-body {
+  margin: 12px 0 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--pf-subtle);
+}
+.code-entry {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--pf-line);
+  font-size: 13px;
+  color: var(--pf-subtle);
+}
+.code-entry > div {
+  display: flex;
+  gap: 8px;
+}
+.code-entry input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius-control);
+  background: var(--pf-panel);
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 15px;
+}
+.code-entry input:focus {
+  border-color: var(--pf-accent-ink);
+  outline: none;
+}
+.code-entry button {
+  padding: 0 16px;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius-control);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.code-entry button:hover {
+  background: var(--pf-panel);
+}
+.code-status {
+  min-height: 1.4em;
+  font-size: 12px;
+}
+.code-wrong {
+  color: var(--pf-signal-testing);
+}
+.code-ok {
+  color: var(--pf-signal-live);
+}
+
+/* Lightbox */
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: #f1f2e9;
+}
+.lightbox:not([open]) {
+  display: none;
+}
+.lightbox figure {
+  display: grid;
+  gap: 14px;
+  animation: pf-fade-scale 0.5s var(--pf-ease) both;
+}
+.lightbox-photo {
+  position: relative;
+  width: min(1000px, 86vw);
+  aspect-ratio: 3 / 2;
+  max-height: 74dvh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0e100b;
+}
+.lightbox-photo img {
+  object-fit: contain;
+}
+.lightbox figcaption {
+  display: grid;
+  gap: 4px;
+}
+.lightbox figcaption strong {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.lightbox figcaption small {
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+.lightbox .dialog-close,
+.lightbox-nav {
+  position: fixed;
+  background: rgb(255 255 255 / 0.08);
+}
+.lightbox .dialog-close {
+  top: 18px;
+  right: 18px;
+}
+.lightbox .dialog-close:hover,
+.lightbox-nav:hover {
+  background: var(--pf-accent);
+  color: var(--pf-accent-contrast);
+}
+.lightbox-nav {
+  top: 50%;
+  translate: 0 -50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.lightbox-nav.prev {
+  left: 18px;
+}
+.lightbox-nav.next {
+  right: 18px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .frame-caption {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frame-caption i {
+    grid-row: auto;
+  }
+  .frame-caption strong {
+    font-size: 14px;
+  }
+  .lightbox-photo {
+    width: 94vw;
+  }
+  .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+    translate: none;
+  }
+  .dialog-card {
+    padding: 26px 22px;
+  }
+}

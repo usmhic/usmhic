@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -9,17 +10,25 @@ import {
   Github,
   Linkedin,
   Mail,
-  Moon,
-  Plus,
-  Sun,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language";
-import { useTheme } from "@/lib/theme";
+import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { galleryCopy, journey } from "@/content/gallery";
+import { Artwork } from "@/components/portfolio/Artwork";
+import {
+  PortfolioFooter,
+  PortfolioNav,
+  SkipLink,
+} from "@/components/portfolio/Chrome";
+import { projectImages } from "@/content/site";
 import "./portfolio.css";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const showcase = ["FreeSolo", "Kubeuron", "Skadoosh"];
+
 export default function Home() {
-  const { language, content, toggleLanguage } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
+  const { language, content } = useLanguage();
+  const gallery = galleryCopy[language];
   const [filter, setFilter] = useState("all");
   const [copyState, setCopyState] = useState("idle");
   const fr = language === "fr";
@@ -49,44 +58,8 @@ export default function Home() {
   }
   return (
     <div className="portfolio" id="top">
-      <a className="skip-link" href="#main">
-        {fr ? "Aller au contenu" : "Skip to content"}
-      </a>
-      <header className="portfolio-nav">
-        <a className="wordmark" href="#top" aria-label="Oussama Hichou — home">
-          oh<span>.</span>
-        </a>
-        <nav aria-label={fr ? "Navigation principale" : "Main navigation"}>
-          <a href="#projects">
-            {content.nav.work}
-            <span>{String(allProjects.length).padStart(2, "0")}</span>
-          </a>
-          <a href="#about">{content.nav.about}</a>
-          <a href="#contact">
-            {content.nav.contact}
-            <ArrowUpRight size={14} />
-          </a>
-        </nav>
-        <div className="nav-settings">
-          <button
-            onClick={toggleLanguage}
-            aria-label={content.nav.switchToLanguage}
-          >
-            {fr ? "EN" : "FR"}
-          </button>
-          <button
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark"
-                ? content.nav.switchToLight
-                : content.nav.switchToDark
-            }
-            suppressHydrationWarning
-          >
-            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-        </div>
-      </header>
+      <SkipLink />
+      <PortfolioNav />
       <main id="main">
         <section className="business-card" aria-labelledby="intro-title">
           <div className="card-topline">
@@ -145,22 +118,27 @@ export default function Home() {
               </div>
             </div>
             <a
-              className="orbit-art"
+              className="orbit-art hero-showcase"
               href="#projects"
               aria-label={content.hero.cta}
             >
               <div className="orbit-grid" />
-              <div className="orbital-sphere">
-                {Array.from({ length: 12 }, (_, i) => (
-                  <span key={i} style={{ transform: `rotate(${i * 15}deg)` }} />
+              <div className="showcase-stack" aria-hidden="true">
+                {showcase.map((name) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- static export
+                  <img
+                    key={name}
+                    src={basePath + projectImages[name].src}
+                    alt=""
+                  />
                 ))}
-                <b>✳</b>
               </div>
               <span className="art-coordinate">
-                OH—001 / {fr ? "TOUJOURS CURIEUX" : "ALWAYS CURIOUS"}
+                OH—{String(allProjects.length).padStart(3, "0")} /{" "}
+                {fr ? "TOUJOURS CURIEUX" : "ALWAYS CURIOUS"}
               </span>
               <span className="art-caption">
-                {fr ? "Une idée prend forme." : "Something good takes shape."}
+                {fr ? "Voir les projets" : "See what I’ve shipped"}
                 <ArrowUpRight size={17} />
               </span>
             </a>
@@ -182,7 +160,7 @@ export default function Home() {
           id="projects"
           aria-labelledby="work-title"
         >
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="eyebrow">01 / {fr ? "LES PROJETS" : "THE WORK"}</p>
               <h2 id="work-title">
@@ -229,57 +207,15 @@ export default function Home() {
               {fr ? "PROJETS" : "PROJECTS"}
             </span>
           </div>
-          <div className="project-list">
-            {projects.map((project) => (
-              <details className="project-row" key={project.name}>
-                <summary>
-                  <span className="project-symbol" aria-hidden="true">
-                    {project.name.slice(0, 1)}
-                    <span>↗</span>
-                  </span>
-                  <span className="project-name">
-                    {project.name}
-                    <small>{project.tags.slice(0, 3).join(" / ")}</small>
-                  </span>
-                  <span className={`project-status status-${project.status}`}>
-                    <i />
-                    {content.projects.statusLabels[project.status]}
-                  </span>
-                  <Plus className="expand-icon" size={22} />
-                </summary>
-                <div className="project-detail">
-                  <p>{project.description}</p>
-                  <div className="project-tags">
-                    {project.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className="project-destinations">
-                    {project.links.map((link) =>
-                      link.comingSoon ? (
-                        <span key={link.kind} className="coming-soon">
-                          {link.label} · {content.projects.comingSoonLabel}
-                        </span>
-                      ) : (
-                        <a
-                          key={link.kind}
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {link.label}
-                          <ArrowUpRight size={15} />
-                        </a>
-                      ),
-                    )}
-                    {project.links.length === 0 && (
-                      <span className="coming-soon">
-                        {content.projects.comingSoonLabel}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </details>
+          <div className="project-grid" key={filter}>
+            {projects.map((project, i) => (
+              <ProjectCard
+                key={project.name}
+                project={project}
+                index={i}
+                statusLabel={content.projects.statusLabels[project.status]}
+                comingSoonLabel={content.projects.comingSoonLabel}
+              />
             ))}
           </div>
           <a
@@ -298,6 +234,7 @@ export default function Home() {
           className="about-section"
           id="about"
           aria-labelledby="about-title"
+          data-reveal
         >
           <div>
             <p className="eyebrow">02 / {fr ? "LA PERSONNE" : "THE PERSON"}</p>
@@ -338,12 +275,53 @@ export default function Home() {
           </div>
         </section>
         <section
+          className="gallery-teaser"
+          id="gallery"
+          aria-labelledby="teaser-title"
+          data-reveal
+        >
+          <div className="teaser-copy">
+            <p className="eyebrow">03 / {gallery.teaserEyebrow}</p>
+            <h2 id="teaser-title">
+              {gallery.teaserTitle}
+              <span>.</span>
+            </h2>
+            <p>{gallery.teaserBody}</p>
+            <Link className="pill-button" href="/gallery">
+              {gallery.teaserCta}
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <Link
+            className="postcard-stack"
+            href="/gallery"
+            aria-label={gallery.teaserCta}
+          >
+            {journey
+              .filter((stop) => !stop.locked)
+              .slice(0, 3)
+              .map((stop) => (
+              <span className="stack-card" key={stop.id}>
+                <Artwork
+                  art={stop.art}
+                  src={stop.src}
+                  alt=""
+                  hidden={stop.locked}
+                />
+                <span className="stack-stamp">{stop.code}</span>
+                <span className="stack-city">{stop.city}</span>
+              </span>
+            ))}
+          </Link>
+        </section>
+        <section
           className="contact-section"
           id="contact"
           aria-labelledby="contact-title"
+          data-reveal
         >
           <p className="eyebrow">
-            03 / {fr ? "ET MAINTENANT ?" : "WHAT’S NEXT?"}
+            04 / {fr ? "ET MAINTENANT ?" : "WHAT’S NEXT?"}
           </p>
           <div className="contact-heading">
             <h2 id="contact-title">
@@ -396,16 +374,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="portfolio-footer">
-        <a className="wordmark" href="#top">
-          oh<span>.</span>
-        </a>
-        <span>© {new Date().getFullYear()} Oussama Hichou</span>
-        <a href="#top">
-          {fr ? "Tout en haut" : "Back to top"}
-          <ArrowUpRight size={15} />
-        </a>
-      </footer>
+      <PortfolioFooter />
     </div>
   );
 }

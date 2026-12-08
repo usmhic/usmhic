@@ -4,6 +4,7 @@ const withMDX = createMDX();
 
 const isGithubPages = process.env.GITHUB_PAGES_BASE_PATH === "true";
 const repo = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
+const basePath = isGithubPages ? `/${repo}` : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -21,8 +22,13 @@ const nextConfig = {
   trailingSlash: true,
 
   // Automatically configure GitHub Pages
-  basePath: isGithubPages ? `/${repo}` : "",
+  basePath,
   assetPrefix: isGithubPages ? `/${repo}/` : undefined,
+
+  // Lets plain <img> tags (gallery photos) resolve under the base path
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
 
   // Better build reliability
   poweredByHeader: false,

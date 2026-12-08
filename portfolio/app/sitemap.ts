@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: siteUrl === siteOrigins[0] ? 1 : 0.6,
     },
     {
+      url: new URL('/gallery/', siteUrl).toString(),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    },
+    {
       url: new URL('/llms-full.txt', siteUrl).toString(),
       lastModified: now,
       changeFrequency: 'monthly' as const,

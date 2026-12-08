@@ -69,6 +69,33 @@ export type SiteContent = {
   };
 };
 
+/**
+ * Real project visuals in `public/projects/`, keyed by project name.
+ * `screen`: a UI screenshot shown in a browser frame.
+ * `diagram`: an illustration shown whole on its own background.
+ * `icon`: an app icon centred on its brand colour.
+ */
+export type ProjectImage = {
+  src: string;
+  fit: 'screen' | 'diagram' | 'icon';
+  /** Background behind diagrams and icons. */
+  tint: string;
+};
+
+const qudoImage: ProjectImage = { src: '/projects/qudo.webp', fit: 'icon', tint: '#f6f3ec' };
+
+export const projectImages: Record<string, ProjectImage> = {
+  APIKee: { src: '/projects/apikee.webp', fit: 'diagram', tint: '#ffffff' },
+  Skadoosh: { src: '/projects/skadoosh.webp', fit: 'screen', tint: '#fbf8f1' },
+  Expenn: { src: '/projects/expenn.webp', fit: 'screen', tint: '#f3f5fb' },
+  FreeSolo: { src: '/projects/freesolo.webp', fit: 'screen', tint: '#f3f6f4' },
+  localm: { src: '/projects/localm.webp', fit: 'diagram', tint: '#f8f4ef' },
+  Kubeuron: { src: '/projects/kubeuron.webp', fit: 'screen', tint: '#0f1115' },
+  QudoInk: qudoImage,
+  Qudo: qudoImage,
+  Avycenna: { src: '/projects/avycenna.webp', fit: 'icon', tint: '#07120c' },
+};
+
 const tags = {
   apikee: ['Next.js', 'tRPC', 'Prisma', 'PostgreSQL', 'MinIO', 'Docker'],
   skadoosh: ['Next.js', 'Expo', 'Prisma', 'PostgreSQL', 'tRPC'],
@@ -200,7 +227,7 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           name: 'QudoInk',
           description:
-            'Digital Busines Card: One clean card. One obvious next step — book, call, or message. Share a link or QR. No app for them. No clutter for you.',
+            'Digital business card: One clean card. One obvious next step — book, call, or message. Share a link or QR. No app for them. No clutter for you.',
           tags: tags.kubeuron,
           status: 'live',
           progress: 100,
@@ -362,22 +389,22 @@ export const siteContent: Record<Language, SiteContent> = {
       ],
       proprietary: [
         {
-          name: 'Qudo',
+          name: 'Kubeuron',
           description:
             "Plateforme de gestion des avis propulsée par l'IA qui aide les petites entreprises à répondre automatiquement aux avis clients et à surveiller leur réputation en ligne.",
-          tags: tags.qudo,
+          tags: tags.kubeuron,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Site web', url: 'https://kubeuron.com', kind: 'website' }],
+        },
+        {
+          name: 'QudoInk',
+          description:
+            "Carte de visite numérique : une carte claire, une prochaine étape évidente — réserver, appeler ou écrire. Partagez un lien ou un QR code. Aucune app pour eux, aucun encombrement pour vous.",
+          tags: tags.kubeuron,
           status: 'live',
           progress: 100,
           links: [{ label: 'Site web', url: 'https://qudo.ink', kind: 'website' }],
-        },
-        {
-          name: 'Kubeuron',
-          description:
-            "Plateforme développeur qui relie la gestion de projets techniques et les workflows d'ingénierie logicielle, avec le business et la technologie réunis au même endroit.",
-          tags: tags.kubeuron,
-          status: 'building',
-          progress: 36,
-          links: [],
         },
         {
           name: 'Avycenna',
