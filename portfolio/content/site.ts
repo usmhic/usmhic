@@ -91,20 +91,24 @@ export const projectImages: Record<string, ProjectImage> = {
   FreeSolo: { src: '/projects/freesolo.webp', fit: 'screen', tint: '#f3f6f4' },
   localm: { src: '/projects/localm.webp', fit: 'diagram', tint: '#f8f4ef' },
   Kubeuron: { src: '/projects/kubeuron.webp', fit: 'screen', tint: '#0f1115' },
-  QudoInk: qudoImage,
-  Qudo: qudoImage,
+  'Qudo Ink': qudoImage,
   Avycenna: { src: '/projects/avycenna.webp', fit: 'icon', tint: '#07120c' },
 };
 
 const tags = {
   apikee: ['Next.js', 'tRPC', 'Prisma', 'PostgreSQL', 'MinIO', 'Docker'],
-  skadoosh: ['Next.js', 'Expo', 'Prisma', 'PostgreSQL', 'tRPC'],
+  skadoosh: ['Gaming', 'Next.js', 'Expo', 'PostgreSQL'],
   expenn: ['Next.js', '.NET', 'PostgreSQL', 'Expo'],
   freesolo: ['Next.js', 'Java Spring Boot', 'PostgreSQL', 'Expo'],
   localm: ['Go', 'OpenAI API', 'Local AI', 'Docker'],
   kubeuron: ['AI', 'Next.js', 'PostgreSQL'],
-  qudo: ['Platform', 'Kubernetes', 'Next.js'],
-  avycenna: ['Healthcare', 'Telemedicine', 'React Native'],
+  qudo: ['AI', 'Marketing', 'Planning', 'SaaS'],
+  avycenna: ['Healthcare', 'Wearables', 'ECG', 'Health data'],
+  osasCloud: ['Cloud', 'Containers', 'Developer platform', 'Infrastructure'],
+  moulballon: ['Football', 'Go', 'SvelteKit', 'PostgreSQL'],
+  maalem: ['Local services', 'Django', 'SvelteKit', 'PostgreSQL'],
+  lbeldi: ['Cooperatives', 'Marketplace', 'Web', 'Mobile'],
+  ecg: ['ECG', 'Machine learning', 'Research'],
 };
 
 export const siteContent: Record<Language, SiteContent> = {
@@ -149,8 +153,7 @@ export const siteContent: Record<Language, SiteContent> = {
         },
         {
           name: 'Skadoosh',
-          description:
-            'Creative social platform where users publish articles, projects, galleries, and portfolios with native digital currency for creator support.',
+          description: 'A gaming platform for players and communities.',
           tags: tags.skadoosh,
           status: 'testing',
           progress: 78,
@@ -161,25 +164,6 @@ export const siteContent: Record<Language, SiteContent> = {
             {
               label: 'Play Store',
               url: 'https://play.google.com/store/search?q=Skadoosh&c=apps',
-              kind: 'play-store',
-              comingSoon: true,
-            },
-          ],
-        },
-        {
-          name: 'Expenn',
-          description:
-            'Enterprise expense management for individuals, organizations, and business travelers. Travel plans, receipt scanning, and budget approvals.',
-          tags: tags.expenn,
-          status: 'building',
-          progress: 55,
-          links: [
-            { label: 'Website', url: 'https://expenn.osas.cloud', kind: 'website' },
-            { label: 'Source', url: 'https://github.com/usmhic/expenn', kind: 'source' },
-            { label: 'App Store', url: 'https://apps.apple.com/us/search?term=Expenn', kind: 'app-store' },
-            {
-              label: 'Play Store',
-              url: 'https://play.google.com/store/search?q=Expenn&c=apps',
               kind: 'play-store',
               comingSoon: true,
             },
@@ -213,6 +197,57 @@ export const siteContent: Record<Language, SiteContent> = {
           progress: 100,
           links: [{ label: 'Source', url: 'https://github.com/usmhic/localm', kind: 'source' }],
         },
+        {
+          name: 'Moul Ballon',
+          description: 'Find pickup football games, book pitches, and play with your crew.',
+          tags: tags.moulballon,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Source', url: 'https://github.com/usmhic/moulballon', kind: 'source' }],
+        },
+        {
+          name: 'Maalem',
+          description: 'A marketplace to find, book, and pay local service professionals.',
+          tags: tags.maalem,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Source', url: 'https://github.com/usmhic/maalem', kind: 'source' }],
+        },
+        {
+          name: 'Lbeldi',
+          description: 'A marketplace helping Moroccan cooperatives share their stories and sell products.',
+          tags: tags.lbeldi,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Source', url: 'https://github.com/usmhic/lbeldi', kind: 'source' }],
+        },
+        {
+          name: 'ECG-KAN',
+          description:
+            'One-class ECG biometric verification using wavelet features and a compact Kolmogorov–Arnold autoencoder.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Source', url: 'https://github.com/usmhic/ecg-kan', kind: 'source' }],
+        },
+        {
+          name: 'ECG Classification',
+          description: 'ECG classification research using machine learning.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [
+            { label: 'Source', url: 'https://github.com/usmhic/ecg-classification', kind: 'source' },
+          ],
+        },
+        {
+          name: 'ECG-Thyroid',
+          description: 'Research exploring ECG signals and machine learning for thyroid-related analysis.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Source', url: 'https://github.com/usmhic/ecg-thyroid', kind: 'source' }],
+        },
       ],
       proprietary: [
         {
@@ -225,10 +260,10 @@ export const siteContent: Record<Language, SiteContent> = {
           links: [{ label: 'Website', url: 'https://kubeuron.com', kind: 'website' }],
         },
         {
-          name: 'QudoInk',
+          name: 'Qudo Ink',
           description:
-            'Digital business card: One clean card. One obvious next step — book, call, or message. Share a link or QR. No app for them. No clutter for you.',
-          tags: tags.kubeuron,
+            'An AI-powered planning and marketing workspace that helps small teams take a product from research to a 90-day rollout.',
+          tags: tags.qudo,
           status: 'live',
           progress: 100,
           links: [{ label: 'Website', url: 'https://qudo.ink', kind: 'website' }],
@@ -236,19 +271,27 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           name: 'Avycenna',
           description:
-            'Digital healthcare platform connecting patients with healthcare professionals, supporting telemedicine, wearables, and modern digital health.',
+            'Your health between appointments: wearable and ECG data in one timeline, shared with clinicians only when you choose.',
           tags: tags.avycenna,
           status: 'building',
           progress: 42,
-          links: [
-            { label: 'App Store', url: 'https://apps.apple.com/us/search?term=Avycenna', kind: 'app-store' },
-            {
-              label: 'Play Store',
-              url: 'https://play.google.com/store/search?q=Avycenna&c=apps',
-              kind: 'play-store',
-              comingSoon: true,
-            },
-          ],
+          links: [{ label: 'Website', url: 'https://avycenna.osas.cloud', kind: 'website' }],
+        },
+        {
+          name: 'Expenn',
+          description: 'Predictive financial analysis for people and teams.',
+          tags: tags.expenn,
+          status: 'building',
+          progress: 55,
+          links: [{ label: 'Website', url: 'https://expenn.osas.cloud', kind: 'website' }],
+        },
+        {
+          name: 'Osas Cloud',
+          description: 'A developer platform for running applications on servers you control.',
+          tags: tags.osasCloud,
+          status: 'building',
+          progress: 60,
+          links: [{ label: 'Website', url: 'https://osas.cloud', kind: 'website' }],
         },
       ],
     },
@@ -323,7 +366,7 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           name: 'Skadoosh',
           description:
-            "Plateforme sociale créative où les utilisateurs publient articles, projets, galeries et portfolios, avec une monnaie numérique native pour soutenir les créateurs.",
+            'Une plateforme de jeux pour les joueurs et les communautés.',
           tags: tags.skadoosh,
           status: 'testing',
           progress: 78,
@@ -334,25 +377,6 @@ export const siteContent: Record<Language, SiteContent> = {
             {
               label: 'Play Store',
               url: 'https://play.google.com/store/search?q=Skadoosh&c=apps',
-              kind: 'play-store',
-              comingSoon: true,
-            },
-          ],
-        },
-        {
-          name: 'Expenn',
-          description:
-            "Gestion des dépenses en entreprise pour particuliers, organisations et voyageurs d'affaires. Plans de voyage, numérisation des reçus et validations budgétaires.",
-          tags: tags.expenn,
-          status: 'building',
-          progress: 55,
-          links: [
-            { label: 'Site web', url: 'https://expenn.osas.cloud', kind: 'website' },
-            { label: 'Code source', url: 'https://github.com/usmhic/expenn', kind: 'source' },
-            { label: 'App Store', url: 'https://apps.apple.com/us/search?term=Expenn', kind: 'app-store' },
-            {
-              label: 'Play Store',
-              url: 'https://play.google.com/store/search?q=Expenn&c=apps',
               kind: 'play-store',
               comingSoon: true,
             },
@@ -386,6 +410,57 @@ export const siteContent: Record<Language, SiteContent> = {
           progress: 100,
           links: [{ label: 'Code source', url: 'https://github.com/usmhic/localm', kind: 'source' }],
         },
+        {
+          name: 'Moul Ballon',
+          description: 'Trouver des matchs de foot, réserver un terrain et jouer avec son équipe.',
+          tags: tags.moulballon,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Code source', url: 'https://github.com/usmhic/moulballon', kind: 'source' }],
+        },
+        {
+          name: 'Maalem',
+          description: 'Une marketplace pour trouver, réserver et payer des professionnels locaux.',
+          tags: tags.maalem,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Code source', url: 'https://github.com/usmhic/maalem', kind: 'source' }],
+        },
+        {
+          name: 'Lbeldi',
+          description: 'Une marketplace qui aide les coopératives marocaines à raconter leur histoire et vendre leurs produits.',
+          tags: tags.lbeldi,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Code source', url: 'https://github.com/usmhic/lbeldi', kind: 'source' }],
+        },
+        {
+          name: 'ECG-KAN',
+          description:
+            'Vérification biométrique ECG à classe unique avec des ondelettes et un autoencodeur compact de Kolmogorov–Arnold.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Code source', url: 'https://github.com/usmhic/ecg-kan', kind: 'source' }],
+        },
+        {
+          name: 'ECG Classification',
+          description: 'Recherche sur la classification des ECG par apprentissage automatique.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [
+            { label: 'Code source', url: 'https://github.com/usmhic/ecg-classification', kind: 'source' },
+          ],
+        },
+        {
+          name: 'ECG-Thyroid',
+          description: 'Recherche explorant les signaux ECG et l’apprentissage automatique liés à la thyroïde.',
+          tags: tags.ecg,
+          status: 'live',
+          progress: 100,
+          links: [{ label: 'Code source', url: 'https://github.com/usmhic/ecg-thyroid', kind: 'source' }],
+        },
       ],
       proprietary: [
         {
@@ -398,10 +473,10 @@ export const siteContent: Record<Language, SiteContent> = {
           links: [{ label: 'Site web', url: 'https://kubeuron.com', kind: 'website' }],
         },
         {
-          name: 'QudoInk',
+          name: 'Qudo Ink',
           description:
-            "Carte de visite numérique : une carte claire, une prochaine étape évidente — réserver, appeler ou écrire. Partagez un lien ou un QR code. Aucune app pour eux, aucun encombrement pour vous.",
-          tags: tags.kubeuron,
+            'Un espace de planification et de marketing propulsé par l’IA, qui aide les petites équipes à passer de la recherche au lancement en 90 jours.',
+          tags: tags.qudo,
           status: 'live',
           progress: 100,
           links: [{ label: 'Site web', url: 'https://qudo.ink', kind: 'website' }],
@@ -409,19 +484,27 @@ export const siteContent: Record<Language, SiteContent> = {
         {
           name: 'Avycenna',
           description:
-            'Plateforme de santé numérique reliant patients et professionnels de santé, avec télémédecine, objets connectés et outils de santé moderne.',
+            'Votre santé entre deux rendez-vous : les données des objets connectés et ECG réunies dans une chronologie, partagée avec les cliniciens selon votre choix.',
           tags: tags.avycenna,
           status: 'building',
           progress: 42,
-          links: [
-            { label: 'App Store', url: 'https://apps.apple.com/us/search?term=Avycenna', kind: 'app-store' },
-            {
-              label: 'Play Store',
-              url: 'https://play.google.com/store/search?q=Avycenna&c=apps',
-              kind: 'play-store',
-              comingSoon: true,
-            },
-          ],
+          links: [{ label: 'Site web', url: 'https://avycenna.osas.cloud', kind: 'website' }],
+        },
+        {
+          name: 'Expenn',
+          description: 'Analyse financière prédictive pour les particuliers et les équipes.',
+          tags: tags.expenn,
+          status: 'building',
+          progress: 55,
+          links: [{ label: 'Site web', url: 'https://expenn.osas.cloud', kind: 'website' }],
+        },
+        {
+          name: 'Osas Cloud',
+          description: 'Une plateforme développeur pour exécuter des applications sur vos propres serveurs.',
+          tags: tags.osasCloud,
+          status: 'building',
+          progress: 60,
+          links: [{ label: 'Site web', url: 'https://osas.cloud', kind: 'website' }],
         },
       ],
     },
