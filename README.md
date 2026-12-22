@@ -1,6 +1,6 @@
 # Hi, I'm Oussama 👋
 
-I'm a software engineer and tech lead, driven by solving complex problems and turning ideas into practical, well-engineered products.
+I’m a tech lead, problem solver, and someone who gets way too excited about turning messy problems into simple products.
 
 My work spans open-source software, developer tools, and scalable systems across web, mobile, cloud infrastructure, and AI. I enjoy working at the intersection of engineering, product thinking, and problem-solving, from shaping ideas and architecture to building and shipping solutions.
 
