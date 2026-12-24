@@ -194,8 +194,8 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
                   decoding="async"
                 />
               ) : (
-                <p className="mention-cover" aria-hidden="true">
-                  {mention.source}
+                <p className="mention-cover" lang="en" dir="ltr">
+                  {mention.quote ?? mention.source}
                 </p>
               )}
               <p className="mention-kind">

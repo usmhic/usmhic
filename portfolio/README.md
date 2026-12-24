@@ -64,7 +64,7 @@ Where the current pictures come from:
   picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
 - **Mentions** (news, talks, posts): add an entry to `mentions` in `content/gallery.ts`.
   Open the link first and check that it is about the right person. Save a picture as
-  `public/mentions/<image>.webp` (1200 × 750); without one the page's name is the cover.
+  `public/mentions/<image>.webp` (1200 × 750); without one, `quote` or the page's name is the cover.
 - **Accounts:** set the `url` in `content/site.ts`. An account without
   a `url` is not shown. It is also added to the structured data.
 

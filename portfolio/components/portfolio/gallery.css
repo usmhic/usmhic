@@ -124,18 +124,18 @@
 /* A page without a picture gets a plain cover with its name. */
 .mention-cover {
   display: grid;
-  place-items: center;
+  align-items: end;
   aspect-ratio: 1200 / 750;
-  padding: 24px;
+  padding: clamp(20px, 3vw, 40px);
   border-radius: 14px;
   background: var(--pf-other);
   color: #101114;
-  font-size: clamp(2rem, 4.6vw, 4.4rem);
-  font-stretch: 115%;
-  font-weight: 780;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-align: center;
+  font-size: clamp(1.6rem, 3.3vw, 3.2rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-align: left;
 }
 .mention-kind {
   display: flex;
