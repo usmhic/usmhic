@@ -6,8 +6,6 @@ My work spans open-source software, developer tools, and scalable systems across
 
 Alongside software engineering, I explore biomedical signal processing and machine learning through applied research.
 
-[Portfolio](https://oussama.hichou.me)
-
 ## Open source 🛠️
 
 | Project | Description |
@@ -34,8 +32,8 @@ Alongside software engineering, I explore biomedical signal processing and machi
   <img src="https://skillicons.dev/icons?i=ts,go,cs,java,python,react,nextjs,dotnet,spring,postgres,docker,kubernetes,azure,aws,gcp,githubactions,linux" alt="Frameworks and tools" />
 </p>
 
-## Work and ventures 🚀
+## Company 🚀
 
-[Maersk](https://www.maersk.com) · [APM Terminals](https://www.apmterminals.com) · [Taliware](https://taliware.com) · [Kubeuron](https://kubeuron.com) · [Osas Cloud](https://osas.cloud) · [Qudo Ink](https://qudo.ink) · [Avycenna](https://avycenna.osas.cloud) · [Expenn](https://expenn.osas.cloud)
+[Osas Cloud](https://osas.cloud) builds APIs, web and mobile products for clients.
 
 > Build. Ship. Repeat.

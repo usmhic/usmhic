@@ -4,20 +4,10 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
 import { ProjectCard, ProjectLinks, picture } from "@/components/portfolio/ProjectCard";
-import {
-  allPullRequests,
-  openSource,
-  research,
-  tools,
-  ventures,
-  welcoming,
-} from "@/content/projects";
+import { allPullRequests, openSource, research } from "@/content/projects";
 import { contact } from "@/content/site";
 import { useLanguage } from "@/lib/language";
 import "./portfolio.css";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const everyProject = [...openSource, ...research];
 
 /** Card widths, in the README's order: three rows of two and one full row. */
 const spans = [7, 5, 5, 7, 12, 6, 6] as const;
@@ -155,13 +145,13 @@ export default function Home() {
             />
           ))}
         </div>
+        <a className="text-link" href={allPullRequests} target="_blank" rel="noreferrer">
+          {sections.openSource.all}
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </Section>
 
-      <section className="about">
-        {content.about.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </section>
+      <p className="about">{content.about}</p>
 
       <Section id="research" {...sections.research}>
         <Heartbeat />
@@ -185,89 +175,11 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="tools" {...sections.tools}>
-        <ul className="tools">
-          {tools.map((tool) => {
-            const users = everyProject.filter((p) => p.tools.includes(tool.name));
-            return (
-              <li key={tool.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                <img
-                  src={`${basePath}/stack/${tool.file}.svg`}
-                  alt=""
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                />
-                <div>
-                  <strong>{tool.name}</strong>
-                  {users.length > 0 && (
-                    <p>
-                      {users.map((project) => (
-                        <a key={project.id} href={`#${project.id}`}>
-                          {project.name}
-                        </a>
-                      ))}
-                    </p>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-
-      <Section
-        id="contributions"
-        title={sections.contributions.title}
-        lead={sections.contributions.lead}
-      >
-        <ul className="welcoming">
-          {openSource
-            .filter((project) => welcoming.includes(project.id))
-            .map((project) => {
-              const repo = `${contact.github}/${project.id}`;
-              return (
-                <li key={project.id} style={{ "--color": project.color } as CSSProperties}>
-                  <strong>{project.name}</strong>
-                  <a
-                    href={`${repo}/blob/main/CONTRIBUTING.md`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.name}: ${sections.contributions.guide}`}
-                  >
-                    {sections.contributions.guide}
-                  </a>
-                  <a
-                    href={`${repo}/issues`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.name}: ${sections.contributions.issues}`}
-                  >
-                    {sections.contributions.issues}
-                  </a>
-                </li>
-              );
-            })}
-        </ul>
-        <a className="text-link" href={allPullRequests} target="_blank" rel="noreferrer">
-          {sections.contributions.all}
+      <Section id="company" {...sections.company}>
+        <a className="text-link" href="https://osas.cloud" target="_blank" rel="noreferrer">
+          {sections.company.link}
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-      </Section>
-
-      <Section id="work" {...sections.ventures}>
-        <ul className="ventures">
-          {ventures.map((venture) => (
-            <li key={venture.name}>
-              <a href={venture.url} target="_blank" rel="noreferrer">
-                <strong>{venture.name}</strong>
-                <span>{venture.text[language]}</span>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">

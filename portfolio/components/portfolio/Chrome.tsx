@@ -9,13 +9,11 @@ import { useTheme } from "@/lib/theme";
 import { mona } from "@/lib/font";
 import { galleryCopy } from "@/content/gallery";
 
-/** The sections of the profile README, in its order. */
+/** The sections of the home page, in order. */
 const sections = [
   ["open-source", "openSource"],
   ["research", "research"],
-  ["tools", "tools"],
-  ["contributions", "contributions"],
-  ["work", "ventures"],
+  ["company", "company"],
 ] as const;
 
 /** The id of the section in the middle of the screen. */

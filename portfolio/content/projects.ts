@@ -1,7 +1,7 @@
 import type { Text } from './site';
 
 /**
- * Everything the home page shows, in the order of the profile README
+ * The projects on the home page, in the order of the profile README
  * (`README.md` at the repository root). Keep the two in step.
  *
  * Pictures are real screenshots in `public/projects/`: `<image>.webp` is the
@@ -240,74 +240,5 @@ export const research: Project[] = [
   },
 ];
 
-export type Venture = { name: string; text: Text; url: string };
-
-export const ventures: Venture[] = [
-  {
-    name: 'Maersk',
-    text: { en: 'Container shipping and logistics', fr: 'Transport maritime et logistique' },
-    url: 'https://www.maersk.com',
-  },
-  {
-    name: 'APM Terminals',
-    text: { en: 'Port terminals', fr: 'Terminaux portuaires' },
-    url: 'https://www.apmterminals.com',
-  },
-  {
-    name: 'Taliware',
-    text: { en: 'Digital copyright infrastructure', fr: 'Infrastructure de droits d’auteur numériques' },
-    url: 'https://taliware.com',
-  },
-  {
-    name: 'Kubeuron',
-    text: { en: 'Reputation management for local businesses', fr: 'Gestion de la réputation des commerces locaux' },
-    url: 'https://kubeuron.com',
-  },
-  {
-    name: 'Osas Cloud',
-    text: { en: 'APIs, web and mobile, built end to end', fr: 'API, web et mobile, de bout en bout' },
-    url: 'https://osas.cloud',
-  },
-  {
-    name: 'Qudo Ink',
-    text: { en: 'AI-powered planning and marketing', fr: 'Planification et marketing avec IA' },
-    url: 'https://qudo.ink',
-  },
-  {
-    name: 'Avycenna',
-    text: { en: 'Wearable and ECG health timeline', fr: 'Chronologie de santé, montres et ECG' },
-    url: 'https://avycenna.osas.cloud',
-  },
-  {
-    name: 'Expenn',
-    text: { en: 'Predictive financial analysis', fr: 'Analyse financière prédictive' },
-    url: 'https://expenn.osas.cloud',
-  },
-];
-
-/** The README's tool list. `file` is an icon in `public/stack/`. */
-export const tools: { name: string; file: string }[] = [
-  { name: 'TypeScript', file: 'typescript' },
-  { name: 'Go', file: 'go' },
-  { name: 'C#', file: 'csharp' },
-  { name: 'Java', file: 'java' },
-  { name: 'Python', file: 'python' },
-  { name: 'React', file: 'react' },
-  { name: 'Next.js', file: 'nextjs' },
-  { name: '.NET', file: 'dotnet' },
-  { name: 'Spring', file: 'spring' },
-  { name: 'PostgreSQL', file: 'postgresql' },
-  { name: 'Docker', file: 'docker' },
-  { name: 'Kubernetes', file: 'kubernetes' },
-  { name: 'Azure', file: 'azure' },
-  { name: 'AWS', file: 'aws' },
-  { name: 'Google Cloud', file: 'gcp' },
-  { name: 'GitHub Actions', file: 'githubactions' },
-  { name: 'Linux', file: 'linux' },
-];
-
 export const allPullRequests =
   'https://github.com/search?q=author%3Ausmhic+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests';
-
-/** Repositories with a contributing guide and issue forms. */
-export const welcoming = ['localm', 'freesolo', 'moulballon', 'maalem', 'lbeldi'];

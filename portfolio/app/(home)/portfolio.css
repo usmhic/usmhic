@@ -480,16 +480,10 @@ body:has(.portfolio) {
 
 /* ── About ──────────────────────────────────────────────────────────────── */
 .about {
-  display: grid;
-  gap: 24px clamp(32px, 6vw, 96px);
+  max-width: 40ch;
   padding-top: clamp(48px, 7vw, 104px);
-  font-size: clamp(19px, 1.9vw, 28px);
-  line-height: 1.42;
-}
-@media (min-width: 860px) {
-  .about {
-    grid-template-columns: 3fr 2fr;
-  }
+  font-size: clamp(21px, 2.4vw, 36px);
+  line-height: 1.35;
 }
 
 /* ── Research ───────────────────────────────────────────────────────────── */
@@ -545,54 +539,6 @@ body:has(.portfolio) {
   text-wrap: pretty;
 }
 
-/* ── Tools ──────────────────────────────────────────────────────────────── */
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  column-gap: clamp(24px, 3vw, 44px);
-}
-.tools li {
-  display: flex;
-  gap: 16px;
-  padding-block: 16px;
-  border-top: 1px solid var(--pf-line);
-}
-.tools img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
-/* Several logos have black parts: they sit on a white tile in the dark theme. */
-.dark .tools img {
-  padding: 4px;
-  border-radius: 7px;
-  background: #fff;
-}
-.tools strong {
-  font-size: 1.1em;
-  font-weight: 650;
-}
-.tools p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  color: var(--pf-subtle);
-  font-size: 15px;
-}
-.tools p a {
-  padding-block: 3px;
-}
-.tools p a:hover {
-  color: var(--pf-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ── Contributions ──────────────────────────────────────────────────────── */
-.text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -600,66 +546,12 @@ body:has(.portfolio) {
   min-height: 48px;
   font-weight: 650;
 }
-.welcoming {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
-  gap: 10px clamp(24px, 3vw, 44px);
-  margin-bottom: 14px;
-}
-.welcoming li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 22px;
-  padding: 8px 0 8px 18px;
-  border-radius: 4px;
-  box-shadow: inset 6px 0 var(--color);
-}
-.welcoming strong {
-  flex: 1 1 130px;
-  font-size: 1.12em;
-  font-weight: 650;
-}
-.welcoming a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.text-link:hover {
   text-decoration: underline;
-  text-decoration-color: var(--pf-line);
   text-underline-offset: 5px;
 }
-
-/* ── Work and ventures ──────────────────────────────────────────────────── */
-.ventures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
-  column-gap: clamp(24px, 3vw, 44px);
-}
-.ventures a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 2px 20px;
-  padding-block: 18px;
-  border-top: 1px solid var(--pf-line);
-}
-.ventures strong {
-  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-  font-stretch: 112%;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.ventures span {
-  grid-column: 1;
-  color: var(--pf-subtle);
-}
-.ventures svg {
-  grid-area: 1 / 2 / 3;
-  transition: translate 0.3s var(--pf-ease);
-}
-.ventures a:hover svg {
-  translate: 4px -4px;
+.project-grid + .text-link {
+  margin-top: 14px;
 }
 
 /* ── Contact and footer ─────────────────────────────────────────────────── */
