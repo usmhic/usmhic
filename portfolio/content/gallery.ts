@@ -385,18 +385,6 @@ export const albums: Album[] = [
         es: 'El equipo de Space Apps reunido',
         ar: 'فريق تطبيقات الفضاء مجتمعًا',
       },
-      'team-lunch': {
-        en: 'Lunch with the team after a long day',
-        fr: 'Un déjeuner avec l’équipe après une longue journée',
-        es: 'Almuerzo con el equipo después de un día largo',
-        ar: 'غداءٌ مع الفريق بعد يومٍ طويل',
-      },
-      'artichoke-harvest': {
-        en: 'A day in the fields with a friend',
-        fr: 'Une journée aux champs avec un ami',
-        es: 'Un día en el campo con un amigo',
-        ar: 'يومٌ في الحقول مع صديق',
-      },
     },
   },
 ];

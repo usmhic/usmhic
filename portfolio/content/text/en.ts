@@ -86,7 +86,7 @@ export const en = {
   gallery: {
     title: 'The other side',
     intro:
-      'There is a side of me that work never meets: laughter among friends, a road without a plan, a stage and a racing heart, a light I catch before it goes. I leave some of it here. Come in slowly.',
+      'Beyond work, through my lens: good company, unplanned roads, the nerves before a show, and fleeting light. A few moments I wanted to keep.',
     portrait: 'Oussama outdoors, in sunglasses, with an old stone bridge behind',
     follow: 'Find me on',
     travel: {
