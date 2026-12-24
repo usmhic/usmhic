@@ -95,6 +95,9 @@ export const fr: SiteContent = {
       soon: 'Photos à venir',
       one: '1 photo',
       many: '{n} photos',
+      hold: 'Restez appuyé pour voir plus de photos',
+      hide: 'Les cacher à nouveau',
+      locked: 'Derrière l’appui prolongé plus bas',
     },
     moreOnInstagram: 'La suite sur Instagram',
     videos: {
@@ -102,6 +105,10 @@ export const fr: SiteContent = {
       lead: 'Une équipe, une scène, et le trac entre les deux.',
       play: 'Lire',
       all: 'YouTube',
+    },
+    early: {
+      title: 'Débuts',
+      lead: 'Là où tout a commencé : un journal, deux hackathons et une première scène.',
     },
     open: 'Ouvrir',
     close: 'Fermer',

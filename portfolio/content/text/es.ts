@@ -95,6 +95,9 @@ export const es: SiteContent = {
       soon: 'Fotos muy pronto',
       one: '1 foto',
       many: '{n} fotos',
+      hold: 'Mantén pulsado para ver más fotos',
+      hide: 'Ocultarlas de nuevo',
+      locked: 'Tras la pulsación larga de abajo',
     },
     moreOnInstagram: 'Más en Instagram',
     videos: {
@@ -102,6 +105,10 @@ export const es: SiteContent = {
       lead: 'Un equipo, un escenario y los nervios de por medio.',
       play: 'Reproducir',
       all: 'YouTube',
+    },
+    early: {
+      title: 'Primeros pasos',
+      lead: 'Donde empezó todo: un periódico, dos hackatones y un primer escenario.',
     },
     open: 'Abrir',
     close: 'Cerrar',

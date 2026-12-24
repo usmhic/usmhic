@@ -58,15 +58,19 @@ Where the current pictures come from:
 
 ## Add content
 
-- **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/<collection>/`, where the
+- **Photos:** put `.webp`, `.jpg` or `.png` files in `public/ig/<collection>/`, where the
   collection is `friends`, `stages`, `cities`, `coast`, `mountains` or
   `streets`. They appear at the next
-  build and the first file, by name, is the cover. A collection without photos shows as a
+  build and the first file, by name or in the album's `order`, is the cover. Name the city in
+  the album's `captions`, one per language. Files in `public/ig/<collection>/more/` stay out of
+  the page until a visitor presses and holds; they are still public files, in the repository too. A collection without photos shows as a
   placeholder. Rename, add or remove collections in `albums` in `content/gallery.ts`. Remove
   location data from the files first, and never add a private photo: anyone can download what is
   in `public/`.
 - **Videos:** add the YouTube id and title to `videos` in `content/gallery.ts` and save its
   picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
+- **Early career:** press, prizes and posts below the videos, in `early` in `content/gallery.ts`,
+  with a 1200 × 750 picture in `public/early/`.
 - **Mentions and articles** are short links on the home page: add an entry to `content/mentions.ts`.
   Open the link first and check that it is about the right person.
 - **Accounts:** set the `url` in `content/site.ts`. An account without

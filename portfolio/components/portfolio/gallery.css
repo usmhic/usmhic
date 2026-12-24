@@ -215,3 +215,87 @@
   flex: 1;
   font-weight: 600;
 }
+
+/* ── More photos, behind a press and hold ───────────────────────────────── */
+#travel:focus {
+  outline: none;
+}
+.more-photos {
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+.more-photos .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+/* ── Early career ───────────────────────────────────────────────────────── */
+.early {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px) var(--pf-gap);
+}
+@media (min-width: 620px) {
+  .early {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.early li {
+  position: relative;
+}
+.early img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: 14px;
+}
+.early-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-block: 16px 10px;
+  color: var(--pf-subtle);
+  font-size: 16px;
+}
+.early-source strong {
+  padding: 2px 11px;
+  border-radius: 99px;
+  background: var(--pf-other);
+  color: #101114;
+  font-weight: 650;
+}
+.early h3 {
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  font-stretch: 106%;
+  font-weight: 680;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+[lang='ar'] .early h3 {
+  letter-spacing: 0;
+}
+/* The whole card opens the page. */
+.early h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.early h3 a:focus-visible {
+  outline: none;
+}
+.early li:has(a:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.early li:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.early h3 + p {
+  max-width: 60ch;
+  margin-top: 8px;
+  color: var(--pf-subtle);
+}

@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Eye, EyeOff, Lock, Play, X } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
+import { HoldButton } from "@/components/portfolio/Hold";
 import { Socials } from "@/components/portfolio/Socials";
-import { albums as albumList, videos, type Video } from "@/content/gallery";
+import { albums as albumList, early, videos, type Video } from "@/content/gallery";
 import { socials } from "@/content/site";
 import { useLanguage } from "@/lib/language";
 import type { AlbumPhotos } from "@/lib/albums";
+import { unseal } from "@/lib/seal";
 import "./gallery.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -105,18 +107,23 @@ function VideoCard({ video, play }: { video: Video; play: string }) {
   );
 }
 
-export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
+/** `more` is sealed by readMore: those pictures join the albums after a press and hold. */
+export function Gallery({ albums, more }: { albums: AlbumPhotos[]; more: string }) {
   const { language, content } = useLanguage();
   const { gallery } = content;
   const [open, setOpen] = useState<{ album: string; index: number } | null>(null);
+  const [extra, setExtra] = useState<AlbumPhotos[] | null>(null);
+  const travel = useRef<HTMLElement>(null);
+  const hidden = more !== "";
 
   const instagram = socials.find((s) => s.id === "instagram")?.url;
   const channel = socials.find((s) => s.id === "youtube")?.url;
   const shown = albums.map(({ id, files }) => {
     const album = albumList.find((a) => a.id === id)!;
-    const pictures = files.map((file) => ({
-      src: `${basePath}/gallery/${id}/${encodeURIComponent(file)}`,
-      caption: album.captions?.[file.replace(/\.\w+$/, "")]?.[language] ?? "",
+    const all = [...files, ...(extra?.find((e) => e.id === id)?.files ?? [])];
+    const pictures = all.map((file) => ({
+      src: `${basePath}/ig/${id}/${file.split("/").map(encodeURIComponent).join("/")}`,
+      caption: album.captions?.[file.replace(/^.*\//, "").replace(/\.\w+$/, "")]?.[language] ?? "",
     }));
     return { ...album, pictures };
   });
@@ -156,7 +163,7 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
         />
       </section>
 
-      <section id="travel" aria-labelledby="travel-title">
+      <section id="travel" ref={travel} tabIndex={-1} aria-labelledby="travel-title">
         <header className="section-head">
           <h2 id="travel-title">{gallery.travel.title}</h2>
           <p>{gallery.travel.lead}</p>
@@ -177,14 +184,39 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
                 </button>
               ) : (
                 <div className="album-empty">
-                  <Camera size={36} strokeWidth={1.5} aria-hidden="true" />
+                  {hidden && !extra ? (
+                    <Lock size={36} strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <Camera size={36} strokeWidth={1.5} aria-hidden="true" />
+                  )}
                   <strong>{title[language]}</strong>
-                  <span>{gallery.travel.soon}</span>
+                  <span>{hidden && !extra ? gallery.travel.locked : gallery.travel.soon}</span>
                 </div>
               )}
             </li>
           ))}
         </ul>
+        {hidden && (
+          <div className="more-photos">
+            {extra ? (
+              <button type="button" className="text-link" onClick={() => setExtra(null)}>
+                <EyeOff size={18} aria-hidden="true" />
+                {gallery.travel.hide}
+              </button>
+            ) : (
+              <HoldButton
+                className="hold-pill"
+                onHold={() => {
+                  setExtra(unseal<AlbumPhotos[]>(more));
+                  travel.current?.focus({ preventScroll: true });
+                }}
+              >
+                <Eye size={24} aria-hidden="true" />
+                {gallery.travel.hold}
+              </HoldButton>
+            )}
+          </div>
+        )}
         {instagram && (
           <a className="text-link" href={instagram} target="_blank" rel="noreferrer">
             {gallery.moreOnInstagram}
@@ -210,6 +242,40 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
               <ArrowUpRight className="flip" size={16} aria-hidden="true" />
             </a>
           )}
+        </section>
+      )}
+
+      {early.length > 0 && (
+        <section id="early" aria-labelledby="early-title">
+          <header className="section-head">
+            <h2 id="early-title">{gallery.early.title}</h2>
+            <p>{gallery.early.lead}</p>
+          </header>
+          <ul className="early">
+            {early.map((item) => (
+              <li key={item.image}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                <img
+                  src={`${basePath}/early/${item.image}.webp`}
+                  alt=""
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p className="early-source">
+                  <strong>{item.source}</strong>
+                  <span>{item.date}</span>
+                </p>
+                <h3>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    <bdi>{item.title[language]}</bdi>
+                  </a>
+                </h3>
+                <p>{item.text[language]}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </Shell>

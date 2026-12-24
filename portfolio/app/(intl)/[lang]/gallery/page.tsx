@@ -1,7 +1,7 @@
 import { Gallery } from "@/components/portfolio/Gallery";
 import { JsonLd } from "@/components/portfolio/JsonLd";
 import type { Language } from "@/content/site";
-import { readAlbums } from "@/lib/albums";
+import { readAlbums, readMore } from "@/lib/albums";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -15,7 +15,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd language={language} page="gallery" />
-      <Gallery albums={readAlbums()} />
+      <Gallery albums={readAlbums()} more={readMore()} />
     </>
   );
 }

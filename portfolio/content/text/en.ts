@@ -94,6 +94,9 @@ export const en = {
       soon: 'Photos coming soon',
       one: '1 photo',
       many: '{n} photos',
+      hold: 'Press and hold to see more photos',
+      hide: 'Hide them again',
+      locked: 'Behind the press and hold below',
     },
     moreOnInstagram: 'More on Instagram',
     videos: {
@@ -101,6 +104,10 @@ export const en = {
       lead: 'A team, a stage, and the nerves in between.',
       play: 'Play',
       all: 'YouTube',
+    },
+    early: {
+      title: 'Early career',
+      lead: 'Where it started: a newspaper, two hackathons and a first stage.',
     },
     open: 'Open',
     close: 'Close',

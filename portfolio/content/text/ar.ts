@@ -96,6 +96,9 @@ export const ar: SiteContent = {
       soon: 'الصور في الطريق',
       one: 'صورة واحدة',
       many: 'عدد الصور: {n}',
+      hold: 'اضغط مطوّلًا لترى صورًا أخرى',
+      hide: 'أخفِها من جديد',
+      locked: 'خلف الضغطة المطوّلة في الأسفل',
     },
     moreOnInstagram: 'البقية على إنستغرام',
     videos: {
@@ -103,6 +106,10 @@ export const ar: SiteContent = {
       lead: 'رفقةُ الفريق، ورهبةُ المنصّة.',
       play: 'شغّل',
       all: 'YouTube',
+    },
+    early: {
+      title: 'البدايات',
+      lead: 'من هنا بدأ الطريق: صحيفة، وهاكاثونان، وأوّلُ منصّة.',
     },
     open: 'افتح',
     close: 'إغلاق',
