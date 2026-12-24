@@ -240,56 +240,7 @@ export const research: Project[] = [
   },
 ];
 
-export const proprietary: Project[] = [
-  {
-    id: 'qudo',
-    name: 'Qudo Ink',
-    text: {
-      en: 'An AI-powered planning and marketing workspace for small companies: people and AI agents, a few goals, one list of work.',
-      fr: 'Un espace de planification et de marketing avec IA pour les petites entreprises : des personnes et des agents, quelques objectifs, une seule liste de travail.',
-    },
-    image: 'qudo',
-    alt: { en: 'the Qudo Ink home page', fr: 'la page d’accueil de Qudo Ink' },
-    color: '#f2c230',
-    ink: 'dark',
-    tools: ['TypeScript', 'Next.js', 'React', 'PostgreSQL'],
-    links: [{ label: 'site', url: 'https://qudo.ink' }],
-  },
-  {
-    id: 'avycenna',
-    name: 'Avycenna',
-    text: {
-      en: 'A wearable and ECG health timeline for patients and clinicians, shared only when the patient chooses.',
-      fr: 'Une chronologie de santé, des montres connectées à l’ECG, pour les patients et les cliniciens, partagée seulement si le patient le décide.',
-    },
-    image: 'avycenna',
-    alt: { en: 'the Avycenna home page', fr: 'la page d’accueil d’Avycenna' },
-    phone: true,
-    color: '#0e6b56',
-    ink: 'light',
-    tools: [],
-    status: 'building',
-    links: [{ label: 'site', url: 'https://avycenna.osas.cloud' }],
-  },
-  {
-    id: 'expenn',
-    name: 'Expenn',
-    text: {
-      en: 'Predictive financial analysis for people and teams. Every forecast is first tested on your own history.',
-      fr: 'Analyse financière prédictive pour les particuliers et les équipes. Chaque prévision est d’abord testée sur votre propre historique.',
-    },
-    image: 'expenn',
-    alt: { en: 'the Expenn home page', fr: 'la page d’accueil d’Expenn' },
-    phone: true,
-    color: '#2340d8',
-    ink: 'light',
-    tools: ['C#', '.NET', 'Next.js', 'React', 'PostgreSQL', 'Docker'],
-    status: 'building',
-    links: [{ label: 'site', url: 'https://expenn.osas.cloud' }],
-  },
-];
-
-export type Venture = { name: string; text: Text; url: string; image?: string };
+export type Venture = { name: string; text: Text; url: string };
 
 export const ventures: Venture[] = [
   {
@@ -306,19 +257,31 @@ export const ventures: Venture[] = [
     name: 'Taliware',
     text: { en: 'Digital copyright infrastructure', fr: 'Infrastructure de droits d’auteur numériques' },
     url: 'https://taliware.com',
-    image: 'taliware',
   },
   {
     name: 'Kubeuron',
     text: { en: 'Reputation management for local businesses', fr: 'Gestion de la réputation des commerces locaux' },
     url: 'https://kubeuron.com',
-    image: 'kubeuron',
   },
   {
     name: 'Osas Cloud',
     text: { en: 'APIs, web and mobile, built end to end', fr: 'API, web et mobile, de bout en bout' },
     url: 'https://osas.cloud',
-    image: 'osascloud',
+  },
+  {
+    name: 'Qudo Ink',
+    text: { en: 'AI-powered planning and marketing', fr: 'Planification et marketing avec IA' },
+    url: 'https://qudo.ink',
+  },
+  {
+    name: 'Avycenna',
+    text: { en: 'Wearable and ECG health timeline', fr: 'Chronologie de santé, montres et ECG' },
+    url: 'https://avycenna.osas.cloud',
+  },
+  {
+    name: 'Expenn',
+    text: { en: 'Predictive financial analysis', fr: 'Analyse financière prédictive' },
+    url: 'https://expenn.osas.cloud',
   },
 ];
 
@@ -341,39 +304,6 @@ export const tools: { name: string; file: string }[] = [
   { name: 'Google Cloud', file: 'gcp' },
   { name: 'GitHub Actions', file: 'githubactions' },
   { name: 'Linux', file: 'linux' },
-];
-
-export type Contribution = { name: string; text: Text; url: string; year: string };
-
-/** Merged work in repositories outside github.com/usmhic. */
-export const contributions: Contribution[] = [
-  {
-    name: 'apikee-dev',
-    text: {
-      en: 'SDKs on npm, PyPI and NuGet, and the documentation site',
-      fr: 'Des SDK sur npm, PyPI et NuGet, et le site de documentation',
-    },
-    url: 'https://github.com/apikee-dev/docs/pulls?q=is%3Apr+is%3Amerged',
-    year: '2026',
-  },
-  {
-    name: 'MoroccoAI GenAI Hackathon',
-    text: {
-      en: 'HyperSol, a team project that suggests open-source IT solutions',
-      fr: 'HyperSol, un projet d’équipe qui propose des solutions informatiques open source',
-    },
-    url: 'https://github.com/MoroccoAI/2023-GenAI-Hackathon/pull/10',
-    year: '2023',
-  },
-  {
-    name: '3omla',
-    text: {
-      en: 'The API of a billing management system',
-      fr: 'L’API d’un système de gestion de facturation',
-    },
-    url: 'https://github.com/abderrahimFizazi/3omla/pull/1',
-    year: '2023',
-  },
 ];
 
 export const allPullRequests =

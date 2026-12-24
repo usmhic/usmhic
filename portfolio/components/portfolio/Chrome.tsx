@@ -16,7 +16,6 @@ const sections = [
   ["tools", "tools"],
   ["contributions", "contributions"],
   ["work", "ventures"],
-  ["proprietary", "proprietary"],
 ] as const;
 
 /** The id of the section in the middle of the screen. */

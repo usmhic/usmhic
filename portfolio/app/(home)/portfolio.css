@@ -442,9 +442,6 @@ body:has(.portfolio) {
   box-shadow: none;
 }
 @media (min-width: 860px) {
-  .span-4 {
-    grid-column: span 4;
-  }
   .span-5 {
     grid-column: span 5;
   }
@@ -453,15 +450,6 @@ body:has(.portfolio) {
   }
   .span-7 {
     grid-column: span 7;
-  }
-}
-/* Three in a row need room: two and one on tablets. */
-@media (min-width: 600px) and (max-width: 1099px) {
-  .project.span-4 {
-    grid-column: span 6;
-  }
-  .project.span-4:last-child:nth-child(odd) {
-    grid-column: span 12;
   }
 }
 /* A wide panel puts the words beside the screens. */
@@ -481,7 +469,7 @@ body:has(.portfolio) {
     aspect-ratio: auto;
   }
 }
-.project:is(.span-12, .span-4) {
+.project.span-12 {
   position: relative;
 }
 @media (min-width: 860px) {
@@ -601,49 +589,9 @@ body:has(.portfolio) {
 }
 
 /* ── Contributions ──────────────────────────────────────────────────────── */
-.contributions {
-  display: grid;
-  gap: 48px clamp(32px, 6vw, 96px);
-}
-@media (min-width: 860px) {
-  .contributions {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.contributions h3 {
-  margin-bottom: 14px;
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 680;
-  letter-spacing: -0.02em;
-}
-.contributions > div > p {
-  margin-bottom: 14px;
-  color: var(--pf-subtle);
-}
-.contributions > div:first-child li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 20px;
-  padding-block: 16px;
-  border-top: 1px solid var(--pf-line);
-}
-.contributions > div:first-child li a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 1.12em;
-  font-weight: 650;
-}
-.contributions li a:hover,
 .text-link:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-.contributions li :is(span, p) {
-  color: var(--pf-subtle);
-}
-.contributions li p {
-  grid-column: 1 / -1;
 }
 .text-link {
   display: inline-flex;
@@ -652,13 +600,18 @@ body:has(.portfolio) {
   min-height: 48px;
   font-weight: 650;
 }
+.welcoming {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 10px clamp(24px, 3vw, 44px);
+  margin-bottom: 14px;
+}
 .welcoming li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 22px;
   padding: 8px 0 8px 18px;
-  margin-bottom: 10px;
   border-radius: 4px;
   box-shadow: inset 6px 0 var(--color);
 }
@@ -677,65 +630,36 @@ body:has(.portfolio) {
 }
 
 /* ── Work and ventures ──────────────────────────────────────────────────── */
+.ventures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  column-gap: clamp(24px, 3vw, 44px);
+}
 .ventures a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 20px;
-  padding-block: clamp(14px, 1.8vw, 24px);
+  padding-block: 18px;
   border-top: 1px solid var(--pf-line);
 }
 .ventures strong {
-  font-size: clamp(1.9rem, 5.4vw, 4.6rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
   font-stretch: 112%;
-  font-weight: 720;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 .ventures span {
   grid-column: 1;
   color: var(--pf-subtle);
 }
-.ventures img {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: auto;
-  margin-top: 14px;
-  border: 1px solid var(--pf-line);
-  border-radius: 12px;
-}
 .ventures svg {
-  grid-area: 1 / 2;
+  grid-area: 1 / 2 / 3;
   transition: translate 0.3s var(--pf-ease);
 }
 .ventures a:hover svg {
   translate: 4px -4px;
-}
-@media (min-width: 720px) {
-  .ventures a {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 24px;
-    min-height: 150px;
-    grid-template-rows: auto auto;
-    align-content: center;
-  }
-  .ventures strong {
-    align-self: end;
-  }
-  .ventures span {
-    align-self: start;
-  }
-  .ventures img {
-    grid-area: 1 / 2 / 3;
-    margin: 0;
-    transition: scale 0.5s var(--pf-ease);
-    transform-origin: 100% 50%;
-  }
-  .ventures a:hover img {
-    scale: 1.25;
-  }
-  .ventures svg {
-    grid-area: 1 / 3 / 3;
-  }
 }
 
 /* ── Contact and footer ─────────────────────────────────────────────────── */

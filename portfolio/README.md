@@ -9,8 +9,8 @@ oussama.hichou.me is the public project studio and documentation site for
 Fumadocs app deployed to GitHub Pages.
 
 The home page follows the profile [README](../README.md), section by section:
-open source, research, frameworks and tools, contributions, work and ventures,
-and proprietary work. The page itself is black and white; each project brings
+open source, research, frameworks and tools, contributions, and work and ventures.
+The README stays short; screenshots and details live here. The page itself is black and white; each project brings
 its own brand colour and real screenshots. English/French and light/dark
 preferences persist locally, and animation respects reduced-motion settings.
 The page and its scoped styles live in `app/(home)/`.
@@ -45,8 +45,6 @@ Where the current pictures come from:
 | Moul Ballon, Maalem, Lbeldi | `docs/site/shots/en/` in each repository (demo data) |
 | FreeSolo, Skadoosh, LocalM | `docs/images/` in each repository |
 | Apikee | `docs/images/` in `apikee-dev/docs` |
-| Qudo Ink, Expenn | The app's home page, run locally |
-| Avycenna, Kubeuron, Osas Cloud, Taliware | The live home page |
 | ECG-KAN | `paper/figures/fig_stages.png` |
 | ECG Classification, ECG-Thyroid | Figures saved in each notebook (ECG-Thyroid is cropped to the traces) |
 

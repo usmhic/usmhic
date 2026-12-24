@@ -34,7 +34,7 @@ export function ProjectCard({
   project: Project;
   language: Language;
   /** Columns taken in the twelve-column grid on wide screens. */
-  size: 4 | 5 | 6 | 7 | 12;
+  size: 5 | 6 | 7 | 12;
 }) {
   const { card, status } = siteContent[language];
   const facts = [

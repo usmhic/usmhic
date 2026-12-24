@@ -6,9 +6,7 @@ import { Shell } from "@/components/portfolio/Chrome";
 import { ProjectCard, ProjectLinks, picture } from "@/components/portfolio/ProjectCard";
 import {
   allPullRequests,
-  contributions,
   openSource,
-  proprietary,
   research,
   tools,
   ventures,
@@ -19,7 +17,7 @@ import { useLanguage } from "@/lib/language";
 import "./portfolio.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const everyProject = [...openSource, ...research, ...proprietary];
+const everyProject = [...openSource, ...research];
 
 /** Card widths, in the README's order: three rows of two and one full row. */
 const spans = [7, 5, 5, 7, 12, 6, 6] as const;
@@ -224,59 +222,38 @@ export default function Home() {
         title={sections.contributions.title}
         lead={sections.contributions.lead}
       >
-        <div className="contributions">
-          <div>
-            <h3>{sections.contributions.given}</h3>
-            <ul>
-              {contributions.map((item) => (
-                <li key={item.name}>
-                  <a href={item.url} target="_blank" rel="noreferrer">
-                    {item.name}
-                    <ArrowUpRight size={18} aria-hidden="true" />
+        <ul className="welcoming">
+          {openSource
+            .filter((project) => welcoming.includes(project.id))
+            .map((project) => {
+              const repo = `${contact.github}/${project.id}`;
+              return (
+                <li key={project.id} style={{ "--color": project.color } as CSSProperties}>
+                  <strong>{project.name}</strong>
+                  <a
+                    href={`${repo}/blob/main/CONTRIBUTING.md`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.name}: ${sections.contributions.guide}`}
+                  >
+                    {sections.contributions.guide}
                   </a>
-                  <span>{item.year}</span>
-                  <p>{item.text[language]}</p>
+                  <a
+                    href={`${repo}/issues`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.name}: ${sections.contributions.issues}`}
+                  >
+                    {sections.contributions.issues}
+                  </a>
                 </li>
-              ))}
-            </ul>
-            <a className="text-link" href={allPullRequests} target="_blank" rel="noreferrer">
-              {sections.contributions.all}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-          <div>
-            <h3>{sections.contributions.welcome}</h3>
-            <p>{sections.contributions.welcomeText}</p>
-            <ul className="welcoming">
-              {openSource
-                .filter((project) => welcoming.includes(project.id))
-                .map((project) => {
-                  const repo = `${contact.github}/${project.id}`;
-                  return (
-                    <li key={project.id} style={{ "--color": project.color } as CSSProperties}>
-                      <strong>{project.name}</strong>
-                      <a
-                        href={`${repo}/blob/main/CONTRIBUTING.md`}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.name}: ${sections.contributions.guide}`}
-                      >
-                        {sections.contributions.guide}
-                      </a>
-                      <a
-                        href={`${repo}/issues`}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.name}: ${sections.contributions.issues}`}
-                      >
-                        {sections.contributions.issues}
-                      </a>
-                    </li>
-                  );
-                })}
-            </ul>
-          </div>
-        </div>
+              );
+            })}
+        </ul>
+        <a className="text-link" href={allPullRequests} target="_blank" rel="noreferrer">
+          {sections.contributions.all}
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </Section>
 
       <Section id="work" {...sections.ventures}>
@@ -286,30 +263,11 @@ export default function Home() {
               <a href={venture.url} target="_blank" rel="noreferrer">
                 <strong>{venture.name}</strong>
                 <span>{venture.text[language]}</span>
-                {venture.image && (
-                  // eslint-disable-next-line @next/next/no-img-element -- static export
-                  <img
-                    src={picture(venture.image)}
-                    alt=""
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <ArrowUpRight size={24} aria-hidden="true" />
+                <ArrowUpRight size={20} aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="proprietary" {...sections.proprietary}>
-        <div className="project-grid">
-          {proprietary.map((project) => (
-            <ProjectCard key={project.id} project={project} language={language} size={4} />
-          ))}
-        </div>
       </Section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
