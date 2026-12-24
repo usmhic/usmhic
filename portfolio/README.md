@@ -8,7 +8,7 @@ oussama.hichou.me is the public project studio and documentation site for
 [usmhic](https://github.com/usmhic). It is a statically exported Next.js and
 Fumadocs app deployed to GitHub Pages.
 
-- `/` is the professional side: open source, research, press and writing, and career.
+- `/` is the professional side: open source, research and writing, and career.
 - `/gallery/` is the other side: friends, events and travels in pictures, videos and
   accounts. Its button in the header opens after a press and hold. The card has its own button beside it.
 - `/card/` is a digital business card. It fits the screen without scrolling. A press

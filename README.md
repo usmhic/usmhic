@@ -36,6 +36,6 @@ Signal processing and machine learning applied to the ECG: disease classificatio
 
 ## Companies 🚀
 
-[Maersk](https://www.maersk.com) · [APM Terminals](https://www.apmterminals.com) · [Taliware](https://taliware.com) · [Kubeuron](https://kubeuron.com) · [Osas Cloud](https://osas.cloud)
+[Maersk](https://www.maersk.com) · [APM Terminals](https://www.apmterminals.com) · [Taliware](https://taliware.com) · [Osas Cloud](https://osas.cloud)
 
 > Build. Ship. Repeat.

@@ -687,8 +687,9 @@ body:has(.portfolio) {
   display: grid;
   gap: 24px clamp(32px, 6vw, 96px);
 }
-.research > p {
+.research-scope {
   max-width: 58ch;
+  margin-bottom: 20px;
   text-wrap: pretty;
 }
 .short-links li {
@@ -716,13 +717,6 @@ body:has(.portfolio) {
 @media (min-width: 860px) {
   .research {
     grid-template-columns: 1fr 1fr;
-  }
-  #mentions .short-links {
-    columns: 2;
-    column-gap: clamp(32px, 6vw, 96px);
-  }
-  #mentions li {
-    break-inside: avoid;
   }
 }
 .companies li {

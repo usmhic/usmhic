@@ -51,14 +51,10 @@ export const fr: SiteContent = {
       all: 'Toutes mes pull requests publiques',
     },
     research: {
-      title: 'Recherche',
-      lead: 'Traitement du signal et apprentissage automatique, appliqués à l’ECG.',
+      title: 'Recherche et écrits',
+      lead: 'Des études du signal du cœur, des articles, et des pages qui parlent de moi.',
       scope:
         'Ce que le signal du cœur peut nous dire : la maladie, l’identité, et ce qu’un capteur porté entend malgré le bruit.',
-    },
-    mentions: {
-      title: 'Presse et écrits',
-      lead: 'Des pages qui parlent de moi, et quelques-unes que j’ai écrites.',
     },
     career: {
       title: 'Parcours',

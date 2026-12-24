@@ -16,7 +16,7 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The gallery opens with collections for friends, events, travel and photography, placeholders until their photos are added. It then shows NASA Space Apps and NetComDays videos, played in place, and links to
   YouTube, Instagram and X. Pictures are read from
   `public/gallery/`. Its button in the header opens after a press and hold.
-- Press and articles as short links on the home page, beside research.
+- Press and articles as short links in the research section of the home page.
 - Structured data, a share picture for each page, and language links in the sitemap.
 
 ### Security

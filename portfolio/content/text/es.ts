@@ -51,14 +51,10 @@ export const es: SiteContent = {
       all: 'Todas mis pull requests públicas',
     },
     research: {
-      title: 'Investigación',
-      lead: 'Procesamiento de señales y aprendizaje automático, aplicados al ECG.',
+      title: 'Investigación y textos',
+      lead: 'Estudios de la señal del corazón, artículos y páginas que hablan de mí.',
       scope:
         'Lo que puede contarnos la señal del corazón: la enfermedad, la identidad y lo que un sensor oye entre el ruido.',
-    },
-    mentions: {
-      title: 'Prensa y textos',
-      lead: 'Páginas que hablan de mí, y algunas que escribí yo.',
     },
     career: {
       title: 'Trayectoria',

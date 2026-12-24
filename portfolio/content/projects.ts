@@ -282,15 +282,6 @@ export const career: { companies: { name: string; url: string }[]; text: Text }[
     },
   },
   {
-    companies: [{ name: 'Kubeuron', url: 'https://kubeuron.com' }],
-    text: {
-      en: 'Reputation management for local businesses',
-      fr: 'Gestion de réputation pour les commerces de proximité',
-      es: 'Gestión de reputación para negocios locales',
-      ar: 'سمعةٌ طيّبة تُصان لدكاكين الحيّ',
-    },
-  },
-  {
     companies: [{ name: 'Osas Cloud', url: 'https://osas.cloud' }],
     text: {
       en: 'Building quality software',

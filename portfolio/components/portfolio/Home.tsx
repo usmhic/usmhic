@@ -105,8 +105,8 @@ export function Home() {
       <p className="about">{content.about}</p>
 
       <Section id="research" title={sections.research.title} lead={sections.research.lead}>
+        <p className="research-scope">{sections.research.scope}</p>
         <div className="research">
-          <p>{sections.research.scope}</p>
           <ul className="short-links">
             {research.map((study) => (
               <li key={study.name}>
@@ -117,22 +117,19 @@ export function Home() {
               </li>
             ))}
           </ul>
+          <ul className="short-links" id="writing">
+            {mentions.map((mention) => (
+              <li key={mention.url}>
+                <a href={mention.url} target="_blank" rel="noreferrer">
+                  <bdi>{mention.title[language]}</bdi>
+                </a>
+                <span>
+                  {mention.source}, {mention.date}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Section>
-
-      <Section id="mentions" title={sections.mentions.title} lead={sections.mentions.lead}>
-        <ul className="short-links">
-          {mentions.map((mention) => (
-            <li key={mention.url}>
-              <a href={mention.url} target="_blank" rel="noreferrer">
-                <bdi>{mention.title[language]}</bdi>
-              </a>
-              <span>
-                {mention.source}, {mention.date}
-              </span>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section id="career" title={sections.career.title} lead={sections.career.lead}>

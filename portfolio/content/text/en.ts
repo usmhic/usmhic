@@ -50,12 +50,11 @@ export const en = {
       all: 'All my public pull requests',
     },
     research: {
-      title: 'Research',
-      lead: 'Signal processing and machine learning, applied to the ECG.',
+      title: 'Research and writing',
+      lead: 'Studies of the heart’s signal, articles, and pages that mention me.',
       scope:
         'What the heart’s signal can tell us: disease, identity, and what a wearable hears through the noise.',
     },
-    mentions: { title: 'Press and writing', lead: 'Pages that mention me, and a few I wrote.' },
     career: {
       title: 'Career',
       lead: 'Where I work, and where I have worked.',
