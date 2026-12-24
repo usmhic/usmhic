@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUp, BriefcaseBusiness, Languages, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
+import { ArrowUp, BriefcaseBusiness, IdCard, Languages, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 import { useTheme } from "@/lib/theme";
 import { localPath } from "@/lib/site";
@@ -155,9 +155,6 @@ function Nav() {
           </Link>
         ))}
         <Link href={to("/#contact")}>{nav.contact}</Link>
-        <Link href={to("/card/")} aria-current={page === "/card/" ? "page" : undefined}>
-          {nav.card}
-        </Link>
         <div className="menu-languages">
           <LanguageLinks />
         </div>
@@ -171,6 +168,15 @@ function Nav() {
         >
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
+        <Link
+          className="card-button"
+          href={to("/card/")}
+          aria-label={nav.card}
+          title={nav.card}
+          aria-current={page === "/card/" ? "page" : undefined}
+        >
+          <IdCard size={20} />
+        </Link>
         <GalleryButton onGallery={page === "/gallery/"} />
         <button
           ref={button}

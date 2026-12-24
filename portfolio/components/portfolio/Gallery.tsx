@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
 import { Socials } from "@/components/portfolio/Socials";
-import { albums as albumList, mentions } from "@/content/gallery";
+import { albums as albumList, mentions, videos, type Video } from "@/content/gallery";
+import { socials } from "@/content/site";
 import { useLanguage } from "@/lib/language";
 import type { AlbumPhotos } from "@/lib/albums";
 import "./gallery.css";
@@ -78,11 +79,38 @@ function Viewer({
   );
 }
 
+/** A picture until it is played, so YouTube loads nothing before that. */
+function VideoCard({ video, play }: { video: Video; play: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <li>
+      <div className="video">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+            title={video.title}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`${play}: ${video.title}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+            <img src={`${basePath}/videos/${video.id}.webp`} alt="" loading="lazy" decoding="async" />
+            <Play size={28} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      <h3 dir="auto">{video.title}</h3>
+    </li>
+  );
+}
+
 export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
   const { language, content } = useLanguage();
   const { gallery } = content;
   const [open, setOpen] = useState<{ album: string; index: number } | null>(null);
 
+  const channel = socials.find((s) => s.id === "youtube")?.url;
   const shown = albums.map(({ id, files }) => {
     const album = albumList.find((a) => a.id === id)!;
     const pictures = files.map((file) => ({
@@ -127,6 +155,26 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
         />
       </section>
 
+      {videos.length > 0 && (
+        <section id="videos" aria-labelledby="videos-title">
+          <header className="section-head">
+            <h2 id="videos-title">{gallery.videos.title}</h2>
+            <p>{gallery.videos.lead}</p>
+          </header>
+          <ul className="videos">
+            {videos.map((video) => (
+              <VideoCard key={video.id} video={video} play={gallery.videos.play} />
+            ))}
+          </ul>
+          {channel && (
+            <a className="text-link" href={channel} target="_blank" rel="noreferrer">
+              {gallery.videos.all}
+              <ArrowUpRight className="flip" size={16} aria-hidden="true" />
+            </a>
+          )}
+        </section>
+      )}
+
       <section id="mentions" aria-labelledby="mentions-title">
         <header className="section-head">
           <h2 id="mentions-title">{gallery.mentions.title}</h2>
@@ -135,6 +183,21 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
         <ul className="mentions">
           {mentions.map((mention) => (
             <li key={mention.id}>
+              {mention.image ? (
+                // eslint-disable-next-line @next/next/no-img-element -- static export
+                <img
+                  src={`${basePath}/mentions/${mention.image}.webp`}
+                  alt=""
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <p className="mention-cover" aria-hidden="true">
+                  {mention.source}
+                </p>
+              )}
               <p className="mention-kind">
                 <strong>{gallery.kinds[mention.kind]}</strong>
                 <span>{[mention.source, mention.date].filter(Boolean).join(", ")}</span>
@@ -147,7 +210,6 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
                 </h3>
                 <p>{mention.text[language]}</p>
               </div>
-              <ArrowUpRight className="flip" size={24} aria-hidden="true" />
             </li>
           ))}
         </ul>
@@ -159,7 +221,7 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
             <h2 id={`${album.id}-title`}>{album.title[language]}</h2>
             <p>{album.lead[language]}</p>
           </header>
-          <ul className={`album${album.figures ? " has-figures" : ""}`}>
+          <ul className="album">
             {album.pictures.map((picture, index) => (
               <li key={picture.src}>
                 <button

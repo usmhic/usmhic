@@ -24,6 +24,8 @@ export type Mention = {
   title: Text;
   text: Text;
   url: string;
+  /** `public/mentions/<image>.webp`, 1200 × 750. */
+  image?: string;
 };
 
 const linkedin = 'https://www.linkedin.com/in/usmhic/';
@@ -31,26 +33,8 @@ const linkedin = 'https://www.linkedin.com/in/usmhic/';
 /** Newest first. */
 export const mentions: Mention[] = [
   {
-    id: 'j2di-2026',
-    kind: 'research',
-    source: 'J2DI 2026',
-    date: '',
-    title: {
-      en: 'Reading the thyroid in a heartbeat',
-      fr: 'Lire la thyroïde dans un battement',
-      es: 'Leer la tiroides en un latido',
-      ar: 'حين تبوح النبضة بسرّ الغدة',
-    },
-    text: {
-      en: 'A poster submitted to the doctoral day on intelligent digital transformation, on finding hyperthyroidism in the ECG.',
-      fr: 'Un poster soumis à la journée doctorale sur la transformation digitale intelligente : repérer l’hyperthyroïdie dans l’ECG.',
-      es: 'Un póster presentado a la jornada doctoral sobre transformación digital inteligente: detectar el hipertiroidismo en el ECG.',
-      ar: 'ملصق بحثي قُدّم إلى اليوم الدكتورالي حول التحول الرقمي الذكي، عن كشف فرط نشاط الغدة الدرقية في تخطيط القلب.',
-    },
-    url: 'https://github.com/usmhic/ecg-thyroid',
-  },
-  {
     id: 'taliware',
+    image: 'taliware',
     kind: 'team',
     source: 'Taliware',
     date: '',
@@ -108,6 +92,7 @@ export const mentions: Mention[] = [
   },
   {
     id: 'space-apps-2021',
+    image: 'space-apps-2021',
     kind: 'award',
     source: 'LinkedIn',
     date: '2021',
@@ -118,10 +103,10 @@ export const mentions: Mention[] = [
       ar: 'تحدي ناسا لتطبيقات الفضاء، الدار البيضاء: الجائزة المحلية الأولى ونهائي عالمي',
     },
     text: {
-      en: 'October 2021.',
-      fr: 'Octobre 2021.',
-      es: 'Octubre de 2021.',
-      ar: 'أكتوبر 2021.',
+      en: 'October 2021, with The Climate Hackers and their project Warmning.',
+      fr: 'Octobre 2021, avec The Climate Hackers et leur projet Warmning.',
+      es: 'Octubre de 2021, con The Climate Hackers y su proyecto Warmning.',
+      ar: 'أكتوبر 2021، مع فريق The Climate Hackers ومشروع Warmning.',
     },
     url: linkedin,
   },
@@ -146,6 +131,7 @@ export const mentions: Mention[] = [
   },
   {
     id: 'space-apps-2019',
+    image: 'space-apps-2019',
     kind: 'award',
     source: 'NASA Space Apps',
     date: '2019',
@@ -156,10 +142,10 @@ export const mentions: Mention[] = [
       ar: 'تحدي ناسا لتطبيقات الفضاء، المغرب: الجائزة المحلية الأولى وترشيح عالمي',
     },
     text: {
-      en: 'With team UT, on the “1UP for NASA Earth” challenge.',
-      fr: 'Avec l’équipe UT, sur le défi « 1UP for NASA Earth ».',
-      es: 'Con el equipo UT, en el reto «1UP for NASA Earth».',
-      ar: 'مع فريق UT، في تحدي «1UP for NASA Earth».',
+      en: 'With team UT and Infinity, a web game that travels from the Big Bang to the birth of the Earth.',
+      fr: 'Avec l’équipe UT et Infinity, un jeu web qui voyage du Big Bang à la naissance de la Terre.',
+      es: 'Con el equipo UT e Infinity, un juego web que viaja del Big Bang al nacimiento de la Tierra.',
+      ar: 'مع فريق UT ولعبة Infinity، رحلة على الويب من الانفجار العظيم إلى مولد الأرض.',
     },
     url: 'https://2019.spaceappschallenge.org/challenges/living-our-world/1up-nasa-earth/teams/ut/members/',
   },
@@ -170,14 +156,10 @@ export type Album = {
   id: string;
   title: Text;
   lead: Text;
-  /** Figures are shown whole; photos fill their frame. */
-  figures?: boolean;
   /** File names without extension, for an order that isn't alphabetical. */
   order?: string[];
   captions?: Record<string, Text>;
 };
-
-const same = (name: string): Text => ({ en: name, fr: name, es: name, ar: name });
 
 export const albums: Album[] = [
   {
@@ -190,61 +172,28 @@ export const albums: Album[] = [
       ar: 'أمكنة، وضوء، ووجوه.',
     },
   },
-  {
-    id: 'openings',
-    title: { en: 'Opening lines', fr: 'Premières phrases', es: 'Primeras frases', ar: 'مطالع' },
-    lead: {
-      en: 'The first screen of each project’s website.',
-      fr: 'Le premier écran du site de chaque projet.',
-      es: 'La primera pantalla de la web de cada proyecto.',
-      ar: 'أول ما تقع عليه العين في موقع كل مشروع.',
-    },
-    order: ['moulballon', 'lbeldi', 'skadoosh', 'maalem', 'freesolo', 'localm'],
-    captions: {
-      moulballon: same('Moul Ballon'),
-      lbeldi: same('Lbeldi'),
-      skadoosh: same('Skadoosh'),
-      maalem: same('Maalem'),
-      freesolo: same('FreeSolo'),
-      localm: same('LocalM'),
-    },
-  },
-  {
-    id: 'heartbeats',
-    figures: true,
-    title: { en: 'Heartbeats', fr: 'Battements', es: 'Latidos', ar: 'نبضات' },
-    lead: {
-      en: 'Figures from my ECG research. Each person’s beat has its own shape.',
-      fr: 'Figures de mes recherches sur l’ECG. Le battement de chacun a sa propre forme.',
-      es: 'Figuras de mi investigación sobre el ECG. El latido de cada persona tiene su forma.',
-      ar: 'رسوم من أبحاثي في تخطيط القلب. لكل إنسان نبضة لا تشبه سواها.',
-    },
-    order: ['beats', 'stages', 'tsne', 'heatmap'],
-    captions: {
-      beats: {
-        en: 'Six people, six heartbeats',
-        fr: 'Six personnes, six battements',
-        es: 'Seis personas, seis latidos',
-        ar: 'ستة أشخاص، وست نبضات',
-      },
-      stages: {
-        en: 'From a recording to one beat',
-        fr: 'D’un enregistrement à un battement',
-        es: 'De una grabación a un latido',
-        ar: 'من التسجيل إلى نبضة واحدة',
-      },
-      tsne: {
-        en: '747 beats from 30 people',
-        fr: '747 battements de 30 personnes',
-        es: '747 latidos de 30 personas',
-        ar: '747 نبضة من 30 شخصًا',
-      },
-      heatmap: {
-        en: 'How well each model knows each person',
-        fr: 'À quel point chaque modèle reconnaît chacun',
-        es: 'Cuánto reconoce cada modelo a cada persona',
-        ar: 'كم يعرف كل نموذج كل شخص',
-      },
-    },
-  },
+];
+
+/** Videos from the YouTube channel, in the order shown. The picture is `public/videos/<id>.webp`. */
+export type Video = {
+  /** The part after `watch?v=`. */
+  id: string;
+  title: string;
+};
+
+export const videos: Video[] = [
+  { id: 'iCQ1AmaqM2s', title: 'How to escape Earth’s gravity?' },
+  { id: '1fR8A4u52mI', title: 'Street Art in Tangier' },
+  { id: 'Lm_ohbWX7n4', title: 'NASA International Space Apps Challenge, Casablanca' },
+  { id: '-X3BSdgm6To', title: 'Our Cosmic Address' },
+  { id: 'a-Kra1LWgE4', title: 'Inertia: A Force That Is Not A Force!?' },
+  { id: 'yzPhw6HY0Ro', title: 'Jebel Musa' },
+  { id: 'f_yCAY3U8A8', title: 'After Quarantine.' },
+  { id: 'pDWceMZH_fw', title: 'From Earth To Mars' },
+  { id: 'e0viOg1Ed-g', title: 'How to land on the MOON?' },
+  { id: 'VJi2yWTuD6U', title: 'تمدد الزمن، جوائز المغرب العلمي' },
+  { id: '5EuCYBgb5_U', title: 'Warmning, SpaceApps 2021' },
+  { id: 'p5W8rLsyS_M', title: 'netcomdayz_2023' },
+  { id: 'V3uzTaEehzI', title: 'The very first video I edited.' },
+  { id: 'STZD7jXx4ac', title: 'combat' },
 ];

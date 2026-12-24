@@ -95,6 +95,7 @@ export const fr: SiteContent = {
       'L’accueil parle de travail. Ici, c’est le reste : les endroits où mon nom est apparu, ce que j’ai écrit, et des images à garder.',
     portrait: 'Oussama dehors, lunettes de soleil, un vieux pont de pierre derrière lui',
     follow: 'Me retrouver sur',
+    videos: { title: 'À regarder', lead: 'Sur ma chaîne YouTube.', play: 'Lire', all: 'YouTube' },
     mentions: { title: 'Vu ailleurs', lead: 'Chacun s’ouvre là où il a été publié.' },
     kinds: {
       award: 'Prix',

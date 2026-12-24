@@ -10,7 +10,7 @@ Fumadocs app deployed to GitHub Pages.
 
 - `/` is the professional side: open source, research and career.
 - `/gallery/` is the other side: mentions, writing, accounts and pictures. Its button in the
-  header opens after a press and hold.
+  header opens after a press and hold. The card has its own button beside it.
 - `/card/` is a digital business card. A switch turns it over and shows the private details.
 
 Client projects belong on [osas.cloud](https://osas.cloud), never here or in the profile README.
@@ -60,9 +60,12 @@ Where the current pictures come from:
 - **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/photos/`. They appear at the
   next build; the album stays hidden while it is empty. Remove location data from the files
   first, and never add a private photo: anyone can download what is in `public/`.
-- **Mentions** (news, talks, videos, posts): add an entry to `mentions` in `content/gallery.ts`.
-  Open the link first and check that it is about the right person.
-- **Accounts:** set the `url` of YouTube, Instagram or X in `content/site.ts`. An account without
+- **Videos:** add the YouTube id and title to `videos` in `content/gallery.ts` and save its
+  picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
+- **Mentions** (news, talks, posts): add an entry to `mentions` in `content/gallery.ts`.
+  Open the link first and check that it is about the right person. Save a picture as
+  `public/mentions/<image>.webp` (1200 × 750); without one the page's name is the cover.
+- **Accounts:** set the `url` in `content/site.ts`. An account without
   a `url` is not shown. It is also added to the structured data.
 
 ## Private details

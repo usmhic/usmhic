@@ -36,9 +36,9 @@ export const person = {
 
 /** An account without an address yet is not shown. Fill it in and it appears everywhere. */
 export const socials: { id: string; name: string; url: string | null }[] = [
-  { id: 'youtube', name: 'YouTube', url: null },
-  { id: 'instagram', name: 'Instagram', url: null },
-  { id: 'x', name: 'X', url: null },
+  { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@OussamaHichou' },
+  { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/usmhic/' },
+  { id: 'x', name: 'X', url: 'https://x.com/usmhic' },
   { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/usmhic/' },
   { id: 'github', name: 'GitHub', url: 'https://github.com/usmhic' },
   { id: 'medium', name: 'Medium', url: 'https://medium.com/@usmhic' },

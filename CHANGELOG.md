@@ -11,7 +11,8 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   so search engines can list them: `/`, `/fr/`, `/es/` and `/ar/`.
 - A digital card at `/card/`: a switch turns it over to show the contact details, a contact file
   and a QR code.
-- The gallery lists where Oussama is mentioned, his accounts, and picture albums read from
+- The gallery shows videos from YouTube, played in place, where Oussama is mentioned, links to
+  YouTube, Instagram and X, and picture albums read from
   `public/gallery/`. Its button in the header opens after a press and hold.
 - Structured data, a share picture for each page, and language links in the sitemap.
 

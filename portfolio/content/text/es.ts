@@ -95,6 +95,7 @@ export const es: SiteContent = {
       'La página principal habla de trabajo. Esto es lo demás: dónde apareció mi nombre, lo que escribí e imágenes que merece la pena guardar.',
     portrait: 'Oussama al aire libre, con gafas de sol y un viejo puente de piedra detrás',
     follow: 'Encuéntrame en',
+    videos: { title: 'Para ver', lead: 'De mi canal de YouTube.', play: 'Reproducir', all: 'YouTube' },
     mentions: { title: 'Visto por ahí', lead: 'Cada uno se abre donde se publicó.' },
     kinds: {
       award: 'Premio',

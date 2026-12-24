@@ -129,7 +129,7 @@ body:has(.portfolio) {
   align-items: center;
   gap: 4px;
 }
-.nav-settings :is(button:not(.hold), summary) {
+.nav-settings :is(button:not(.hold), summary, .card-button) {
   display: grid;
   place-items: center;
   width: 44px;
@@ -138,12 +138,15 @@ body:has(.portfolio) {
   font-size: 14px;
   font-weight: 600;
 }
-.nav-settings :is(button:not(.hold), summary):hover {
+.nav-settings :is(button:not(.hold), summary, .card-button):hover {
   background: var(--pf-panel);
 }
 .nav-settings button.menu-button:not(.hold),
 .menu-languages {
   display: none;
+}
+.nav-settings .card-button[aria-current] {
+  background: var(--pf-panel);
 }
 .language-picker {
   position: relative;
@@ -870,10 +873,30 @@ body:has(.portfolio) {
     padding: 0;
   }
   .portfolio-nav {
-    gap: 8px;
+    gap: 6px;
+  }
+  .wordmark {
+    font-size: 15px;
   }
   .nav-settings {
-    gap: 2px;
+    gap: 0;
+  }
+  .portfolio .nav-settings > :is(button, a) {
+    width: 40px;
+    min-width: 40px;
+  }
+}
+
+@media (max-width: 359px) {
+  .wordmark {
+    font-size: 14px;
+  }
+  .portfolio .nav-settings > :is(button, a) {
+    width: 36px;
+    min-width: 36px;
+  }
+  .portfolio .gallery-button {
+    min-height: 36px;
   }
 }
 

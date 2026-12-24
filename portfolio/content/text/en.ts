@@ -94,6 +94,7 @@ export const en = {
       'The home page is about work. This is the rest: where my name turned up, what I wrote, and pictures worth keeping.',
     portrait: 'Oussama outdoors, in sunglasses, with an old stone bridge behind',
     follow: 'Find me on',
+    videos: { title: 'Watch', lead: 'From my YouTube channel.', play: 'Play', all: 'YouTube' },
     mentions: { title: 'Seen elsewhere', lead: 'Every one opens where it was first published.' },
     kinds: {
       award: 'Award',
