@@ -15,7 +15,7 @@ import {
   type GalleryItem,
 } from "@/content/gallery";
 import { Artwork } from "./Artwork";
-import { PortfolioFooter, PortfolioNav, SkipLink } from "./Chrome";
+import { Shell } from "./Chrome";
 
 const accessHash = (process.env.NEXT_PUBLIC_GALLERY_ACCESS_HASH ?? "").trim().toLowerCase();
 const contactEmail = "me@osas.cloud";
@@ -46,11 +46,22 @@ export function Gallery() {
   const items = galleryItems.filter((item) => filter === "all" || item.category === filter);
   const viewable = items.filter((item) => !isLocked(item));
 
+  const dialogs = (
+    <>
+      <RequestDialog
+        copy={copy}
+        subject={requestFor}
+        onClose={() => setRequestFor(null)}
+        onUnlock={() => {
+          if (!unlocked) toggleAccess();
+        }}
+      />
+      <Lightbox copy={copy} items={viewable} index={viewing} onIndex={setViewing} />
+    </>
+  );
+
   return (
-    <div className="portfolio gallery-page" id="top">
-      <SkipLink />
-      <PortfolioNav />
-      <main id="main">
+    <Shell className="gallery-page" outside={dialogs}>
         <section className="gallery-hero" aria-labelledby="gallery-title">
           <Link className="back-link" href="/">
             <ArrowLeft size={15} />
@@ -134,19 +145,7 @@ export function Gallery() {
             </button>
           </p>
         )}
-      </main>
-      <PortfolioFooter />
-
-      <RequestDialog
-        copy={copy}
-        subject={requestFor}
-        onClose={() => setRequestFor(null)}
-        onUnlock={() => {
-          if (!unlocked) toggleAccess();
-        }}
-      />
-      <Lightbox copy={copy} items={viewable} index={viewing} onIndex={setViewing} />
-    </div>
+    </Shell>
   );
 }
 

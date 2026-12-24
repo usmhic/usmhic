@@ -11,7 +11,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
 });
 
@@ -20,8 +20,8 @@ const storageKey = "osas-theme";
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, toggleTheme] = usePreference<Theme>(
     storageKey,
-    "dark",
     "light",
+    "dark",
   );
 
   useEffect(() => {

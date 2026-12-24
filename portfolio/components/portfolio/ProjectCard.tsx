@@ -1,99 +1,92 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Github, Globe } from "lucide-react";
-import { projectImages, type Project } from "@/content/site";
+import { ArrowUpRight } from "lucide-react";
+import { linkLabels, type Project } from "@/content/projects";
+import { siteContent, type Language } from "@/content/site";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const picture = (name: string) => `${basePath}/projects/${name}.webp`;
 
-export function ProjectCard({
-  project,
-  index,
-  statusLabel,
-  comingSoonLabel,
-}: {
-  project: Project;
-  index: number;
-  statusLabel: string;
-  comingSoonLabel: string;
-}) {
-  const image = projectImages[project.name];
-  const primary =
-    project.links.find((l) => !l.comingSoon && l.kind === "website") ??
-    project.links.find((l) => !l.comingSoon);
-  const host = primary ? new URL(primary.url).host.replace(/^www\./, "") : null;
-
-  const visual = image && (
-    <>
-      {image.fit === "screen" && (
-        <span className="window-bar" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          {host && <small>{host}</small>}
-        </span>
-      )}
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-      <img
-        src={basePath + image.src}
-        alt={`${project.name} preview`}
-        loading="lazy"
-        decoding="async"
-      />
-    </>
-  );
-  const visualProps = {
-    className: `project-visual fit-${image?.fit ?? "none"}`,
-    style: { "--tint": image?.tint } as CSSProperties,
-  };
-
+export function ProjectLinks({ project, language }: { project: Project; language: Language }) {
   return (
-    <article className="project-card" data-reveal>
-      {primary ? (
+    <p className="project-links">
+      {project.links.map((link) => (
         <a
-          {...visualProps}
-          href={primary.url}
+          key={link.label}
+          href={link.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${project.name} — ${primary.label}`}
+          aria-label={`${project.name}: ${linkLabels[link.label][language]}`}
         >
-          {visual}
-          <span className="visual-cta" aria-hidden="true">
-            <ArrowUpRight size={18} />
-          </span>
+          {linkLabels[link.label][language]}
+          <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-      ) : (
-        <div {...visualProps}>{visual}</div>
-      )}
-      <div className="project-body">
-        <div className="project-head">
-          <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-          <h3>{project.name}</h3>
-          <span className={`project-status status-${project.status}`}>
-            <i />
-            {statusLabel}
-          </span>
-        </div>
-        <p>{project.description}</p>
-        <div className="project-tags">
-          {project.tags.slice(0, 4).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-        <div className="project-destinations">
-          {project.links.map((link) =>
-            link.comingSoon ? (
-              <span key={link.kind} className="coming-soon">
-                {link.label} · {comingSoonLabel}
-              </span>
-            ) : (
-              <a key={link.kind} href={link.url} target="_blank" rel="noreferrer">
-                {link.kind === "source" ? <Github size={15} /> : link.kind === "website" ? <Globe size={15} /> : null}
-                {link.label}
-                <ArrowUpRight size={14} />
-              </a>
-            ),
-          )}
-          {project.links.length === 0 && <span className="coming-soon">{comingSoonLabel}</span>}
-        </div>
+      ))}
+    </p>
+  );
+}
+
+/** A project on its own brand colour, with its real screens. */
+export function ProjectCard({
+  project,
+  language,
+  size,
+}: {
+  project: Project;
+  language: Language;
+  /** Columns taken in the twelve-column grid on wide screens. */
+  size: 4 | 5 | 6 | 7 | 12;
+}) {
+  const { card, status } = siteContent[language];
+  const facts = [
+    ...project.tools,
+    project.license && `${project.license} ${card.license}`,
+  ].filter(Boolean);
+  const alt = `${project.name}: ${project.alt[language]}`;
+
+  return (
+    <article
+      id={project.id}
+      className={`project span-${size} on-${project.ink}${project.figure ? " has-figure" : ""}`}
+      style={{ "--color": project.color } as CSSProperties}
+    >
+      <div className="project-text">
+        <h3>
+          {project.name}
+          {project.status && <small>{status[project.status]}</small>}
+        </h3>
+        <p>{project.text[language]}</p>
+        <ProjectLinks project={project} language={language} />
+        {facts.length > 0 && (
+          <ul className="project-facts">
+            {facts.map((fact) => (
+              <li key={fact as string}>{fact}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="project-screens">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+        <img
+          className="screen"
+          src={picture(project.image)}
+          alt={project.figure ? alt : `${alt} (${card.preview})`}
+          width={1440}
+          height={project.figure ? 960 : 900}
+          loading="lazy"
+          decoding="async"
+        />
+        {project.phone && (
+          // eslint-disable-next-line @next/next/no-img-element -- static export
+          <img
+            className="phone"
+            src={picture(`${project.image}-phone`)}
+            alt={`${project.name} ${card.phone}`}
+            width={390}
+            height={844}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </div>
     </article>
   );

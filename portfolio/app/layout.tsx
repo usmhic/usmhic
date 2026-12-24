@@ -8,21 +8,23 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
+const description =
+  'Open-source projects, ECG research and products by Oussama Hichou, a tech lead turning messy problems into simple products: Apikee, LocalM, FreeSolo, Moul Ballon, Maalem, Lbeldi and more.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(primarySiteUrl),
   title: {
-    default: 'oussama.hichou.me - Software design, engineering, and product systems',
+    default: 'Oussama Hichou, tech lead: open source, research and products',
     template: '%s | oussama.hichou.me',
   },
-  description:
-    'oussama.hichou.me designs and builds sharp, reliable software for founders, teams, and operators who need polished products shipped with care.',
+  description,
   keywords: [
-    'oussama.hichou.me',
-    'software engineering',
-    'product design',
-    'web applications',
-    'Next.js development',
-    'technical consulting',
+    'Oussama Hichou',
+    'usmhic',
+    'tech lead',
+    'open source',
+    'developer tools',
+    'ECG research',
   ],
   applicationName: 'oussama.hichou.me',
   authors: [{ name: 'usmhic', url: 'https://github.com/usmhic' }],
@@ -44,24 +46,22 @@ export const metadata: Metadata = {
     type: 'website',
     url: primarySiteUrl,
     siteName: 'oussama.hichou.me',
-    title: 'oussama.hichou.me - Software design, engineering, and product systems',
-    description:
-      'Sharp, reliable software for founders, teams, and operators who need polished products shipped with care.',
+    title: 'Oussama Hichou, tech lead: open source, research and products',
+    description,
     images: [
       {
-        url: '/og/docs/image.png',
+        url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'oussama.hichou.me',
+        alt: 'I turn messy problems into simple products',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'oussama.hichou.me - Software design, engineering, and product systems',
-    description:
-      'Sharp, reliable software for founders, teams, and operators who need polished products shipped with care.',
-    images: ['/og/docs/image.png'],
+    title: 'Oussama Hichou, tech lead: open source, research and products',
+    description,
+    images: ['/og.png'],
   },
   robots: {
     index: true,
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${inter.className} dark`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.className} light`} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <Provider>{children}</Provider>
       </body>

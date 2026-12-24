@@ -1,16 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 import { useTheme } from "@/lib/theme";
+import { mona } from "@/lib/font";
 import { galleryCopy } from "@/content/gallery";
 
-const spySections = ["projects", "about", "gallery", "contact"] as const;
+/** The sections of the profile README, in its order. */
+const sections = [
+  ["open-source", "openSource"],
+  ["research", "research"],
+  ["tools", "tools"],
+  ["contributions", "contributions"],
+  ["work", "ventures"],
+  ["proprietary", "proprietary"],
+] as const;
 
-/** Tracks which home section is in view so the nav can highlight it. */
+/** The id of the section in the middle of the screen. */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
@@ -19,100 +28,129 @@ function useActiveSection(enabled: boolean) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) setActive(entry.target.id);
+          else setActive((id) => (id === entry.target.id ? null : id));
         }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const id of spySections) {
+    for (const [id] of sections) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
-    const onTop = () => window.scrollY < 200 && setActive(null);
-    window.addEventListener("scroll", onTop, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onTop);
-    };
+    return () => observer.disconnect();
   }, [enabled]);
   return active;
 }
 
-export function PortfolioNav() {
+function Nav() {
   const { language, content, toggleLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const pathname = usePathname();
-  const fr = language === "fr";
-  const onGallery = pathname?.startsWith("/gallery");
+  const onGallery = usePathname()?.startsWith("/gallery") ?? false;
   const active = useActiveSection(!onGallery);
-  const spy = (id: string) => (active === id ? "is-active" : undefined);
-  const projectCount =
-    content.projects.openSource.length + content.projects.proprietary.length;
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const { nav } = content;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    // Past this width the links are always visible.
+    const wide = window.matchMedia("(min-width: 1100px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="portfolio-nav">
-      <Link className="wordmark" href="/" aria-label="Oussama Hichou — home">
-        oh<span>.</span>
+    <header className="portfolio-nav" data-open={open || undefined}>
+      <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
+        Oussama Hichou
       </Link>
-      <nav aria-label={fr ? "Navigation principale" : "Main navigation"}>
-        <Link href="/#projects" className={spy("projects")}>
-          {content.nav.work}
-          <span>{String(projectCount).padStart(2, "0")}</span>
-        </Link>
-        <Link href="/#about" className={spy("about")}>
-          {content.nav.about}
-        </Link>
-        <Link
-          href="/gallery"
-          aria-current={onGallery ? "page" : undefined}
-          className={spy("gallery")}
-        >
+      <nav id="site-menu" aria-label={nav.label} onClick={() => setOpen(false)}>
+        {sections.map(([id, key]) => (
+          <Link key={id} href={`/#${id}`} className={active === id ? "is-active" : undefined}>
+            {nav[key]}
+          </Link>
+        ))}
+        <Link href="/gallery" aria-current={onGallery ? "page" : undefined}>
           {galleryCopy[language].navLabel}
         </Link>
-        <Link href="/#contact" className={spy("contact")}>
-          {content.nav.contact}
-          <ArrowUpRight size={14} />
-        </Link>
+        <Link href="/#contact">{nav.contact}</Link>
       </nav>
       <div className="nav-settings">
-        <button onClick={toggleLanguage} aria-label={content.nav.switchToLanguage}>
-          {fr ? "EN" : "FR"}
+        <button
+          onClick={toggleLanguage}
+          aria-label={nav.switchToLanguage}
+          lang={language === "fr" ? "en" : "fr"}
+        >
+          {language === "fr" ? "EN" : "FR"}
         </button>
         <button
           onClick={toggleTheme}
-          aria-label={
-            theme === "dark" ? content.nav.switchToLight : content.nav.switchToDark
-          }
+          aria-label={theme === "dark" ? nav.switchToLight : nav.switchToDark}
           suppressHydrationWarning
         >
-          {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button
+          ref={button}
+          className="menu-button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? nav.close : nav.menu}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
     </header>
   );
 }
 
-export function PortfolioFooter() {
-  const { language } = useLanguage();
-  const fr = language === "fr";
+/** Header, main and footer around every portfolio page. */
+export function Shell({
+  children,
+  className = "",
+  outside,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Dialogs and other parts that do not belong in `main`. */
+  outside?: ReactNode;
+}) {
+  const { content } = useLanguage();
   return (
-    <footer className="portfolio-footer">
-      <Link className="wordmark" href="/">
-        oh<span>.</span>
-      </Link>
-      <span>© {new Date().getFullYear()} Oussama Hichou</span>
-      <a href="#top">
-        {fr ? "Tout en haut" : "Back to top"}
-        <ArrowUpRight size={15} />
+    <div className={`portfolio ${mona.variable} ${className}`} id="top">
+      <a className="skip-link" href="#main">
+        {content.nav.skip}
       </a>
-    </footer>
-  );
-}
-
-export function SkipLink() {
-  const { language } = useLanguage();
-  return (
-    <a className="skip-link" href="#main">
-      {language === "fr" ? "Aller au contenu" : "Skip to content"}
-    </a>
+      <Nav />
+      <main id="main">{children}</main>
+      <footer className="portfolio-footer">
+        <p className="motto">
+          {content.motto.map((word) => (
+            <span key={word}>{word}</span>
+          ))}
+        </p>
+        <div>
+          <span>© {new Date().getFullYear()} Oussama Hichou</span>
+          <a href="#top">
+            {content.nav.top}
+            <ArrowUp size={16} />
+          </a>
+        </div>
+      </footer>
+      {outside}
+    </div>
   );
 }

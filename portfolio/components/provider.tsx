@@ -12,7 +12,7 @@ export function Provider({ children }: { children: ReactNode }) {
         <RootProvider
           search={{ SearchDialog }}
           theme={{
-            defaultTheme: 'dark',
+            defaultTheme: 'light',
             enableSystem: false,
             storageKey: 'osas-theme',
           }}

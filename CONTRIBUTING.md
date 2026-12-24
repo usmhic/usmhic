@@ -8,7 +8,7 @@ you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 Install the versions in `mise.toml`, then:
 
 ```bash
-cd oussama.hichou.me
+cd portfolio
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -22,7 +22,7 @@ commits focused and imperative. Project information belongs in
 Before opening a pull request, run:
 
 ```bash
-cd oussama.hichou.me
+cd portfolio
 pnpm run types:check
 pnpm run lint
 pnpm run build
