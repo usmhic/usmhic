@@ -11,7 +11,8 @@ Fumadocs app deployed to GitHub Pages.
 - `/` is the professional side: open source, research and career.
 - `/gallery/` is the other side: travel pictures, videos, mentions and accounts. Its button in the
   header opens after a press and hold. The card has its own button beside it.
-- `/card/` is a digital business card. A switch turns it over and shows the private details.
+- `/card/` is a digital business card. It fits the screen without scrolling. A press
+  and hold shows the private details.
 
 Client projects belong on [osas.cloud](https://osas.cloud), never here or in the profile README.
 The page is black and white; each project brings its own colour and real screenshots, and
@@ -74,7 +75,7 @@ Where the current pictures come from:
 ## Private details
 
 The email and city are sealed in `lib/contact.ts` and shown only after a press and hold
-or a switch. They must never appear as text in the repository, the pages or the structured data.
+on the home page or the card. They must never appear as text in the repository, the pages or the structured data.
 To change them, run `node scripts/seal.mjs '<json>'` and paste the result. This keeps scrapers
 away; it is not encryption, so don't seal anything that must stay secret.
 

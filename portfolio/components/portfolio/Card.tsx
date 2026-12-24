@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, Share2 } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
-import { CopyButton } from "@/components/portfolio/Email";
+import { LockedEmail } from "@/components/portfolio/Email";
 import { Socials } from "@/components/portfolio/Socials";
 import { person } from "@/content/site";
 import { useContact, type PrivateDetails } from "@/lib/contact";
@@ -35,20 +35,16 @@ function saveContact(details: PrivateDetails, role: string) {
 }
 
 export function Card() {
-  const { language, content, to } = useLanguage();
+  const { language, content } = useLanguage();
   const { card } = content;
-  const { details, unlock, lock } = useContact();
+  const { details } = useContact();
   const [shared, setShared] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  function toggle(event: MouseEvent) {
-    if (!event.nativeEvent.isTrusted) return;
-    if (details) lock();
-    else unlock();
-  }
+  // The address in the QR code. Shared links and scans open the same page.
+  const url = absoluteUrl("/card/");
   async function share() {
-    const url = absoluteUrl(to("/card/"));
     try {
       if (navigator.share) {
         await navigator.share({ title: content.seo.card.title, url });
@@ -64,74 +60,55 @@ export function Card() {
   }
 
   return (
-    <Shell className="is-card">
-      <div className="card-stage" data-flipped={details ? true : undefined}>
-        <article className="digital-card" aria-label={card.heading}>
-          <div className="card-face card-front" inert={Boolean(details)}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-            <img
-              className="card-portrait"
-              src={`${basePath}/oussama.webp`}
-              alt={person.name}
-              width={1080}
-              height={1440}
-            />
-            <div className="card-id">
-              <h1>{person.name}</h1>
-              <p>{card.role}</p>
-            </div>
+    <Shell className="is-card" footer={false}>
+      <article className="digital-card" aria-label={card.heading}>
+        <header>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+          <img src={`${basePath}/oussama.webp`} alt="" width={1080} height={1440} />
+          <div>
+            <h1>{person.name}</h1>
+            <p>
+              {card.role}
+              {details && <span>{details.city[language]}</span>}
+            </p>
           </div>
-          <div className="card-face card-back" inert={!details}>
-            {details && (
-              <>
-                <dl>
-                  <div>
-                    <dt>{card.email}</dt>
-                    <dd className="card-email" dir="ltr">
-                      <a href={`mailto:${details.email}`}>{details.email}</a>
-                      <CopyButton text={details.email} />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{card.city}</dt>
-                    <dd>{details.city[language]}</dd>
-                  </div>
-                </dl>
-                <button
-                  type="button"
-                  className="pill-button"
-                  onClick={() => saveContact(details, card.role)}
-                >
-                  <Download size={18} aria-hidden="true" />
-                  {card.save}
-                </button>
-                <figure>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                  <img src={`${basePath}/card-qr.svg`} alt={card.scan} width={29} height={29} />
-                </figure>
-              </>
-            )}
-          </div>
-        </article>
+        </header>
 
-        <button
-          type="button"
-          role="switch"
-          aria-checked={Boolean(details)}
-          className="flip-switch"
-          onClick={toggle}
-        >
-          <span className="switch" aria-hidden="true" />
-          {card.flip}
-        </button>
-        <p className="card-links">
+        <nav className="card-links" aria-label={card.links}>
           <Socials />
-          <button type="button" onClick={share}>
-            <Share2 size={18} aria-hidden="true" />
-            <span role="status">{shared ? card.shared : card.share}</span>
-          </button>
-        </p>
-      </div>
+        </nav>
+
+        <figure>
+          <a href={url}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+            <img src={`${basePath}/card-qr.svg`} alt={card.scan} width={29} height={29} />
+          </a>
+          <figcaption>
+            <span>{card.scan}</span>
+            <a href={url} dir="ltr">
+              {url.replace(/^https?:\/\/|\/$/g, "")}
+            </a>
+            <button type="button" onClick={share}>
+              <Share2 size={18} aria-hidden="true" />
+              <span role="status">{shared ? card.shared : card.share}</span>
+            </button>
+          </figcaption>
+        </figure>
+
+        <div className="card-contact">
+          <LockedEmail />
+          {details && (
+            <button
+              type="button"
+              className="pill-button"
+              onClick={() => saveContact(details, card.role)}
+            >
+              <Download size={18} aria-hidden="true" />
+              {card.save}
+            </button>
+          )}
+        </div>
+      </article>
     </Shell>
   );
 }

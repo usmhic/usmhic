@@ -13,7 +13,7 @@ export const en = {
     card: {
       title: 'Oussama Hichou, digital card',
       description:
-        'The digital business card of Oussama Hichou (usmhic), tech lead. Flip it to get in touch.',
+        'The digital business card of Oussama Hichou (usmhic), tech lead. Press and hold to get in touch.',
     },
   },
   nav: {
@@ -68,9 +68,7 @@ export const en = {
     phone: 'on a phone',
     heading: 'Digital card',
     role: 'Tech lead',
-    flip: 'Show the private side',
-    email: 'Email',
-    city: 'Based in',
+    links: 'Quick links',
     save: 'Save contact',
     share: 'Share card',
     shared: 'Link copied',

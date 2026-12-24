@@ -15,7 +15,7 @@ export const fr: SiteContent = {
     card: {
       title: 'Oussama Hichou, carte de visite numérique',
       description:
-        'La carte de visite numérique d’Oussama Hichou (usmhic), tech lead. Retournez-la pour le contacter.',
+        'La carte de visite numérique d’Oussama Hichou (usmhic), tech lead. Restez appuyé pour le contacter.',
     },
   },
   nav: {
@@ -69,9 +69,7 @@ export const fr: SiteContent = {
     phone: 'sur téléphone',
     heading: 'Carte numérique',
     role: 'Tech lead',
-    flip: 'Voir le côté privé',
-    email: 'E-mail',
-    city: 'Basé à',
+    links: 'Liens rapides',
     save: 'Enregistrer le contact',
     share: 'Partager la carte',
     shared: 'Lien copié',

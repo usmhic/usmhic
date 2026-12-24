@@ -17,7 +17,7 @@ export const ar: SiteContent = {
     card: {
       title: 'أسامة الهيشو، بطاقة رقمية',
       description:
-        'البطاقة الرقمية لأسامة الهيشو، Oussama Hichou (usmhic)، قائد تقني. اقلبها لتتواصل معه.',
+        'البطاقة الرقمية لأسامة الهيشو، Oussama Hichou (usmhic)، قائد تقني. اضغط مطوّلًا لتتواصل معه.',
     },
   },
   nav: {
@@ -71,9 +71,7 @@ export const ar: SiteContent = {
     phone: 'على الهاتف',
     heading: 'بطاقة رقمية',
     role: 'قائد تقني',
-    flip: 'أظهر الوجه الخفي',
-    email: 'البريد',
-    city: 'المقام',
+    links: 'روابط سريعة',
     save: 'احفظ جهة الاتصال',
     share: 'شارك البطاقة',
     shared: 'نُسخ الرابط',

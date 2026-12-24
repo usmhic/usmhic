@@ -198,11 +198,14 @@ export function Shell({
   children,
   className = "",
   outside,
+  footer = true,
 }: {
   children: ReactNode;
   className?: string;
   /** Dialogs and other parts that do not belong in `main`. */
   outside?: ReactNode;
+  /** Leave out the footer on a page that fits the screen. */
+  footer?: boolean;
 }) {
   const { content, to } = useLanguage();
   return (
@@ -212,22 +215,24 @@ export function Shell({
       </a>
       <Nav />
       <main id="main">{children}</main>
-      <footer className="portfolio-footer">
-        <p className="motto">
-          {content.motto.map((word) => (
-            <span key={word}>{word}</span>
-          ))}
-        </p>
-        <div>
-          <span>© {new Date().getFullYear()} Oussama Hichou</span>
-          <Link href={to("/gallery/")}>{content.nav.gallery}</Link>
-          <Link href={to("/card/")}>{content.nav.card}</Link>
-          <a href="#top">
-            {content.nav.top}
-            <ArrowUp size={16} />
-          </a>
-        </div>
-      </footer>
+      {footer && (
+        <footer className="portfolio-footer">
+          <p className="motto">
+            {content.motto.map((word) => (
+              <span key={word}>{word}</span>
+            ))}
+          </p>
+          <div>
+            <span>© {new Date().getFullYear()} Oussama Hichou</span>
+            <Link href={to("/gallery/")}>{content.nav.gallery}</Link>
+            <Link href={to("/card/")}>{content.nav.card}</Link>
+            <a href="#top">
+              {content.nav.top}
+              <ArrowUp size={16} />
+            </a>
+          </div>
+        </footer>
+      )}
       {outside}
     </div>
   );

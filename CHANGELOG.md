@@ -9,8 +9,8 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Arabic, in a literary voice and right to left, and Spanish. Each language has its own address,
   so search engines can list them: `/`, `/fr/`, `/es/` and `/ar/`.
-- A digital card at `/card/`: a switch turns it over to show the contact details, a contact file
-  and a QR code.
+- A digital card at `/card/`: one screen with quick links and a QR code. A press and hold
+  shows the email and a contact file.
 - The gallery opens with travel and photography collections, placeholders until their photos are added. It then shows NASA Space Apps and NetComDays videos, played in place, where Oussama is mentioned, and links to
   YouTube, Instagram and X. Pictures are read from
   `public/gallery/`. Its button in the header opens after a press and hold.

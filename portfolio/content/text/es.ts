@@ -15,7 +15,7 @@ export const es: SiteContent = {
     card: {
       title: 'Oussama Hichou, tarjeta digital',
       description:
-        'La tarjeta de visita digital de Oussama Hichou (usmhic), tech lead. Dale la vuelta para contactar.',
+        'La tarjeta de visita digital de Oussama Hichou (usmhic), tech lead. Mantén pulsado para contactar.',
     },
   },
   nav: {
@@ -69,9 +69,7 @@ export const es: SiteContent = {
     phone: 'en un teléfono',
     heading: 'Tarjeta digital',
     role: 'Tech lead',
-    flip: 'Ver el lado privado',
-    email: 'Correo',
-    city: 'Vive en',
+    links: 'Enlaces rápidos',
     save: 'Guardar contacto',
     share: 'Compartir tarjeta',
     shared: 'Enlace copiado',
