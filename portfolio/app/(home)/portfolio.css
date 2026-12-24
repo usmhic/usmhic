@@ -486,57 +486,54 @@ body:has(.portfolio) {
   line-height: 1.35;
 }
 
-/* ── Research ───────────────────────────────────────────────────────────── */
-.heartbeat {
-  display: block;
-  width: 100%;
-  height: clamp(48px, 7vw, 90px);
-  margin-bottom: clamp(20px, 3vw, 36px);
-}
-.heartbeat path {
-  fill: none;
-  stroke: #e5334b;
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-.studies {
+/* ── Research and companies ─────────────────────────────────────────────── */
+.research {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 40px clamp(24px, 3vw, 44px);
+  gap: 24px clamp(32px, 6vw, 96px);
 }
-.studies article {
-  --edge: var(--pf-line);
-  scroll-margin-top: 0;
+.research > p {
+  max-width: 58ch;
+  text-wrap: pretty;
 }
-/* Figures are drawn on white, so they keep a white sheet in the dark theme. */
-.study-figure {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  padding: 14px;
-  border: 1px solid var(--pf-line);
-  border-radius: var(--pf-radius-panel);
-  background: #fff;
+.research li {
+  padding-block: 9px;
 }
-.study-figure img {
-  max-width: 100%;
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.research li a {
+  display: inline-block;
+  margin-right: 12px;
+  font-weight: 650;
 }
-.studies h3 {
-  margin: 20px 0 8px;
-  font-size: clamp(1.4rem, 2vw, 1.8rem);
-  font-stretch: 108%;
-  font-weight: 700;
+.research li span {
+  color: var(--pf-subtle);
+}
+.research li a,
+.companies a {
+  text-decoration: underline;
+  text-decoration-color: var(--pf-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.research li a:hover,
+.companies a:hover {
+  text-decoration-color: currentColor;
+}
+@media (min-width: 860px) {
+  .research {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(24px, 3.4vw, 52px);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 650;
   letter-spacing: -0.02em;
 }
-.studies article > p:not(.project-links) {
-  max-width: 60ch;
-  margin-bottom: 8px;
-  color: var(--pf-subtle);
-  text-wrap: pretty;
+.companies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
 
 .text-link {
@@ -734,23 +731,6 @@ body:has(.portfolio) {
 @media (prefers-reduced-motion: no-preference) {
   html:has(.portfolio) {
     scroll-behavior: smooth;
-  }
-  /* The trace is complete without scroll timelines; with them it draws itself. */
-  @supports (animation-timeline: view()) {
-    .heartbeat path {
-      stroke-dasharray: 1;
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 48%;
-    }
-    @keyframes draw {
-      from {
-        stroke-dashoffset: 1;
-      }
-      to {
-        stroke-dashoffset: 0;
-      }
-    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

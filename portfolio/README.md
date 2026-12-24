@@ -8,7 +8,7 @@ oussama.hichou.me is the public project studio and documentation site for
 [usmhic](https://github.com/usmhic). It is a statically exported Next.js and
 Fumadocs app deployed to GitHub Pages.
 
-The home page stays short: open source, research and Osas Cloud, next to a gallery page.
+The home page stays short: open source, research and companies, next to a gallery page.
 Client projects belong on [osas.cloud](https://osas.cloud), never here or in the profile README.
 The README stays short; screenshots and details live here. The page itself is black and white; each project brings
 its own brand colour and real screenshots. English/French and light/dark
@@ -21,7 +21,7 @@ The page and its scoped styles live in `app/(home)/`.
 | --- | --- |
 | `app/` | Routes, SEO metadata, docs, search, sitemap, and robots |
 | `components/` | Landing-page sections and shared UI |
-| `content/projects.ts` | Open-source projects and research (en/fr) |
+| `content/projects.ts` | Open-source projects, research and companies (en/fr) |
 | `content/site.ts` | Interface and introduction texts (en/fr) |
 | `content/docs/` | MDX guides |
 | `lib/` | Shared site and layout configuration |
@@ -45,8 +45,6 @@ Where the current pictures come from:
 | Moul Ballon, Maalem, Lbeldi | `docs/site/shots/en/` in each repository (demo data) |
 | FreeSolo, Skadoosh, LocalM | `docs/images/` in each repository |
 | Apikee | `docs/images/` in `apikee-dev/docs` |
-| ECG-KAN | `paper/figures/fig_stages.png` |
-| ECG Classification, ECG-Thyroid | Figures saved in each notebook (ECG-Thyroid is cropped to the traces) |
 
 ## Quick start
 

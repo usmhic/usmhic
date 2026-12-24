@@ -9,7 +9,7 @@ import type { Text } from './site';
  * The portfolio README says where each one comes from.
  */
 
-export type ProjectLink = { label: 'site' | 'demo' | 'docs' | 'source' | 'paper'; url: string };
+export type ProjectLink = { label: 'site' | 'demo' | 'docs' | 'source'; url: string };
 
 export type Project = {
   id: string;
@@ -35,7 +35,6 @@ export const linkLabels: Record<ProjectLink['label'], Text> = {
   demo: { en: 'Live demo', fr: 'Démo en ligne' },
   docs: { en: 'Docs', fr: 'Documentation' },
   source: { en: 'Source', fr: 'Code source' },
-  paper: { en: 'Slides', fr: 'Présentation' },
 };
 
 export const openSource: Project[] = [
@@ -176,68 +175,32 @@ export const openSource: Project[] = [
   },
 ];
 
-export const research: Project[] = [
+/** Research repositories: a plain list, the scope is described in `site.ts`. */
+export const research: { name: string; text: Text; url: string }[] = [
   {
-    id: 'ecg-kan',
     name: 'ECG-KAN',
-    text: {
-      en: 'Can a heartbeat confirm who you are? A compact Kolmogorov–Arnold autoencoder learns one person’s beats from wavelet features. In exploratory tests on 30 people it reaches the same 0.977 AUROC as a comparable MLP, with 3,248 parameters instead of 8,422.',
-      fr: 'Un battement de cœur peut-il confirmer votre identité ? Un autoencodeur de Kolmogorov–Arnold compact apprend les battements d’une seule personne à partir d’ondelettes. Dans des tests exploratoires sur 30 personnes, il atteint la même AUROC de 0,977 qu’un MLP comparable, avec 3 248 paramètres au lieu de 8 422.',
-    },
-    image: 'ecg-kan',
-    alt: {
-      en: 'from the paper: a recording, one 700 ms beat and its wavelet power',
-      fr: 'extrait de l’article : un enregistrement, un battement de 700 ms et sa puissance en ondelettes',
-    },
-    figure: true,
-    color: '#ffffff',
-    ink: 'dark',
-    tools: ['Python'],
-    license: 'MIT',
-    links: [{ label: 'source', url: 'https://github.com/usmhic/ecg-kan' }],
+    text: { en: 'Biometrics: confirming a person from one heartbeat', fr: 'Biométrie : confirmer une personne à partir d’un battement' },
+    url: 'https://github.com/usmhic/ecg-kan',
   },
   {
-    id: 'ecg-classification',
     name: 'ECG Classification',
-    text: {
-      en: 'Normal beat or not? Four classic models compared on 44 recordings from the MIT-BIH Arrhythmia Database, using eight features per beat.',
-      fr: 'Battement normal ou non ? Quatre modèles classiques comparés sur 44 enregistrements de la base MIT-BIH, avec huit mesures par battement.',
-    },
-    image: 'ecg-classification',
-    alt: {
-      en: 'a filtered ECG with one beat marked, and that beat extracted',
-      fr: 'un ECG filtré avec un battement repéré, puis ce battement extrait',
-    },
-    figure: true,
-    color: '#ffffff',
-    ink: 'dark',
-    tools: ['Python'],
-    links: [
-      { label: 'source', url: 'https://github.com/usmhic/ecg-classification' },
-      { label: 'paper', url: 'https://github.com/usmhic/ecg-classification/blob/main/presentation.pdf' },
-    ],
+    text: { en: 'Telling normal heartbeats from abnormal ones', fr: 'Distinguer les battements normaux des anormaux' },
+    url: 'https://github.com/usmhic/ecg-classification',
   },
   {
-    id: 'ecg-thyroid',
     name: 'ECG-Thyroid',
-    text: {
-      en: 'The thyroid changes the rhythm of the heart. This project looks for that change in ECG signals with a model whose learned curves can be read. Submitted as a poster to J2DI 2026.',
-      fr: 'La thyroïde change le rythme du cœur. Ce projet cherche ce changement dans des signaux ECG avec un modèle dont on peut lire les courbes apprises. Soumis comme poster aux J2DI 2026.',
-    },
-    image: 'ecg-thyroid',
-    alt: {
-      en: 'eight seconds of ECG for normal, overactive and underactive thyroid',
-      fr: 'huit secondes d’ECG pour une thyroïde normale, hyperactive et hypoactive',
-    },
-    figure: true,
-    color: '#ffffff',
-    ink: 'dark',
-    tools: ['Python'],
-    links: [
-      { label: 'source', url: 'https://github.com/usmhic/ecg-thyroid' },
-      { label: 'paper', url: 'https://github.com/usmhic/ecg-thyroid/blob/main/presentation.pdf' },
-    ],
+    text: { en: 'Signs of thyroid disease in the ECG', fr: 'Signes de maladie de la thyroïde dans l’ECG' },
+    url: 'https://github.com/usmhic/ecg-thyroid',
   },
+];
+
+/** Companies Oussama works or has worked for. Client projects belong on osas.cloud, not here. */
+export const companies: { name: string; url: string }[] = [
+  { name: 'Maersk', url: 'https://www.maersk.com' },
+  { name: 'APM Terminals', url: 'https://www.apmterminals.com' },
+  { name: 'Taliware', url: 'https://taliware.com' },
+  { name: 'Kubeuron', url: 'https://kubeuron.com' },
+  { name: 'Osas Cloud', url: 'https://osas.cloud' },
 ];
 
 export const allPullRequests =

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
-import { ProjectCard, ProjectLinks, picture } from "@/components/portfolio/ProjectCard";
-import { allPullRequests, openSource, research } from "@/content/projects";
+import { ProjectCard, picture } from "@/components/portfolio/ProjectCard";
+import { allPullRequests, companies, openSource, research } from "@/content/projects";
 import { contact } from "@/content/site";
 import { useLanguage } from "@/lib/language";
 import "./portfolio.css";
@@ -58,16 +58,6 @@ function Section({
       </header>
       {children}
     </section>
-  );
-}
-
-/** One heartbeat after another, drawn as the section scrolls into view. */
-function Heartbeat() {
-  const beat = "h34q6 -9 12 0h9l5 6 8 -58 9 74 6 -22h10q9 -20 20 0h31";
-  return (
-    <svg className="heartbeat" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d={`M0 60${beat.repeat(9)}`} pathLength={1} vectorEffect="non-scaling-stroke" />
-    </svg>
   );
 }
 
@@ -153,33 +143,32 @@ export default function Home() {
 
       <p className="about">{content.about}</p>
 
-      <Section id="research" {...sections.research}>
-        <Heartbeat />
-        <div className="studies">
-          {research.map((study) => (
-            <article key={study.id} id={study.id}>
-              <div className="study-figure">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                <img
-                  src={picture(study.image)}
-                  alt={`${study.name}: ${study.alt[language]}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <h3>{study.name}</h3>
-              <p>{study.text[language]}</p>
-              <ProjectLinks project={study} language={language} />
-            </article>
-          ))}
+      <Section id="research" title={sections.research.title} lead={sections.research.lead}>
+        <div className="research">
+          <p>{sections.research.scope}</p>
+          <ul>
+            {research.map((study) => (
+              <li key={study.name}>
+                <a href={study.url} target="_blank" rel="noreferrer">
+                  {study.name}
+                </a>
+                <span>{study.text[language]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
       <Section id="company" {...sections.company}>
-        <a className="text-link" href="https://osas.cloud" target="_blank" rel="noreferrer">
-          {sections.company.link}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <ul className="companies">
+          {companies.map((company) => (
+            <li key={company.name}>
+              <a href={company.url} target="_blank" rel="noreferrer">
+                {company.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">

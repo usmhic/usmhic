@@ -20,6 +20,8 @@ Alongside software engineering, I explore biomedical signal processing and machi
 
 ## Research 🔬
 
+Signal processing and machine learning applied to the ECG: disease classification, biometrics and wearables.
+
 | Project | Description |
 |---|---|
 | [ECG-KAN](https://github.com/usmhic/ecg-kan) | One-class ECG biometric verification using wavelet features and a compact Kolmogorov–Arnold autoencoder |
@@ -32,8 +34,8 @@ Alongside software engineering, I explore biomedical signal processing and machi
   <img src="https://skillicons.dev/icons?i=ts,go,cs,java,python,react,nextjs,dotnet,spring,postgres,docker,kubernetes,azure,aws,gcp,githubactions,linux" alt="Frameworks and tools" />
 </p>
 
-## Company 🚀
+## Companies 🚀
 
-[Osas Cloud](https://osas.cloud) builds APIs, web and mobile products for clients.
+[Maersk](https://www.maersk.com) · [APM Terminals](https://www.apmterminals.com) · [Taliware](https://taliware.com) · [Kubeuron](https://kubeuron.com) · [Osas Cloud](https://osas.cloud)
 
 > Build. Ship. Repeat.
