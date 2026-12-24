@@ -73,18 +73,13 @@ export function Card() {
               className="card-portrait"
               src={`${basePath}/oussama.webp`}
               alt={person.name}
-              width={794}
-              height={693}
+              width={1080}
+              height={1440}
             />
             <div className="card-id">
               <h1>{person.name}</h1>
               <p>{card.role}</p>
             </div>
-            <ul>
-              {card.focus.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
           <div className="card-face card-back" inert={!details}>
             {details && (
@@ -100,10 +95,6 @@ export function Card() {
                   <div>
                     <dt>{card.city}</dt>
                     <dd>{details.city[language]}</dd>
-                  </div>
-                  <div>
-                    <dt>{card.school}</dt>
-                    <dd>{details.school[language]}</dd>
                   </div>
                 </dl>
                 <button

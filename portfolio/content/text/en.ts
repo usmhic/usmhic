@@ -6,9 +6,9 @@ export const en = {
         'Oussama Hichou (usmhic) is a tech lead who turns messy problems into simple products: open-source software, ECG research, and a career across shipping, cloud and blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou off the clock: news, talks, writing and pictures',
+      title: 'Oussama Hichou, travel and photography: pictures, videos and mentions',
       description:
-        'Where Oussama Hichou (usmhic) has been mentioned: NASA Space Apps, talks, articles and research posters, with collections of pictures.',
+        'Travel pictures and videos by Oussama Hichou (usmhic), and where he has been mentioned: El Faro de Ceuta, NASA Space Apps, talks and articles.',
     },
     card: {
       title: 'Oussama Hichou, digital card',
@@ -68,11 +68,9 @@ export const en = {
     phone: 'on a phone',
     heading: 'Digital card',
     role: 'Tech lead',
-    focus: ['Open source', 'Cloud and web', 'ECG research'],
     flip: 'Show the private side',
     email: 'Email',
     city: 'Based in',
-    school: 'Studied at',
     save: 'Save contact',
     share: 'Share card',
     shared: 'Link copied',
@@ -91,9 +89,10 @@ export const en = {
   gallery: {
     title: 'The other side',
     intro:
-      'The home page is about work. This is the rest: where my name turned up, what I wrote, and pictures worth keeping.',
+      'Away from work I travel with a camera. Here are some places, then the videos, then where my name turned up.',
     portrait: 'Oussama outdoors, in sunglasses, with an old stone bridge behind',
     follow: 'Find me on',
+    moreOnInstagram: 'More on Instagram',
     videos: { title: 'Watch', lead: 'From my YouTube channel.', play: 'Play', all: 'YouTube' },
     mentions: { title: 'Seen elsewhere', lead: 'Every one opens where it was first published.' },
     kinds: {

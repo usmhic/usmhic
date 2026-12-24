@@ -186,22 +186,20 @@
 
 /* ── Albums ─────────────────────────────────────────────────────────────── */
 .album {
-  columns: 1;
-  column-gap: var(--pf-gap);
+  display: grid;
+  gap: 22px var(--pf-gap);
 }
+/* Two wide pictures, then three. */
 @media (min-width: 620px) {
   .album {
-    columns: 2;
+    grid-template-columns: repeat(6, 1fr);
   }
-}
-@media (min-width: 1200px) {
-  .album {
-    columns: 3;
+  .album li {
+    grid-column: span 2;
   }
-}
-.album li {
-  break-inside: avoid;
-  padding-bottom: 22px;
+  .album li:is(:nth-child(5n + 1), :nth-child(5n + 2)) {
+    grid-column: span 3;
+  }
 }
 .album button {
   display: block;
@@ -212,7 +210,8 @@
 .album img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   transition: scale 0.7s var(--pf-ease);
 }
 .album button:hover img {

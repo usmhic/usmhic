@@ -9,7 +9,7 @@ oussama.hichou.me is the public project studio and documentation site for
 Fumadocs app deployed to GitHub Pages.
 
 - `/` is the professional side: open source, research and career.
-- `/gallery/` is the other side: mentions, writing, accounts and pictures. Its button in the
+- `/gallery/` is the other side: travel pictures, videos, mentions and accounts. Its button in the
   header opens after a press and hold. The card has its own button beside it.
 - `/card/` is a digital business card. A switch turns it over and shows the private details.
 
@@ -58,7 +58,8 @@ Where the current pictures come from:
 ## Add to the gallery
 
 - **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/photos/`. They appear at the
-  next build; the album stays hidden while it is empty. Remove location data from the files
+  next build, first on the page and in the order of their names. The current ones are stills
+  from the YouTube videos. Remove location data from the files
   first, and never add a private photo: anyone can download what is in `public/`.
 - **Videos:** add the YouTube id and title to `videos` in `content/gallery.ts` and save its
   picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
@@ -70,7 +71,7 @@ Where the current pictures come from:
 
 ## Private details
 
-The email, city and school are sealed in `lib/contact.ts` and shown only after a press and hold
+The email and city are sealed in `lib/contact.ts` and shown only after a press and hold
 or a switch. They must never appear as text in the repository, the pages or the structured data.
 To change them, run `node scripts/seal.mjs '<json>'` and paste the result. This keeps scrapers
 away; it is not encryption, so don't seal anything that must stay secret.

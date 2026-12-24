@@ -8,9 +8,9 @@ export const es: SiteContent = {
         'Oussama Hichou (usmhic) es un tech lead que convierte problemas enredados en productos sencillos: código abierto, investigación sobre el ECG y una trayectoria entre transporte marítimo, nube y blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou fuera del trabajo: noticias, charlas, artículos e imágenes',
+      title: 'Oussama Hichou, viajes y fotografía: imágenes, vídeos y menciones',
       description:
-        'Dónde se ha mencionado a Oussama Hichou (usmhic): NASA Space Apps, charlas, artículos y pósteres de investigación, con colecciones de imágenes.',
+        'Imágenes y vídeos de viaje de Oussama Hichou (usmhic), y dónde se le ha mencionado: El Faro de Ceuta, NASA Space Apps, charlas y artículos.',
     },
     card: {
       title: 'Oussama Hichou, tarjeta digital',
@@ -69,11 +69,9 @@ export const es: SiteContent = {
     phone: 'en un teléfono',
     heading: 'Tarjeta digital',
     role: 'Tech lead',
-    focus: ['Código abierto', 'Nube y web', 'Investigación ECG'],
     flip: 'Ver el lado privado',
     email: 'Correo',
     city: 'Vive en',
-    school: 'Estudió en',
     save: 'Guardar contacto',
     share: 'Compartir tarjeta',
     shared: 'Enlace copiado',
@@ -92,10 +90,16 @@ export const es: SiteContent = {
   gallery: {
     title: 'El otro lado',
     intro:
-      'La página principal habla de trabajo. Esto es lo demás: dónde apareció mi nombre, lo que escribí e imágenes que merece la pena guardar.',
+      'Fuera del trabajo viajo con una cámara. Aquí hay lugares, después los vídeos y después dónde apareció mi nombre.',
     portrait: 'Oussama al aire libre, con gafas de sol y un viejo puente de piedra detrás',
     follow: 'Encuéntrame en',
-    videos: { title: 'Para ver', lead: 'De mi canal de YouTube.', play: 'Reproducir', all: 'YouTube' },
+    moreOnInstagram: 'Más en Instagram',
+    videos: {
+      title: 'Para ver',
+      lead: 'De mi canal de YouTube.',
+      play: 'Reproducir',
+      all: 'YouTube',
+    },
     mentions: { title: 'Visto por ahí', lead: 'Cada uno se abre donde se publicó.' },
     kinds: {
       award: 'Premio',

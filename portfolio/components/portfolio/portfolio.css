@@ -870,6 +870,7 @@ body:has(.portfolio) {
   }
   .portfolio .gallery-button {
     margin-inline-start: 0;
+    min-height: 40px;
     padding: 0;
   }
   .portfolio-nav {

@@ -209,12 +209,21 @@ export type Album = {
 export const albums: Album[] = [
   {
     id: 'photos',
-    title: { en: 'Camera roll', fr: 'Pellicule', es: 'Carrete', ar: 'ما رأته العين' },
+    title: {
+      en: 'Travel and photography',
+      fr: 'Voyage et photographie',
+      es: 'Viajes y fotografía',
+      ar: 'سفرٌ وعدسة',
+    },
     lead: {
-      en: 'Places, light and people.',
-      fr: 'Des lieux, de la lumière et des gens.',
-      es: 'Lugares, luz y gente.',
-      ar: 'أمكنة، وضوء، ووجوه.',
+      en: 'Places I went, seen through my own lens.',
+      fr: 'Des lieux où je suis allé, vus par mon objectif.',
+      es: 'Lugares a los que fui, vistos con mi cámara.',
+      ar: 'بلادٌ زرتُها، فأبقيتُ منها الضوء.',
+    },
+    captions: {
+      '3-jebel-musa': { en: 'Jebel Musa', fr: 'Jbel Moussa', es: 'Yebel Musa', ar: 'جبل موسى' },
+      '4-tangier': { en: 'Tangier', fr: 'Tanger', es: 'Tánger', ar: 'طنجة' },
     },
   },
 ];

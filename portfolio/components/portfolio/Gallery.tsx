@@ -110,6 +110,7 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
   const { gallery } = content;
   const [open, setOpen] = useState<{ album: string; index: number } | null>(null);
 
+  const instagram = socials.find((s) => s.id === "instagram")?.url;
   const channel = socials.find((s) => s.id === "youtube")?.url;
   const shown = albums.map(({ id, files }) => {
     const album = albumList.find((a) => a.id === id)!;
@@ -142,7 +143,7 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
           <div className="follow">
             <h2>{gallery.follow}</h2>
             <p>
-              <Socials />
+              <Socials only={["youtube", "instagram", "x"]} />
             </p>
           </div>
         </div>
@@ -155,6 +156,35 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
         />
       </section>
 
+      {shown.map((album) => (
+        <section id={album.id} key={album.id} aria-labelledby={`${album.id}-title`}>
+          <header className="section-head">
+            <h2 id={`${album.id}-title`}>{album.title[language]}</h2>
+            <p>{album.lead[language]}</p>
+          </header>
+          <ul className="album">
+            {album.pictures.map((picture, index) => (
+              <li key={picture.src}>
+                <button
+                  type="button"
+                  onClick={() => setOpen({ album: album.id, index })}
+                  aria-label={`${gallery.open}: ${picture.caption || `${album.title[language]} ${index + 1}`}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                  <img src={picture.src} alt="" loading="lazy" decoding="async" />
+                </button>
+                {picture.caption && <p>{picture.caption}</p>}
+              </li>
+            ))}
+          </ul>
+          {album.id === "photos" && instagram && (
+            <a className="text-link" href={instagram} target="_blank" rel="noreferrer">
+              {gallery.moreOnInstagram}
+              <ArrowUpRight className="flip" size={16} aria-hidden="true" />
+            </a>
+          )}
+        </section>
+      ))}
       {videos.length > 0 && (
         <section id="videos" aria-labelledby="videos-title">
           <header className="section-head">
@@ -214,30 +244,6 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
           ))}
         </ul>
       </section>
-
-      {shown.map((album) => (
-        <section id={album.id} key={album.id} aria-labelledby={`${album.id}-title`}>
-          <header className="section-head">
-            <h2 id={`${album.id}-title`}>{album.title[language]}</h2>
-            <p>{album.lead[language]}</p>
-          </header>
-          <ul className="album">
-            {album.pictures.map((picture, index) => (
-              <li key={picture.src}>
-                <button
-                  type="button"
-                  onClick={() => setOpen({ album: album.id, index })}
-                  aria-label={`${gallery.open}: ${picture.caption || `${album.title[language]} ${index + 1}`}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                  <img src={picture.src} alt="" loading="lazy" decoding="async" />
-                </button>
-                {picture.caption && <p>{picture.caption}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
     </Shell>
   );
 }

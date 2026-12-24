@@ -8,9 +8,9 @@ export const fr: SiteContent = {
         'Oussama Hichou (usmhic) est un tech lead qui transforme les casse-têtes en produits simples : logiciels open source, recherche sur l’ECG, et un parcours entre transport maritime, cloud et blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou hors du bureau : actualités, conférences, articles et images',
+      title: 'Oussama Hichou, voyage et photographie : images, vidéos et mentions',
       description:
-        'Là où l’on parle d’Oussama Hichou (usmhic) : NASA Space Apps, conférences, articles et posters de recherche, avec des collections d’images.',
+        'Images et vidéos de voyage d’Oussama Hichou (usmhic), et là où l’on parle de lui : El Faro de Ceuta, NASA Space Apps, conférences et articles.',
     },
     card: {
       title: 'Oussama Hichou, carte de visite numérique',
@@ -69,11 +69,9 @@ export const fr: SiteContent = {
     phone: 'sur téléphone',
     heading: 'Carte numérique',
     role: 'Tech lead',
-    focus: ['Open source', 'Cloud et web', 'Recherche ECG'],
     flip: 'Voir le côté privé',
     email: 'E-mail',
     city: 'Basé à',
-    school: 'Études à',
     save: 'Enregistrer le contact',
     share: 'Partager la carte',
     shared: 'Lien copié',
@@ -92,9 +90,10 @@ export const fr: SiteContent = {
   gallery: {
     title: 'L’autre côté',
     intro:
-      'L’accueil parle de travail. Ici, c’est le reste : les endroits où mon nom est apparu, ce que j’ai écrit, et des images à garder.',
+      'Loin du travail, je voyage avec un appareil photo. Voici des lieux, puis les vidéos, puis les endroits où mon nom est apparu.',
     portrait: 'Oussama dehors, lunettes de soleil, un vieux pont de pierre derrière lui',
     follow: 'Me retrouver sur',
+    moreOnInstagram: 'La suite sur Instagram',
     videos: { title: 'À regarder', lead: 'Sur ma chaîne YouTube.', play: 'Lire', all: 'YouTube' },
     mentions: { title: 'Vu ailleurs', lead: 'Chacun s’ouvre là où il a été publié.' },
     kinds: {
