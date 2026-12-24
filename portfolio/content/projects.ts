@@ -54,7 +54,7 @@ export const openSource: Project[] = [
     license: 'MIT',
     links: [
       { label: 'site', url: 'https://apikee-dev.github.io/docs/' },
-      { label: 'docs', url: 'https://apikee-dev.github.io/docs/docs/' },
+      { label: 'docs', url: 'https://apikee-dev.github.io/docs/overview/' },
       { label: 'source', url: 'https://github.com/apikee-dev' },
     ],
   },
@@ -76,25 +76,29 @@ export const openSource: Project[] = [
     tools: ['Go', 'Docker'],
     license: 'MIT',
     links: [
+      { label: 'site', url: 'https://usmhic.github.io/localm/' },
+      { label: 'docs', url: 'https://usmhic.github.io/localm/docs/' },
       { label: 'source', url: 'https://github.com/usmhic/localm' },
-      { label: 'docs', url: 'https://github.com/usmhic/localm/tree/main/docs' },
     ],
   },
   {
     id: 'skadoosh',
     name: 'Skadoosh',
     text: {
-      en: 'A gaming platform for players and communities. Small games with a world leaderboard, and a gallery where people share and back original work.',
-      fr: 'Une plateforme de jeux pour les joueurs et les communautés. De petits jeux avec un classement mondial, et une galerie pour partager et soutenir des créations.',
+      en: 'Six small games that quietly teach how AI thinks. Play one in the browser, then see the real idea behind what you just did.',
+      fr: 'Six petits jeux qui montrent, l’air de rien, comment pense une IA. Jouez dans le navigateur, puis découvrez l’idée derrière ce que vous venez de faire.',
     },
     image: 'skadoosh',
     alt: { en: 'the Skadoosh games gallery', fr: 'la galerie de jeux de Skadoosh' },
     phone: true,
     color: '#4522b8',
     ink: 'light',
-    tools: ['TypeScript', 'React', 'Next.js', 'PostgreSQL'],
-    status: 'testing',
-    links: [{ label: 'demo', url: 'https://skadoosh.osas.cloud' }],
+    tools: ['TypeScript', 'React', 'Vite', 'PostgreSQL'],
+    license: 'MIT',
+    links: [
+      { label: 'site', url: 'https://usmhic.github.io/skadoosh/' },
+      { label: 'source', url: 'https://github.com/usmhic/skadoosh' },
+    ],
   },
   {
     id: 'freesolo',
@@ -112,7 +116,7 @@ export const openSource: Project[] = [
     license: 'MIT',
     status: 'building',
     links: [
-      { label: 'demo', url: 'https://freesolo.osas.cloud' },
+      { label: 'site', url: 'https://usmhic.github.io/freesolo/' },
       { label: 'source', url: 'https://github.com/usmhic/freesolo' },
     ],
   },

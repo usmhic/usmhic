@@ -12,7 +12,7 @@ Alongside software engineering, I explore biomedical signal processing and machi
 |---|---|
 | [Apikee](https://github.com/apikee-dev) | API key management and developer SDKs |
 | [localm](https://github.com/usmhic/localm) | Secure gateway for local LLM runtimes |
-| [Skadoosh](https://skadoosh.osas.cloud) | Gaming platform for players and communities |
+| [Skadoosh](https://github.com/usmhic/skadoosh) | Small browser games that teach how AI thinks |
 | [FreeSolo](https://github.com/usmhic/freesolo) | Solo-travel discovery and community |
 | [Moul Ballon](https://github.com/usmhic/moulballon) | Find pickup football games, book pitches, and play with your crew |
 | [Maalem](https://github.com/usmhic/maalem) | Marketplace to find, book, and pay local service professionals |

@@ -43,7 +43,8 @@ Where the current pictures come from:
 | Pictures | Source |
 | --- | --- |
 | Moul Ballon, Maalem, Lbeldi | `docs/site/shots/en/` in each repository (demo data) |
-| FreeSolo, Skadoosh, LocalM | `docs/images/` in each repository |
+| FreeSolo, LocalM | `docs/images/` in each repository |
+| Skadoosh | <https://usmhic.github.io/skadoosh/play/> |
 | Apikee | `docs/images/` in `apikee-dev/docs` |
 
 ## Quick start
