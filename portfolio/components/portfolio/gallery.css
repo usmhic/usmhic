@@ -184,42 +184,83 @@
   color: var(--pf-subtle);
 }
 
-/* ── Albums ─────────────────────────────────────────────────────────────── */
-.album {
+/* ── Collections: two wide, then three ──────────────────────────────────── */
+.albums {
   display: grid;
-  gap: 22px var(--pf-gap);
+  gap: var(--pf-gap);
 }
-/* Two wide pictures, then three. */
 @media (min-width: 620px) {
-  .album {
+  .albums {
     grid-template-columns: repeat(6, 1fr);
   }
-  .album li {
+  .albums li {
     grid-column: span 2;
   }
-  .album li:is(:nth-child(5n + 1), :nth-child(5n + 2)) {
+  .albums li:is(:nth-child(5n + 1), :nth-child(5n + 2)) {
     grid-column: span 3;
   }
 }
-.album button {
-  display: block;
+.albums li > * {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   width: 100%;
+  height: clamp(190px, 25vw, 360px);
+  padding: clamp(16px, 2vw, 28px);
   border-radius: 14px;
+  text-align: start;
   overflow: hidden;
 }
-.album img {
-  display: block;
+.albums strong {
+  position: relative;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+[lang='ar'] .albums strong {
+  letter-spacing: 0;
+}
+.albums span {
+  position: relative;
+}
+.albums button {
+  color: #fff;
+}
+.albums button::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+}
+.albums button :is(strong, span) {
+  z-index: 2;
+}
+.albums img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
   transition: scale 0.7s var(--pf-ease);
 }
-.album button:hover img {
+.albums button:hover img {
   scale: 1.035;
 }
-.album li p {
-  margin-top: 8px;
-  font-weight: 550;
+.album-empty {
+  border: 2px dashed var(--pf-line);
+}
+.album-empty svg {
+  position: absolute;
+  inset-block-start: clamp(16px, 2vw, 28px);
+  inset-inline-start: clamp(16px, 2vw, 28px);
+  color: var(--pf-subtle);
+}
+.album-empty span {
+  color: var(--pf-subtle);
 }
 
 /* ── Viewer ─────────────────────────────────────────────────────────────── */

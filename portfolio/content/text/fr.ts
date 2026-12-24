@@ -93,6 +93,13 @@ export const fr: SiteContent = {
       'Loin du travail, je voyage avec un appareil photo. Voici des lieux, puis les vidéos, puis les endroits où mon nom est apparu.',
     portrait: 'Oussama dehors, lunettes de soleil, un vieux pont de pierre derrière lui',
     follow: 'Me retrouver sur',
+    travel: {
+      title: 'Voyage et photographie',
+      lead: 'Des lieux où je suis allé, vus par mon objectif.',
+      soon: 'Photos à venir',
+      one: '1 photo',
+      many: '{n} photos',
+    },
     moreOnInstagram: 'La suite sur Instagram',
     videos: { title: 'À regarder', lead: 'Sur ma chaîne YouTube.', play: 'Lire', all: 'YouTube' },
     mentions: { title: 'Vu ailleurs', lead: 'Chacun s’ouvre là où il a été publié.' },

@@ -4,9 +4,9 @@ import { albums } from '@/content/gallery';
 
 export type AlbumPhotos = { id: string; files: string[] };
 
-/** The pictures in public/gallery/<album>/, read when the site is built. Empty albums are left out. */
+/** The pictures in public/gallery/<album>/, read when the site is built. An empty one has no files. */
 export function readAlbums(): AlbumPhotos[] {
-  return albums.flatMap(({ id, order }) => {
+  return albums.map(({ id, order }) => {
     let files: string[] = [];
     try {
       files = readdirSync(join(process.cwd(), 'public/gallery', id)).filter((f) =>
@@ -20,6 +20,6 @@ export function readAlbums(): AlbumPhotos[] {
       return i < 0 ? 999 : i;
     };
     files.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-    return files.length ? [{ id, files }] : [];
+    return { id, files };
   });
 }

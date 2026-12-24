@@ -92,6 +92,13 @@ export const en = {
       'Away from work I travel with a camera. Here are some places, then the videos, then where my name turned up.',
     portrait: 'Oussama outdoors, in sunglasses, with an old stone bridge behind',
     follow: 'Find me on',
+    travel: {
+      title: 'Travel and photography',
+      lead: 'Places I went, seen through my own lens.',
+      soon: 'Photos coming soon',
+      one: '1 photo',
+      many: '{n} photos',
+    },
     moreOnInstagram: 'More on Instagram',
     videos: { title: 'Watch', lead: 'From my YouTube channel.', play: 'Play', all: 'YouTube' },
     mentions: { title: 'Seen elsewhere', lead: 'Every one opens where it was first published.' },

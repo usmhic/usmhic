@@ -93,6 +93,13 @@ export const es: SiteContent = {
       'Fuera del trabajo viajo con una cámara. Aquí hay lugares, después los vídeos y después dónde apareció mi nombre.',
     portrait: 'Oussama al aire libre, con gafas de sol y un viejo puente de piedra detrás',
     follow: 'Encuéntrame en',
+    travel: {
+      title: 'Viajes y fotografía',
+      lead: 'Lugares a los que fui, vistos con mi cámara.',
+      soon: 'Fotos muy pronto',
+      one: '1 foto',
+      many: '{n} fotos',
+    },
     moreOnInstagram: 'Más en Instagram',
     videos: {
       title: 'Para ver',

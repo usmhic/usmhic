@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Play, X } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
 import { Socials } from "@/components/portfolio/Socials";
 import { albums as albumList, mentions, videos, type Video } from "@/content/gallery";
@@ -156,35 +156,43 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
         />
       </section>
 
-      {shown.map((album) => (
-        <section id={album.id} key={album.id} aria-labelledby={`${album.id}-title`}>
-          <header className="section-head">
-            <h2 id={`${album.id}-title`}>{album.title[language]}</h2>
-            <p>{album.lead[language]}</p>
-          </header>
-          <ul className="album">
-            {album.pictures.map((picture, index) => (
-              <li key={picture.src}>
-                <button
-                  type="button"
-                  onClick={() => setOpen({ album: album.id, index })}
-                  aria-label={`${gallery.open}: ${picture.caption || `${album.title[language]} ${index + 1}`}`}
-                >
+      <section id="travel" aria-labelledby="travel-title">
+        <header className="section-head">
+          <h2 id="travel-title">{gallery.travel.title}</h2>
+          <p>{gallery.travel.lead}</p>
+        </header>
+        <ul className="albums">
+          {shown.map(({ id, title, pictures }) => (
+            <li key={id}>
+              {pictures.length > 0 ? (
+                <button type="button" onClick={() => setOpen({ album: id, index: 0 })}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                  <img src={picture.src} alt="" loading="lazy" decoding="async" />
+                  <img src={pictures[0].src} alt="" loading="lazy" decoding="async" />
+                  <strong>{title[language]}</strong>
+                  <span>
+                    {pictures.length === 1
+                      ? gallery.travel.one
+                      : gallery.travel.many.replace("{n}", String(pictures.length))}
+                  </span>
                 </button>
-                {picture.caption && <p>{picture.caption}</p>}
-              </li>
-            ))}
-          </ul>
-          {album.id === "photos" && instagram && (
-            <a className="text-link" href={instagram} target="_blank" rel="noreferrer">
-              {gallery.moreOnInstagram}
-              <ArrowUpRight className="flip" size={16} aria-hidden="true" />
-            </a>
-          )}
-        </section>
-      ))}
+              ) : (
+                <div className="album-empty">
+                  <Camera size={36} strokeWidth={1.5} aria-hidden="true" />
+                  <strong>{title[language]}</strong>
+                  <span>{gallery.travel.soon}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+        {instagram && (
+          <a className="text-link" href={instagram} target="_blank" rel="noreferrer">
+            {gallery.moreOnInstagram}
+            <ArrowUpRight className="flip" size={16} aria-hidden="true" />
+          </a>
+        )}
+      </section>
+
       {videos.length > 0 && (
         <section id="videos" aria-labelledby="videos-title">
           <header className="section-head">

@@ -7,7 +7,7 @@ import type { Text } from './site';
  * athlete has the same name) and that the link is public.
  *
  * Pictures: put files in `public/gallery/<album>/` and they appear at the next build, sorted by
- * name. An album without pictures is not shown. Everything in `public/` can be downloaded by
+ * name. An album without pictures shows as a placeholder. Everything in `public/` can be downloaded by
  * anyone, so never put a private photo there.
  */
 
@@ -200,32 +200,24 @@ export type Album = {
   /** The folder's name in `public/gallery/`. */
   id: string;
   title: Text;
-  lead: Text;
-  /** File names without extension, for an order that isn't alphabetical. */
+  /** File names without extension, for an order that isn't alphabetical. The first is the cover. */
   order?: string[];
   captions?: Record<string, Text>;
 };
 
+/** Travel and photography. A collection without pictures shows as a placeholder. */
 export const albums: Album[] = [
+  { id: 'cities', title: { en: 'Cities', fr: 'Villes', es: 'Ciudades', ar: 'مدائن' } },
   {
-    id: 'photos',
-    title: {
-      en: 'Travel and photography',
-      fr: 'Voyage et photographie',
-      es: 'Viajes y fotografía',
-      ar: 'سفرٌ وعدسة',
-    },
-    lead: {
-      en: 'Places I went, seen through my own lens.',
-      fr: 'Des lieux où je suis allé, vus par mon objectif.',
-      es: 'Lugares a los que fui, vistos con mi cámara.',
-      ar: 'بلادٌ زرتُها، فأبقيتُ منها الضوء.',
-    },
-    captions: {
-      '3-jebel-musa': { en: 'Jebel Musa', fr: 'Jbel Moussa', es: 'Yebel Musa', ar: 'جبل موسى' },
-      '4-tangier': { en: 'Tangier', fr: 'Tanger', es: 'Tánger', ar: 'طنجة' },
-    },
+    id: 'coast',
+    title: { en: 'Sea and coast', fr: 'Mer et côtes', es: 'Mar y costa', ar: 'بحرٌ وساحل' },
   },
+  { id: 'mountains', title: { en: 'Mountains', fr: 'Montagnes', es: 'Montañas', ar: 'جبال' } },
+  {
+    id: 'streets',
+    title: { en: 'Street life', fr: 'Vie de rue', es: 'Vida en la calle', ar: 'وجوه الأزقّة' },
+  },
+  { id: 'skies', title: { en: 'Skies', fr: 'Ciels', es: 'Cielos', ar: 'سماوات' } },
 ];
 
 /** Videos from the YouTube channel, in the order shown: only NASA Space Apps and NetComDays. The picture is `public/videos/<id>.webp`. */

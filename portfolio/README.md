@@ -57,10 +57,12 @@ Where the current pictures come from:
 
 ## Add to the gallery
 
-- **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/photos/`. They appear at the
-  next build, first on the page and in the order of their names. The current ones are stills
-  from the YouTube videos. Remove location data from the files
-  first, and never add a private photo: anyone can download what is in `public/`.
+- **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/<collection>/`, where the
+  collection is `cities`, `coast`, `mountains`, `streets` or `skies`. They appear at the next
+  build and the first file, by name, is the cover. A collection without photos shows as a
+  placeholder. Rename, add or remove collections in `albums` in `content/gallery.ts`. Remove
+  location data from the files first, and never add a private photo: anyone can download what is
+  in `public/`.
 - **Videos:** add the YouTube id and title to `videos` in `content/gallery.ts` and save its
   picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
 - **Mentions** (news, talks, posts): add an entry to `mentions` in `content/gallery.ts`.
