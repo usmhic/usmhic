@@ -7,39 +7,6 @@ import type { Text } from './site';
 export const mentions: { title: Text; source: string; date: string; url: string }[] = [
   {
     title: {
-      en: 'A boy who wants to touch the stars',
-      fr: 'Un garçon qui veut toucher les étoiles',
-      es: 'Un chico que quiere tocar las estrellas',
-      ar: 'فتى يريد أن يلمس النجوم',
-    },
-    source: 'El Faro de Ceuta',
-    date: '2018',
-    url: 'https://elfarodeceuta.es/marruecos/oussama-el-hichou-un-chico-de-castillejo-que-quiere-tocar-las-estrellas/',
-  },
-  {
-    title: {
-      en: 'Team UT and Infinity',
-      fr: 'L’équipe UT et Infinity',
-      es: 'El equipo UT e Infinity',
-      ar: 'فريق UT ولعبة Infinity',
-    },
-    source: 'NASA Space Apps',
-    date: '2019',
-    url: 'https://2019.spaceappschallenge.org/challenges/living-our-world/1up-nasa-earth/teams/ut/project',
-  },
-  {
-    title: {
-      en: 'Speaking at the bootcamp',
-      fr: 'Intervenant au bootcamp',
-      es: 'Ponente en el bootcamp',
-      ar: 'على منصّةٍ في وجدة',
-    },
-    source: 'Space Apps Oujda',
-    date: '2021',
-    url: 'https://2021.spaceappschallenge.org/locations/oujda/event/',
-  },
-  {
-    title: {
       en: 'The End of Software Development!?',
       fr: 'The End of Software Development!?',
       es: 'The End of Software Development!?',

@@ -703,6 +703,12 @@ body:has(.portfolio) {
 .short-links li span {
   color: var(--pf-subtle);
 }
+.writing h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--pf-subtle);
+}
 .short-links li a,
 .companies a {
   text-decoration: underline;

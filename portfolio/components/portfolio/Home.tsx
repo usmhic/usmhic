@@ -117,18 +117,19 @@ export function Home() {
               </li>
             ))}
           </ul>
-          <ul className="short-links" id="writing">
-            {mentions.map((mention) => (
-              <li key={mention.url}>
-                <a href={mention.url} target="_blank" rel="noreferrer">
-                  <bdi>{mention.title[language]}</bdi>
-                </a>
-                <span>
-                  {mention.source}, {mention.date}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="writing" id="writing">
+            <h3>{sections.research.medium}</h3>
+            <ul className="short-links">
+              {mentions.map((mention) => (
+                <li key={mention.url}>
+                  <a href={mention.url} target="_blank" rel="noreferrer">
+                    <bdi>{mention.title[language]}</bdi>
+                  </a>
+                  <span>{mention.date}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 

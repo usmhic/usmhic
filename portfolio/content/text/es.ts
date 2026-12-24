@@ -55,6 +55,7 @@ export const es: SiteContent = {
       lead: 'Estudios de la señal del corazón, artículos y páginas que hablan de mí.',
       scope:
         'Lo que puede contarnos la señal del corazón: la enfermedad, la identidad y lo que un sensor oye entre el ruido.',
+      medium: 'Medium',
     },
     career: {
       title: 'Trayectoria',

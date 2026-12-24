@@ -54,6 +54,7 @@ export const en = {
       lead: 'Studies of the heart’s signal, articles, and pages that mention me.',
       scope:
         'What the heart’s signal can tell us: disease, identity, and what a wearable hears through the noise.',
+      medium: 'Medium',
     },
     career: {
       title: 'Career',

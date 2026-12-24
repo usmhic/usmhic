@@ -55,6 +55,7 @@ export const fr: SiteContent = {
       lead: 'Des études du signal du cœur, des articles, et des pages qui parlent de moi.',
       scope:
         'Ce que le signal du cœur peut nous dire : la maladie, l’identité, et ce qu’un capteur porté entend malgré le bruit.',
+      medium: 'Medium',
     },
     career: {
       title: 'Parcours',

@@ -63,6 +63,9 @@ export const albums: Album[] = [
       'paris-notre-dame',
       'cordoba-mezquita',
       'paris-eiffel',
+      'museum-gallery',
+      'tangier-rooftops',
+      'seville-orange-trees',
     ],
     captions: {
       'cordoba-guadalquivir': {
@@ -101,6 +104,24 @@ export const albums: Album[] = [
         es: 'Viena, el canal del Danubio al atardecer',
         ar: 'فيينا، قناة الدانوب عند المغيب',
       },
+      'museum-gallery': {
+        en: 'Inside a museum gallery',
+        fr: 'À l’intérieur d’une galerie de musée',
+        es: 'Dentro de una galería de museo',
+        ar: 'داخل رواقٍ من متحف',
+      },
+      'tangier-rooftops': {
+        en: 'Tangier rooftops and the harbor',
+        fr: 'Les toits de Tanger et le port',
+        es: 'Los tejados de Tánger y el puerto',
+        ar: 'أسطح طنجة وميناؤها',
+      },
+      'seville-orange-trees': {
+        en: 'Seville, the cathedral above the orange trees',
+        fr: 'Séville, la cathédrale au-dessus des orangers',
+        es: 'Sevilla, la catedral sobre los naranjos',
+        ar: 'إشبيلية، الكاتدرائية فوق أشجار البرتقال',
+      },
       'zagreb-theatre': {
         en: 'Zagreb, the National Theatre on a rainy night',
         fr: 'Zagreb, le Théâtre national un soir de pluie',
@@ -130,7 +151,13 @@ export const albums: Album[] = [
   {
     id: 'coast',
     title: { en: 'By the sea', fr: 'Au bord de la mer', es: 'Junto al mar', ar: 'على كتف البحر' },
-    order: ['fnideq-sunrise', 'belyounech-leila', 'tangier-merkala'],
+    order: [
+      'fnideq-sunrise',
+      'belyounech-leila',
+      'tangier-merkala',
+      'strait-rocks',
+      'bay-at-low-tide',
+    ],
     captions: {
       'fnideq-sunrise': {
         en: 'Fnideq, sunrise over the Mediterranean',
@@ -150,12 +177,31 @@ export const albums: Album[] = [
         es: 'Tánger, atardecer en Merkala',
         ar: 'طنجة، الغروب في مرقالة',
       },
+      'strait-rocks': {
+        en: 'The Strait of Gibraltar from the rocks',
+        fr: 'Le détroit de Gibraltar depuis les rochers',
+        es: 'El estrecho de Gibraltar desde las rocas',
+        ar: 'مضيق جبل طارق من بين الصخور',
+      },
+      'bay-at-low-tide': {
+        en: 'A quiet bay at low tide',
+        fr: 'Une baie tranquille à marée basse',
+        es: 'Una bahía tranquila con la marea baja',
+        ar: 'خليجٌ هادئ عند الجَزْر',
+      },
     },
   },
   {
     id: 'mountains',
     title: { en: 'Up high', fr: 'Là-haut', es: 'Allá arriba', ar: 'في حضن الجبل' },
-    order: ['above-the-clouds', 'bni-salem-spring', 'middle-atlas-cedars', 'tetouan-from-above'],
+    order: [
+      'above-the-clouds',
+      'bni-salem-spring',
+      'middle-atlas-cedars',
+      'tetouan-from-above',
+      'clouds-over-the-rif',
+      'winter-ridge',
+    ],
     captions: {
       'above-the-clouds': {
         en: 'Above the clouds, on a humanitarian caravan in the mountains',
@@ -180,6 +226,18 @@ export const albums: Album[] = [
         fr: 'Tétouan depuis les collines',
         es: 'Tetuán desde las colinas',
         ar: 'تطوان من أعالي التلال',
+      },
+      'clouds-over-the-rif': {
+        en: 'Clouds settling over the Rif Mountains',
+        fr: 'Les nuages s’accrochent aux montagnes du Rif',
+        es: 'Las nubes cubren las montañas del Rif',
+        ar: 'غيومٌ تعانق جبال الريف',
+      },
+      'winter-ridge': {
+        en: 'A snowy ridge in the Middle Atlas',
+        fr: 'Une crête enneigée dans le Moyen Atlas',
+        es: 'Una cresta nevada en el Atlas Medio',
+        ar: 'قمةٌ ثلجية في الأطلس المتوسط',
       },
     },
   },
@@ -217,6 +275,80 @@ export const albums: Album[] = [
         es: 'Tánger, el bulevar al anochecer',
         ar: 'طنجة، الشارع عند الغسق',
       },
+      'garden-gate': {
+        en: 'A garden behind an ornate iron gate',
+        fr: 'Un jardin derrière une grille ouvragée',
+        es: 'Un jardín tras una verja de hierro ornamentada',
+        ar: 'حديقةٌ خلف بوابةٍ حديدية مزخرفة',
+      },
+      'blue-medina-lane': {
+        en: 'A blue-and-white lane in the medina',
+        fr: 'Une ruelle bleue et blanche dans la médina',
+        es: 'Un callejón azul y blanco en la medina',
+        ar: 'زقاقٌ أزرق وأبيض في المدينة العتيقة',
+      },
+    },
+  },
+  {
+    id: 'wildlife',
+    title: { en: 'Wild neighbors', fr: 'Voisins sauvages', es: 'Vecinos salvajes', ar: 'جيرانٌ من البرية' },
+    order: ['macaques-grooming', 'birds-in-flight', 'sparrow', 'peacock', 'geese'],
+    captions: {
+      'macaques-grooming': {
+        en: 'Macaques grooming in the autumn leaves',
+        fr: 'Des macaques se toilettent dans les feuilles d’automne',
+        es: 'Macacos acicalándose entre hojas de otoño',
+        ar: 'قردة المكاك تتنظّف بين أوراق الخريف',
+      },
+      'birds-in-flight': {
+        en: 'Birds crossing a blue sky',
+        fr: 'Des oiseaux traversent le ciel bleu',
+        es: 'Aves cruzando el cielo azul',
+        ar: 'طيورٌ تعبر سماءً زرقاء',
+      },
+      sparrow: {
+        en: 'A sparrow at rest',
+        fr: 'Un moineau au repos',
+        es: 'Un gorrión en reposo',
+        ar: 'عصفورٌ يستريح',
+      },
+      peacock: {
+        en: 'A peacock in the garden',
+        fr: 'Un paon dans le jardin',
+        es: 'Un pavo real en el jardín',
+        ar: 'طاووسٌ في الحديقة',
+      },
+      geese: {
+        en: 'Geese in the evening light',
+        fr: 'Des oies dans la lumière du soir',
+        es: 'Gansos a la luz del atardecer',
+        ar: 'إوزٌ في ضوء المساء',
+      },
+    },
+  },
+  {
+    id: 'table',
+    title: { en: 'At the table', fr: 'À table', es: 'A la mesa', ar: 'حول المائدة' },
+    order: ['market-salad', 'seafood-pasta', 'fried-fish'],
+    captions: {
+      'market-salad': {
+        en: 'A fresh salad at the market',
+        fr: 'Une salade fraîche au marché',
+        es: 'Una ensalada fresca en el mercado',
+        ar: 'سلطةٌ طازجة في السوق',
+      },
+      'seafood-pasta': {
+        en: 'Seafood pasta for a long dinner',
+        fr: 'Des pâtes aux fruits de mer pour un long dîner',
+        es: 'Pasta con marisco para una larga cena',
+        ar: 'معكرونةٌ بالمأكولات البحرية لعشاءٍ طويل',
+      },
+      'fried-fish': {
+        en: 'Fresh fish, simply fried',
+        fr: 'Du poisson frais, simplement frit',
+        es: 'Pescado fresco, simplemente frito',
+        ar: 'سمكٌ طازج مقليّ ببساطة',
+      },
     },
   },
   {
@@ -228,6 +360,42 @@ export const albums: Album[] = [
         fr: 'Vienne, devant la cathédrale Saint-Étienne',
         es: 'Viena, frente a la catedral de San Esteban',
         ar: 'فيينا، أمام كاتدرائية القدّيس اسطفان',
+      },
+      'dad_and_ceuta': {
+        en: 'A view across the Strait of Gibraltar, near Ceuta',
+        fr: 'Vue sur le détroit de Gibraltar, près de Ceuta',
+        es: 'Vista del estrecho de Gibraltar, cerca de Ceuta',
+        ar: 'منظرٌ عبر مضيق جبل طارق قرب سبتة',
+      },
+      'with_astronaut_daniel_tani': {
+        en: 'With astronaut Daniel Tani',
+        fr: 'Avec l’astronaute Daniel Tani',
+        es: 'Con el astronauta Daniel Tani',
+        ar: 'مع رائد الفضاء دانيال تاني',
+      },
+      'with_dogo': {
+        en: 'A moment with Dogo by the Mediterranean',
+        fr: 'Un moment avec Dogo au bord de la Méditerranée',
+        es: 'Un momento con Dogo junto al Mediterráneo',
+        ar: 'لحظةٌ مع دوغو على شاطئ البحر المتوسط',
+      },
+      'space-apps-team': {
+        en: 'The Space Apps team together',
+        fr: 'L’équipe Space Apps réunie',
+        es: 'El equipo de Space Apps reunido',
+        ar: 'فريق تطبيقات الفضاء مجتمعًا',
+      },
+      'team-lunch': {
+        en: 'Lunch with the team after a long day',
+        fr: 'Un déjeuner avec l’équipe après une longue journée',
+        es: 'Almuerzo con el equipo después de un día largo',
+        ar: 'غداءٌ مع الفريق بعد يومٍ طويل',
+      },
+      'artichoke-harvest': {
+        en: 'A day in the fields with a friend',
+        fr: 'Une journée aux champs avec un ami',
+        es: 'Un día en el campo con un amigo',
+        ar: 'يومٌ في الحقول مع صديق',
       },
     },
   },
