@@ -8,9 +8,9 @@ export const es: SiteContent = {
         'Oussama Hichou (usmhic) es un tech lead que convierte problemas enredados en productos sencillos: código abierto, investigación sobre el ECG y una trayectoria entre transporte marítimo, nube y blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou, viajes y fotografía: imágenes, vídeos y menciones',
+      title: 'Oussama Hichou, el otro lado: amigos, viajes y fotografía',
       description:
-        'Imágenes y vídeos de viaje de Oussama Hichou (usmhic), y dónde se le ha mencionado: El Faro de Ceuta, NASA Space Apps, charlas y artículos.',
+        'El otro lado de Oussama Hichou (usmhic): amigos, encuentros, viajes y fotografía, vídeos de NASA Space Apps y dónde se le ha mencionado, de El Faro de Ceuta a Medium.',
     },
     card: {
       title: 'Oussama Hichou, tarjeta digital',
@@ -88,24 +88,27 @@ export const es: SiteContent = {
   gallery: {
     title: 'El otro lado',
     intro:
-      'Fuera del trabajo viajo con una cámara. Aquí hay lugares, después los vídeos y después dónde apareció mi nombre.',
+      'Hay un lado de mí que el trabajo no conoce: una risa entre amigos, un camino sin plan, un escenario y el corazón acelerado, una luz que atrapo antes de que se vaya. Aquí dejo un poco de todo eso. Entra despacio.',
     portrait: 'Oussama al aire libre, con gafas de sol y un viejo puente de piedra detrás',
     follow: 'Encuéntrame en',
     travel: {
-      title: 'Viajes y fotografía',
-      lead: 'Lugares a los que fui, vistos con mi cámara.',
+      title: 'Lo que guardó la cámara',
+      lead: 'Rostros, lugares y tardes que quise que duraran.',
       soon: 'Fotos muy pronto',
       one: '1 foto',
       many: '{n} fotos',
     },
     moreOnInstagram: 'Más en Instagram',
     videos: {
-      title: 'Para ver',
-      lead: 'De mi canal de YouTube.',
+      title: 'Voces de aquellos días',
+      lead: 'Un equipo, un escenario y los nervios de por medio.',
       play: 'Reproducir',
       all: 'YouTube',
     },
-    mentions: { title: 'Visto por ahí', lead: 'Cada uno se abre donde se publicó.' },
+    mentions: {
+      title: 'Por donde pasó mi nombre',
+      lead: 'Unas líneas las escribieron otros; otras, yo.',
+    },
     kinds: {
       award: 'Premio',
       talk: 'Charla',

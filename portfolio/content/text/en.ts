@@ -6,9 +6,9 @@ export const en = {
         'Oussama Hichou (usmhic) is a tech lead who turns messy problems into simple products: open-source software, ECG research, and a career across shipping, cloud and blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou, travel and photography: pictures, videos and mentions',
+      title: 'Oussama Hichou, the other side: friends, travels and photography',
       description:
-        'Travel pictures and videos by Oussama Hichou (usmhic), and where he has been mentioned: El Faro de Ceuta, NASA Space Apps, talks and articles.',
+        'The other side of Oussama Hichou (usmhic): friends, events, travels and photography, videos from NASA Space Apps, and where he has been mentioned, from El Faro de Ceuta to Medium.',
     },
     card: {
       title: 'Oussama Hichou, digital card',
@@ -87,19 +87,27 @@ export const en = {
   gallery: {
     title: 'The other side',
     intro:
-      'Away from work I travel with a camera. Here are some places, then the videos, then where my name turned up.',
+      'There is a side of me that work never meets: laughter among friends, a road without a plan, a stage and a racing heart, a light I catch before it goes. I leave some of it here. Come in slowly.',
     portrait: 'Oussama outdoors, in sunglasses, with an old stone bridge behind',
     follow: 'Find me on',
     travel: {
-      title: 'Travel and photography',
-      lead: 'Places I went, seen through my own lens.',
+      title: 'What the lens kept',
+      lead: 'Faces, places, and evenings I wished would last.',
       soon: 'Photos coming soon',
       one: '1 photo',
       many: '{n} photos',
     },
     moreOnInstagram: 'More on Instagram',
-    videos: { title: 'Watch', lead: 'From my YouTube channel.', play: 'Play', all: 'YouTube' },
-    mentions: { title: 'Seen elsewhere', lead: 'Every one opens where it was first published.' },
+    videos: {
+      title: 'Voices from those days',
+      lead: 'A team, a stage, and the nerves in between.',
+      play: 'Play',
+      all: 'YouTube',
+    },
+    mentions: {
+      title: 'Where my name passed by',
+      lead: 'Some lines were written by others, some by me.',
+    },
     kinds: {
       award: 'Award',
       talk: 'Talk',

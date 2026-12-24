@@ -32,7 +32,7 @@ export type Project = {
 
 export const linkLabels: Record<ProjectLink['label'], Text> = {
   site: { en: 'Website', fr: 'Site web', es: 'Sitio web', ar: 'الموقع' },
-  docs: { en: 'Docs', fr: 'Documentation', es: 'Documentación', ar: 'التوثيق' },
+  docs: { en: 'Docs', fr: 'Documentation', es: 'Documentación', ar: 'الدليل' },
   source: { en: 'Source', fr: 'Code source', es: 'Código fuente', ar: 'الشيفرة' },
 };
 
@@ -44,7 +44,7 @@ export const openSource: Project[] = [
       en: 'API key management and developer SDKs. Issue signed, scoped keys and check them in your own service, with no network call.',
       fr: 'Gestion de clés API et SDK pour développeurs. Émettez des clés signées et limitées, puis vérifiez-les dans votre service, sans appel réseau.',
       es: 'Gestión de claves de API y SDK para desarrolladores. Emite claves firmadas y con permisos, y compruébalas en tu servicio, sin llamadas de red.',
-      ar: 'مفاتيح الواجهات في يدٍ أمينة: أصدر مفتاحًا موقّعًا محدود الصلاحية، وتحقّق منه داخل خدمتك، دون أن تطرق باب الشبكة.',
+      ar: 'لكلِّ بيتٍ مفاتيحه. هنا تُصنع المفاتيح بعناية: لكلٍّ منها بابُه وأجلُه، ولا يدخل إلا من أُذن له.',
     },
     image: 'apikee',
     alt: {
@@ -71,7 +71,7 @@ export const openSource: Project[] = [
       en: 'A secure gateway for local LLM runtimes. One OpenAI-compatible API and one kind of key in front of Ollama, vLLM, llama.cpp and others.',
       fr: 'Une passerelle sécurisée pour les LLM locaux. Une API compatible OpenAI et un seul type de clé devant Ollama, vLLM, llama.cpp et d’autres.',
       es: 'Una pasarela segura para los LLM locales. Una API compatible con OpenAI y un solo tipo de clave delante de Ollama, vLLM, llama.cpp y otros.',
-      ar: 'حارسٌ على باب نماذجك المحلية: واجهة واحدة متوافقة مع OpenAI، ومفتاح من نوع واحد، أمام Ollama وvLLM وllama.cpp وغيرها.',
+      ar: 'بابٌ واحد ومفتاحٌ واحد لعقولٍ تسكن عندك: تسألها فتجيب، ولا يدخل عليها غريب.',
     },
     image: 'localm',
     alt: {
@@ -98,7 +98,7 @@ export const openSource: Project[] = [
       en: 'Six small games that quietly teach how AI thinks. Play one in the browser, then see the real idea behind what you just did.',
       fr: 'Six petits jeux qui montrent, l’air de rien, comment pense une IA. Jouez dans le navigateur, puis découvrez l’idée derrière ce que vous venez de faire.',
       es: 'Seis juegos pequeños que enseñan, sin que se note, cómo piensa una IA. Juega en el navegador y descubre la idea que había detrás.',
-      ar: 'ست ألعاب صغيرة تهمس لك كيف تفكّر الآلة. العب في المتصفح، ثم انظر إلى الفكرة التي كنت تلعب بها.',
+      ar: 'ستُّ ألعابٍ صغيرة تهمس لك كيف تفكّر الآلة: تلعب أولًا، ثم ينكشف لك السرّ الذي كنت تلعب به.',
     },
     image: 'skadoosh',
     alt: {
@@ -124,7 +124,7 @@ export const openSource: Project[] = [
       en: 'Solo-travel discovery and community. It turns a city into a walk of short history missions, and helps you find company when you want it.',
       fr: 'Découverte et communauté pour voyager en solo. Une ville devient une promenade de missions d’histoire, et vous trouvez de la compagnie quand vous en avez envie.',
       es: 'Descubrimiento y comunidad para viajar en solitario. Una ciudad se convierte en un paseo de misiones de historia, y encuentras compañía cuando te apetece.',
-      ar: 'للمسافر وحده: تصير المدينة نزهةً من مهمات التاريخ، وتجد الرفقة متى اشتقت إليها.',
+      ar: 'لمن يسافر وحده: تحكي له المدينة تاريخها خطوةً خطوة، وإن اشتاق إلى رفقةٍ وجدها.',
     },
     image: 'freesolo',
     alt: {
@@ -151,7 +151,7 @@ export const openSource: Project[] = [
       en: 'Find pickup football games, book pitches, and play with your crew, across twelve Moroccan cities.',
       fr: 'Trouvez un match de foot, réservez un terrain et jouez avec votre équipe, dans douze villes marocaines.',
       es: 'Encuentra partidos de fútbol, reserva campos y juega con tu gente, en doce ciudades marroquíes.',
-      ar: 'ملعبٌ ينتظر ولاعبٌ ناقص: جِد مباراة، واحجز ملعبًا، والعب مع رفاقك في اثنتي عشرة مدينة مغربية.',
+      ar: 'ملعبٌ ينتظر، ولاعبٌ ناقص، ومساءٌ لا يكتمل إلا بالأصحاب: اجمعهم واحجز ملعبك، في اثنتي عشرة مدينة مغربية.',
     },
     image: 'moulballon',
     alt: {
@@ -177,7 +177,7 @@ export const openSource: Project[] = [
       en: 'A marketplace to find, book and pay local service professionals, from plumbers to painters, with the payment held until the job is done.',
       fr: 'Une marketplace pour trouver, réserver et payer des professionnels près de chez vous, du plombier au peintre, avec un paiement gardé jusqu’à la fin des travaux.',
       es: 'Un marketplace para encontrar, reservar y pagar a profesionales cercanos, del fontanero al pintor, con el pago retenido hasta que el trabajo está hecho.',
-      ar: 'سوقٌ لأهل الصنعة، من السبّاك إلى الصبّاغ: تجد المعلّم وتحجزه، ويبقى أجره محفوظًا حتى يتمّ العمل.',
+      ar: 'لأهل الصنعة سوقٌ يعرف قدرهم: تجد المعلّم وتحجزه، ويبقى أجره أمانةً حتى يتمّ العمل.',
     },
     image: 'maalem',
     alt: {
@@ -203,7 +203,7 @@ export const openSource: Project[] = [
       en: 'A marketplace helping Moroccan cooperatives share their stories and sell what they make.',
       fr: 'Une marketplace qui aide les coopératives marocaines à raconter leur histoire et à vendre ce qu’elles fabriquent.',
       es: 'Un marketplace que ayuda a las cooperativas marroquíes a contar su historia y vender lo que hacen.',
-      ar: 'سوقٌ تحكي فيه التعاونيات المغربية حكاياتها، وتبيع ما نسجته أيديها.',
+      ar: 'أيدٍ مغربية تنسج وتحكي: وراء كل قطعةٍ تعاونيةٌ صنعتها، وحكايةٌ تسافر معها.',
     },
     image: 'lbeldi',
     alt: {
@@ -232,7 +232,7 @@ export const research: { name: string; text: Text; url: string }[] = [
       en: 'Biometrics: confirming a person from one heartbeat',
       fr: 'Biométrie : confirmer une personne à partir d’un battement',
       es: 'Biometría: confirmar a una persona a partir de un latido',
-      ar: 'القياسات الحيوية: نبضة واحدة تكفي ليُعرف صاحبها',
+      ar: 'نبضةٌ واحدة، ويُعرف صاحبها',
     },
     url: 'https://github.com/usmhic/ecg-kan',
   },
@@ -242,7 +242,7 @@ export const research: { name: string; text: Text; url: string }[] = [
       en: 'Telling normal heartbeats from abnormal ones',
       fr: 'Distinguer les battements normaux des anormaux',
       es: 'Distinguir los latidos normales de los anormales',
-      ar: 'تمييز النبض السليم من النبض العليل',
+      ar: 'بين قلبٍ سليم وقلبٍ يشكو',
     },
     url: 'https://github.com/usmhic/ecg-classification',
   },
@@ -252,7 +252,7 @@ export const research: { name: string; text: Text; url: string }[] = [
       en: 'Signs of thyroid disease in the ECG',
       fr: 'Signes de maladie de la thyroïde dans l’ECG',
       es: 'Señales de enfermedad tiroidea en el ECG',
-      ar: 'آثار مرض الغدة الدرقية في تخطيط القلب',
+      ar: 'حين تترك الغدّة الدرقية أثرها في النبض',
     },
     url: 'https://github.com/usmhic/ecg-thyroid',
   },
@@ -267,7 +267,7 @@ export const companies: { name: string; url: string; text: Text }[] = [
       en: 'Shipping and logistics',
       fr: 'Transport maritime et logistique',
       es: 'Transporte marítimo y logística',
-      ar: 'حيث تسافر البضائع بحرًا وبرًا',
+      ar: 'حيث تعبر البضائع البحر والبرّ',
     },
   },
   {
@@ -277,7 +277,7 @@ export const companies: { name: string; url: string; text: Text }[] = [
       en: 'Software engineering for container ports',
       fr: 'Ingénierie logicielle pour les ports à conteneurs',
       es: 'Ingeniería de software para puertos de contenedores',
-      ar: 'برمجياتٌ لموانئ الحاويات',
+      ar: 'برمجياتٌ لموانئ الحاويات، حيث يلتقي البحر بالبرّ',
     },
   },
   {
@@ -287,7 +287,7 @@ export const companies: { name: string; url: string; text: Text }[] = [
       en: 'Software engineer and solutions architect, lead developer of the Cordoba blockchain',
       fr: 'Ingénieur logiciel et architecte de solutions, développeur principal de la blockchain Cordoba',
       es: 'Ingeniero de software y arquitecto de soluciones, desarrollador principal de la blockchain Cordoba',
-      ar: 'مهندس برمجيات ومعماريّ حلول، والمطوّر الرئيسي لسلسلة كتل Cordoba',
+      ar: 'مهندسٌ ومعماريُّ حلول، وقائدُ البناء في سلسلة Cordoba',
     },
   },
   {
@@ -297,7 +297,7 @@ export const companies: { name: string; url: string; text: Text }[] = [
       en: 'Reputation management for local businesses',
       fr: 'Gestion de réputation pour les commerces de proximité',
       es: 'Gestión de reputación para negocios locales',
-      ar: 'سمعةٌ تُصان للمحلات القريبة منك',
+      ar: 'سمعةٌ طيّبة تُصان لدكاكين الحيّ',
     },
   },
   {
@@ -307,7 +307,7 @@ export const companies: { name: string; url: string; text: Text }[] = [
       en: 'My company: APIs, web and mobile products for businesses',
       fr: 'Mon entreprise : API, web et mobile pour les entreprises',
       es: 'Mi empresa: API, web y móvil para negocios',
-      ar: 'شركتي: واجهات وتطبيقات ويب وهاتف للشركات',
+      ar: 'شركتي: أبني فيها للشركات ما تحتاج إليه، على الويب والهاتف',
     },
   },
 ];

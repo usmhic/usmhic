@@ -9,7 +9,7 @@ oussama.hichou.me is the public project studio and documentation site for
 Fumadocs app deployed to GitHub Pages.
 
 - `/` is the professional side: open source, research and career.
-- `/gallery/` is the other side: travel pictures, videos, mentions and accounts. Its button in the
+- `/gallery/` is the other side: friends, events and travels in pictures, videos, mentions and accounts. Its button in the
   header opens after a press and hold. The card has its own button beside it.
 - `/card/` is a digital business card. It fits the screen without scrolling. A press
   and hold shows the private details.
@@ -59,7 +59,8 @@ Where the current pictures come from:
 ## Add to the gallery
 
 - **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/<collection>/`, where the
-  collection is `cities`, `coast`, `mountains`, `streets` or `skies`. They appear at the next
+  collection is `friends`, `stages`, `cities`, `coast`, `mountains` or
+  `streets`. They appear at the next
   build and the first file, by name, is the cover. A collection without photos shows as a
   placeholder. Rename, add or remove collections in `albums` in `content/gallery.ts`. Remove
   location data from the files first, and never add a private photo: anyone can download what is

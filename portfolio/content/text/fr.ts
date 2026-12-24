@@ -8,9 +8,9 @@ export const fr: SiteContent = {
         'Oussama Hichou (usmhic) est un tech lead qui transforme les casse-têtes en produits simples : logiciels open source, recherche sur l’ECG, et un parcours entre transport maritime, cloud et blockchain.',
     },
     gallery: {
-      title: 'Oussama Hichou, voyage et photographie : images, vidéos et mentions',
+      title: 'Oussama Hichou, l’autre côté : amis, voyages et photographie',
       description:
-        'Images et vidéos de voyage d’Oussama Hichou (usmhic), et là où l’on parle de lui : El Faro de Ceuta, NASA Space Apps, conférences et articles.',
+        'L’autre côté d’Oussama Hichou (usmhic) : amis, rencontres, voyages et photographie, vidéos de NASA Space Apps, et là où l’on parle de lui, d’El Faro de Ceuta à Medium.',
     },
     card: {
       title: 'Oussama Hichou, carte de visite numérique',
@@ -88,19 +88,27 @@ export const fr: SiteContent = {
   gallery: {
     title: 'L’autre côté',
     intro:
-      'Loin du travail, je voyage avec un appareil photo. Voici des lieux, puis les vidéos, puis les endroits où mon nom est apparu.',
+      'Il y a un côté de moi que le travail ne connaît pas : un rire entre amis, une route sans plan, une scène et le cœur qui bat, une lumière attrapée avant qu’elle ne parte. J’en laisse un peu ici. Entrez doucement.',
     portrait: 'Oussama dehors, lunettes de soleil, un vieux pont de pierre derrière lui',
     follow: 'Me retrouver sur',
     travel: {
-      title: 'Voyage et photographie',
-      lead: 'Des lieux où je suis allé, vus par mon objectif.',
+      title: 'Ce que l’objectif a gardé',
+      lead: 'Des visages, des lieux, des soirs que j’aurais voulu retenir.',
       soon: 'Photos à venir',
       one: '1 photo',
       many: '{n} photos',
     },
     moreOnInstagram: 'La suite sur Instagram',
-    videos: { title: 'À regarder', lead: 'Sur ma chaîne YouTube.', play: 'Lire', all: 'YouTube' },
-    mentions: { title: 'Vu ailleurs', lead: 'Chacun s’ouvre là où il a été publié.' },
+    videos: {
+      title: 'Les voix de ces jours-là',
+      lead: 'Une équipe, une scène, et le trac entre les deux.',
+      play: 'Lire',
+      all: 'YouTube',
+    },
+    mentions: {
+      title: 'Là où mon nom est passé',
+      lead: 'Des lignes écrites par d’autres, et quelques-unes par moi.',
+    },
     kinds: {
       award: 'Prix',
       talk: 'Conférence',

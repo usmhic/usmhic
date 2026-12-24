@@ -184,20 +184,14 @@
   color: var(--pf-subtle);
 }
 
-/* ── Collections: two wide, then three ──────────────────────────────────── */
+/* ── Collections: three in a row ────────────────────────────────────────── */
 .albums {
   display: grid;
   gap: var(--pf-gap);
 }
 @media (min-width: 620px) {
   .albums {
-    grid-template-columns: repeat(6, 1fr);
-  }
-  .albums li {
-    grid-column: span 2;
-  }
-  .albums li:is(:nth-child(5n + 1), :nth-child(5n + 2)) {
-    grid-column: span 3;
+    grid-template-columns: repeat(auto-fit, minmax(max(260px, 30%), 1fr));
   }
 }
 .albums li > * {
