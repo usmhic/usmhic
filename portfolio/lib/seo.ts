@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { languages, person, siteContent, socials, type Language } from '@/content/site';
 import { openSource } from '@/content/projects';
-import { mentions } from '@/content/gallery';
+import { videos } from '@/content/gallery';
+import { mentions } from '@/content/mentions';
 import { absoluteUrl, localPath } from './site';
 
 export type PageName = 'home' | 'gallery' | 'card';
@@ -64,7 +65,7 @@ export function structuredData(language: Language, page: PageName) {
     jobTitle: c.card.role,
     description: c.seo.home.description,
     knowsAbout: person.topics,
-    award: mentions.filter((m) => m.kind === 'award').map((m) => `${m.title.en}, ${m.date}`),
+    subjectOf: mentions.map((m) => ({ '@type': 'WebPage', name: m.title[language], url: m.url })),
     sameAs: socials.flatMap((s) => (s.url ? [s.url] : [])),
   };
   const main =
@@ -89,11 +90,11 @@ export function structuredData(language: Language, page: PageName) {
             about: { '@id': id },
             mainEntity: {
               '@type': 'ItemList',
-              itemListElement: mentions.map((m, i) => ({
+              itemListElement: videos.map((video, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
-                name: m.title[language],
-                url: m.url,
+                name: video.title,
+                url: `https://www.youtube.com/watch?v=${video.id}`,
               })),
             },
           }

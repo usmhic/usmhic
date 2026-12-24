@@ -10,7 +10,7 @@ export const fr: SiteContent = {
     gallery: {
       title: 'Oussama Hichou, l’autre côté : amis, voyages et photographie',
       description:
-        'L’autre côté d’Oussama Hichou (usmhic) : amis, rencontres, voyages et photographie, vidéos de NASA Space Apps, et là où l’on parle de lui, d’El Faro de Ceuta à Medium.',
+        'L’autre côté d’Oussama Hichou (usmhic) : amis, rencontres, voyages et photographie, vidéos de NASA Space Apps et de NetComDays.',
     },
     card: {
       title: 'Oussama Hichou, carte de visite numérique',
@@ -54,13 +54,15 @@ export const fr: SiteContent = {
       title: 'Recherche',
       lead: 'Traitement du signal et apprentissage automatique, appliqués à l’ECG.',
       scope:
-        'J’étudie ce que le signal électrique du cœur peut nous apprendre : classer des maladies, reconnaître une personne, et exploiter les enregistrements courts et bruités des montres et capteurs portés. Les signaux sont nettoyés et découpés en battements, puis lus par des modèles assez petits pour être expliqués.',
+        'Ce que le signal du cœur peut nous dire : la maladie, l’identité, et ce qu’un capteur porté entend malgré le bruit.',
+    },
+    mentions: {
+      title: 'Presse et écrits',
+      lead: 'Des pages qui parlent de moi, et quelques-unes que j’ai écrites.',
     },
     career: {
       title: 'Parcours',
       lead: 'Où je travaille, et où j’ai travaillé.',
-      awards: 'Distinctions',
-      more: 'Actualités, conférences et le reste sont dans la galerie',
     },
   },
   card: {
@@ -104,20 +106,6 @@ export const fr: SiteContent = {
       lead: 'Une équipe, une scène, et le trac entre les deux.',
       play: 'Lire',
       all: 'YouTube',
-    },
-    mentions: {
-      title: 'Là où mon nom est passé',
-      lead: 'Des lignes écrites par d’autres, et quelques-unes par moi.',
-    },
-    kinds: {
-      award: 'Prix',
-      talk: 'Conférence',
-      team: 'Équipe',
-      article: 'Article',
-      research: 'Recherche',
-      press: 'Presse',
-      video: 'Vidéo',
-      post: 'Publication',
     },
     open: 'Ouvrir',
     close: 'Fermer',

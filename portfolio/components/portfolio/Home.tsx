@@ -1,14 +1,13 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
 import { LockedEmail } from "@/components/portfolio/Email";
 import { ProjectCard, picture } from "@/components/portfolio/ProjectCard";
 import { Socials } from "@/components/portfolio/Socials";
-import { allPullRequests, companies, openSource, research } from "@/content/projects";
-import { mentions } from "@/content/gallery";
+import { allPullRequests, career, openSource, research } from "@/content/projects";
+import { mentions } from "@/content/mentions";
 import { useLanguage } from "@/lib/language";
 
 /** Card widths, in the README's order: three rows of two and one full row. */
@@ -64,7 +63,7 @@ function Section({
 }
 
 export function Home() {
-  const { language, content, to } = useLanguage();
+  const { language, content } = useLanguage();
   const { hero, sections } = content;
 
   return (
@@ -108,7 +107,7 @@ export function Home() {
       <Section id="research" title={sections.research.title} lead={sections.research.lead}>
         <div className="research">
           <p>{sections.research.scope}</p>
-          <ul>
+          <ul className="short-links">
             {research.map((study) => (
               <li key={study.name}>
                 <a href={study.url} target="_blank" rel="noreferrer">
@@ -121,36 +120,36 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="career" title={sections.career.title} lead={sections.career.lead}>
-        <ul className="companies">
-          {companies.map((company) => (
-            <li key={company.name}>
-              <a href={company.url} target="_blank" rel="noreferrer">
-                {company.name}
+      <Section id="mentions" title={sections.mentions.title} lead={sections.mentions.lead}>
+        <ul className="short-links">
+          {mentions.map((mention) => (
+            <li key={mention.url}>
+              <a href={mention.url} target="_blank" rel="noreferrer">
+                <bdi>{mention.title[language]}</bdi>
               </a>
-              <span>{company.text[language]}</span>
+              <span>
+                {mention.source}, {mention.date}
+              </span>
             </li>
           ))}
         </ul>
-        <div className="awards">
-          <h3>{sections.career.awards}</h3>
-          <ul>
-            {mentions
-              .filter((mention) => mention.kind === "award")
-              .map((award) => (
-                <li key={award.id}>
-                  <time>{award.date}</time>
-                  <a href={award.url} target="_blank" rel="noreferrer">
-                    {award.title[language]}
+      </Section>
+
+      <Section id="career" title={sections.career.title} lead={sections.career.lead}>
+        <ul className="companies">
+          {career.map(({ companies, text }) => (
+            <li key={companies[0].name}>
+              <p>
+                {companies.map((company) => (
+                  <a key={company.name} href={company.url} target="_blank" rel="noreferrer">
+                    {company.name}
                   </a>
-                </li>
-              ))}
-          </ul>
-        </div>
-        <Link className="text-link" href={to("/gallery/")}>
-          {sections.career.more}
-          <ArrowUpRight className="flip" size={16} aria-hidden="true" />
-        </Link>
+                ))}
+              </p>
+              <span>{text[language]}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">

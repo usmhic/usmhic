@@ -8,7 +8,7 @@ export const en = {
     gallery: {
       title: 'Oussama Hichou, the other side: friends, travels and photography',
       description:
-        'The other side of Oussama Hichou (usmhic): friends, events, travels and photography, videos from NASA Space Apps, and where he has been mentioned, from El Faro de Ceuta to Medium.',
+        'The other side of Oussama Hichou (usmhic): friends, events, travels and photography, videos from NASA Space Apps and NetComDays.',
     },
     card: {
       title: 'Oussama Hichou, digital card',
@@ -53,13 +53,12 @@ export const en = {
       title: 'Research',
       lead: 'Signal processing and machine learning, applied to the ECG.',
       scope:
-        'I study what the electrical signal of the heart can tell us: classifying disease, recognising a person, and working with the short, noisy recordings that wearables make. Signals are cleaned and split into beats, then read by models small enough to explain.',
+        'What the heart’s signal can tell us: disease, identity, and what a wearable hears through the noise.',
     },
+    mentions: { title: 'Press and writing', lead: 'Pages that mention me, and a few I wrote.' },
     career: {
       title: 'Career',
       lead: 'Where I work, and where I have worked.',
-      awards: 'Recognition',
-      more: 'News, talks and the rest are in the gallery',
     },
   },
   card: {
@@ -103,20 +102,6 @@ export const en = {
       lead: 'A team, a stage, and the nerves in between.',
       play: 'Play',
       all: 'YouTube',
-    },
-    mentions: {
-      title: 'Where my name passed by',
-      lead: 'Some lines were written by others, some by me.',
-    },
-    kinds: {
-      award: 'Award',
-      talk: 'Talk',
-      team: 'Team',
-      article: 'Article',
-      research: 'Research',
-      press: 'News',
-      video: 'Video',
-      post: 'Post',
     },
     open: 'Open',
     close: 'Close',

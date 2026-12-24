@@ -258,41 +258,31 @@ export const research: { name: string; text: Text; url: string }[] = [
   },
 ];
 
-/** Companies Oussama works or has worked for. Client projects belong on osas.cloud, not here. */
-export const companies: { name: string; url: string; text: Text }[] = [
+/** Where Oussama works or has worked, one line each. Client projects belong on osas.cloud, not here. */
+export const career: { companies: { name: string; url: string }[]; text: Text }[] = [
   {
-    name: 'Maersk',
-    url: 'https://www.maersk.com',
+    companies: [
+      { name: 'Maersk', url: 'https://www.maersk.com' },
+      { name: 'APM Terminals', url: 'https://www.apmterminals.com' },
+    ],
     text: {
-      en: 'Shipping and logistics',
-      fr: 'Transport maritime et logistique',
-      es: 'Transporte marítimo y logística',
-      ar: 'حيث تعبر البضائع البحر والبرّ',
+      en: 'Business systems analyst',
+      fr: 'Analyste des systèmes métier',
+      es: 'Analista de sistemas de negocio',
+      ar: 'محلّلُ أنظمة الأعمال',
     },
   },
   {
-    name: 'APM Terminals',
-    url: 'https://www.apmterminals.com',
+    companies: [{ name: 'Taliware', url: 'https://taliware.com' }],
     text: {
-      en: 'Software engineering for container ports',
-      fr: 'Ingénierie logicielle pour les ports à conteneurs',
-      es: 'Ingeniería de software para puertos de contenedores',
-      ar: 'برمجياتٌ لموانئ الحاويات، حيث يلتقي البحر بالبرّ',
+      en: 'Project lead developer',
+      fr: 'Développeur principal de projet',
+      es: 'Desarrollador principal de proyecto',
+      ar: 'قائدُ التطوير في المشروع',
     },
   },
   {
-    name: 'Taliware',
-    url: 'https://taliware.com',
-    text: {
-      en: 'Software engineer and solutions architect, lead developer of the Cordoba blockchain',
-      fr: 'Ingénieur logiciel et architecte de solutions, développeur principal de la blockchain Cordoba',
-      es: 'Ingeniero de software y arquitecto de soluciones, desarrollador principal de la blockchain Cordoba',
-      ar: 'مهندسٌ ومعماريُّ حلول، وقائدُ البناء في سلسلة Cordoba',
-    },
-  },
-  {
-    name: 'Kubeuron',
-    url: 'https://kubeuron.com',
+    companies: [{ name: 'Kubeuron', url: 'https://kubeuron.com' }],
     text: {
       en: 'Reputation management for local businesses',
       fr: 'Gestion de réputation pour les commerces de proximité',
@@ -301,13 +291,12 @@ export const companies: { name: string; url: string; text: Text }[] = [
     },
   },
   {
-    name: 'Osas Cloud',
-    url: 'https://osas.cloud',
+    companies: [{ name: 'Osas Cloud', url: 'https://osas.cloud' }],
     text: {
-      en: 'My company: APIs, web and mobile products for businesses',
-      fr: 'Mon entreprise : API, web et mobile pour les entreprises',
-      es: 'Mi empresa: API, web y móvil para negocios',
-      ar: 'شركتي: أبني فيها للشركات ما تحتاج إليه، على الويب والهاتف',
+      en: 'Building quality software',
+      fr: 'Des logiciels de qualité',
+      es: 'Software de calidad',
+      ar: 'برمجياتٌ مُتقنة',
     },
   },
 ];

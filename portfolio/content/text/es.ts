@@ -10,7 +10,7 @@ export const es: SiteContent = {
     gallery: {
       title: 'Oussama Hichou, el otro lado: amigos, viajes y fotografía',
       description:
-        'El otro lado de Oussama Hichou (usmhic): amigos, encuentros, viajes y fotografía, vídeos de NASA Space Apps y dónde se le ha mencionado, de El Faro de Ceuta a Medium.',
+        'El otro lado de Oussama Hichou (usmhic): amigos, encuentros, viajes y fotografía, vídeos de NASA Space Apps y NetComDays.',
     },
     card: {
       title: 'Oussama Hichou, tarjeta digital',
@@ -54,13 +54,15 @@ export const es: SiteContent = {
       title: 'Investigación',
       lead: 'Procesamiento de señales y aprendizaje automático, aplicados al ECG.',
       scope:
-        'Estudio lo que puede contarnos la señal eléctrica del corazón: clasificar enfermedades, reconocer a una persona y aprovechar los registros cortos y ruidosos de relojes y sensores. Las señales se limpian y se dividen en latidos, y después las leen modelos lo bastante pequeños para poder explicarlos.',
+        'Lo que puede contarnos la señal del corazón: la enfermedad, la identidad y lo que un sensor oye entre el ruido.',
+    },
+    mentions: {
+      title: 'Prensa y textos',
+      lead: 'Páginas que hablan de mí, y algunas que escribí yo.',
     },
     career: {
       title: 'Trayectoria',
       lead: 'Dónde trabajo y dónde he trabajado.',
-      awards: 'Reconocimientos',
-      more: 'Noticias, charlas y lo demás están en la galería',
     },
   },
   card: {
@@ -104,20 +106,6 @@ export const es: SiteContent = {
       lead: 'Un equipo, un escenario y los nervios de por medio.',
       play: 'Reproducir',
       all: 'YouTube',
-    },
-    mentions: {
-      title: 'Por donde pasó mi nombre',
-      lead: 'Unas líneas las escribieron otros; otras, yo.',
-    },
-    kinds: {
-      award: 'Premio',
-      talk: 'Charla',
-      team: 'Equipo',
-      article: 'Artículo',
-      research: 'Investigación',
-      press: 'Prensa',
-      video: 'Vídeo',
-      post: 'Publicación',
     },
     open: 'Abrir',
     close: 'Cerrar',

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Play, X } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
 import { Socials } from "@/components/portfolio/Socials";
-import { albums as albumList, mentions, videos, type Video } from "@/content/gallery";
+import { albums as albumList, videos, type Video } from "@/content/gallery";
 import { socials } from "@/content/site";
 import { useLanguage } from "@/lib/language";
 import type { AlbumPhotos } from "@/lib/albums";
@@ -212,46 +212,6 @@ export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
           )}
         </section>
       )}
-
-      <section id="mentions" aria-labelledby="mentions-title">
-        <header className="section-head">
-          <h2 id="mentions-title">{gallery.mentions.title}</h2>
-          <p>{gallery.mentions.lead}</p>
-        </header>
-        <ul className="mentions">
-          {mentions.map((mention) => (
-            <li key={mention.id}>
-              {mention.image ? (
-                // eslint-disable-next-line @next/next/no-img-element -- static export
-                <img
-                  src={`${basePath}/mentions/${mention.image}.webp`}
-                  alt=""
-                  width={1200}
-                  height={750}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <p className="mention-cover" lang="en" dir="ltr">
-                  {mention.quote ?? mention.source}
-                </p>
-              )}
-              <p className="mention-kind">
-                <strong>{gallery.kinds[mention.kind]}</strong>
-                <span>{[mention.source, mention.date].filter(Boolean).join(", ")}</span>
-              </p>
-              <div>
-                <h3>
-                  <a href={mention.url} target="_blank" rel="noreferrer">
-                    <bdi>{mention.title[language]}</bdi>
-                  </a>
-                </h3>
-                <p>{mention.text[language]}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
     </Shell>
   );
 }

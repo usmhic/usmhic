@@ -8,9 +8,9 @@ oussama.hichou.me is the public project studio and documentation site for
 [usmhic](https://github.com/usmhic). It is a statically exported Next.js and
 Fumadocs app deployed to GitHub Pages.
 
-- `/` is the professional side: open source, research and career.
-- `/gallery/` is the other side: friends, events and travels in pictures, videos, mentions and accounts. Its button in the
-  header opens after a press and hold. The card has its own button beside it.
+- `/` is the professional side: open source, research, press and writing, and career.
+- `/gallery/` is the other side: friends, events and travels in pictures, videos and
+  accounts. Its button in the header opens after a press and hold. The card has its own button beside it.
 - `/card/` is a digital business card. It fits the screen without scrolling. A press
   and hold shows the private details.
 
@@ -56,7 +56,7 @@ Where the current pictures come from:
 | Skadoosh | <https://usmhic.github.io/skadoosh/play/> |
 | Apikee | `docs/images/` in `apikee-dev/docs` |
 
-## Add to the gallery
+## Add content
 
 - **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/<collection>/`, where the
   collection is `friends`, `stages`, `cities`, `coast`, `mountains` or
@@ -67,9 +67,8 @@ Where the current pictures come from:
   in `public/`.
 - **Videos:** add the YouTube id and title to `videos` in `content/gallery.ts` and save its
   picture as `public/videos/<id>.webp` (16:9). YouTube loads only when a visitor presses play.
-- **Mentions** (news, talks, posts): add an entry to `mentions` in `content/gallery.ts`.
-  Open the link first and check that it is about the right person. Save a picture as
-  `public/mentions/<image>.webp` (1200 × 750); without one, `quote` or the page's name is the cover.
+- **Mentions and articles** are short links on the home page: add an entry to `content/mentions.ts`.
+  Open the link first and check that it is about the right person.
 - **Accounts:** set the `url` in `content/site.ts`. An account without
   a `url` is not shown. It is also added to the structured data.
 
