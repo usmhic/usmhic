@@ -21,6 +21,8 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
+- Updated Next.js, `serve` and other packages with known vulnerabilities, and removed a package
+  cache file that had been committed.
 - The email address is no longer in the pages or the scripts as text. It appears after a press
   and hold, and can be hidden again.
 
