@@ -54,8 +54,8 @@ export const openSource: Project[] = [
     tools: ['TypeScript', 'Python', 'Java', '.NET'],
     license: 'MIT',
     links: [
-      { label: 'site', url: 'https://apikee.com' },
-      { label: 'docs', url: 'https://apikee.com/docs' },
+      { label: 'site', url: 'https://apikee-dev.github.io/docs/' },
+      { label: 'docs', url: 'https://apikee-dev.github.io/docs/docs/' },
       { label: 'source', url: 'https://github.com/apikee-dev' },
     ],
   },
