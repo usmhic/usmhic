@@ -8,23 +8,31 @@ oussama.hichou.me is the public project studio and documentation site for
 [usmhic](https://github.com/usmhic). It is a statically exported Next.js and
 Fumadocs app deployed to GitHub Pages.
 
-The home page stays short: open source, research and companies, next to a gallery page.
+- `/` is the professional side: open source, research and career.
+- `/gallery/` is the other side: mentions, writing, accounts and pictures. Its button in the
+  header opens after a press and hold.
+- `/card/` is a digital business card. A switch turns it over and shows the private details.
+
 Client projects belong on [osas.cloud](https://osas.cloud), never here or in the profile README.
-The README stays short; screenshots and details live here. The page itself is black and white; each project brings
-its own brand colour and real screenshots. English/French and light/dark
-preferences persist locally, and animation respects reduced-motion settings.
-The page and its scoped styles live in `app/(home)/`.
+The page is black and white; each project brings its own colour and real screenshots, and
+marigold marks the other side. English is at `/`, French, Spanish and Arabic at `/fr/`, `/es/`
+and `/ar/`. The Arabic is literary and reads from right to left. Animation respects
+reduced-motion settings.
 
 ## Structure
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | Routes, SEO metadata, docs, search, sitemap, and robots |
+| `app/(en)/`, `app/(intl)/[lang]/` | The three pages, in English and in the other languages |
+| `app/docs/` and the rest of `app/` | Docs, search, sitemap and robots |
 | `components/` | Landing-page sections and shared UI |
-| `content/projects.ts` | Open-source projects, research and companies (en/fr) |
-| `content/site.ts` | Interface and introduction texts (en/fr) |
+| `content/projects.ts` | Open-source projects, research and companies |
+| `content/gallery.ts` | Mentions and picture albums |
+| `content/site.ts` | Languages, public accounts and search topics |
+| `content/text/` | Interface and introduction texts, one file per language |
 | `content/docs/` | MDX guides |
-| `lib/` | Shared site and layout configuration |
+| `lib/seo.ts` | Page metadata and structured data |
+| `lib/contact.ts` | The sealed contact details |
 | `public/` | Static assets and custom-domain configuration |
 
 The static export has no runtime server or secrets. See
@@ -46,6 +54,23 @@ Where the current pictures come from:
 | FreeSolo, LocalM | `docs/images/` in each repository |
 | Skadoosh | <https://usmhic.github.io/skadoosh/play/> |
 | Apikee | `docs/images/` in `apikee-dev/docs` |
+
+## Add to the gallery
+
+- **Photos:** put `.webp`, `.jpg` or `.png` files in `public/gallery/photos/`. They appear at the
+  next build; the album stays hidden while it is empty. Remove location data from the files
+  first, and never add a private photo: anyone can download what is in `public/`.
+- **Mentions** (news, talks, videos, posts): add an entry to `mentions` in `content/gallery.ts`.
+  Open the link first and check that it is about the right person.
+- **Accounts:** set the `url` of YouTube, Instagram or X in `content/site.ts`. An account without
+  a `url` is not shown. It is also added to the structured data.
+
+## Private details
+
+The email, city and school are sealed in `lib/contact.ts` and shown only after a press and hold
+or a switch. They must never appear as text in the repository, the pages or the structured data.
+To change them, run `node scripts/seal.mjs '<json>'` and paste the result. This keeps scrapers
+away; it is not encryption, so don't seal anything that must stay secret.
 
 ## Quick start
 
@@ -86,7 +111,7 @@ build-time values; this app must never receive runtime secrets.
 
 Read the repository [contribution guide](../CONTRIBUTING.md) and
 [agent guide](../AGENTS.md). Site copy and project facts belong in
-`content/projects.ts` and `content/site.ts` (with an `en` and `fr` text each);
+`content/` (with a text in every language);
 presentation belongs in components.
 
 ## License

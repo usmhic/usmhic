@@ -18,7 +18,7 @@ export function ProjectLinks({ project, language }: { project: Project; language
           aria-label={`${project.name}: ${linkLabels[link.label][language]}`}
         >
           {linkLabels[link.label][language]}
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ArrowUpRight className="flip" size={16} aria-hidden="true" />
         </a>
       ))}
     </p>

@@ -1,260 +1,250 @@
-import type { Language } from '@/content/site';
+import type { Text } from './site';
 
 /**
- * Gallery content.
+ * Everything in the gallery.
  *
- * Every entry renders as generated "art" (a gradient + icon) until you give it
- * a photo: drop the file in `public/gallery/` and set `src: '/gallery/name.jpg'`.
+ * Mentions: public pages that name Oussama. Check that the page is about the right person (an
+ * athlete has the same name) and that the link is public.
  *
- * `locked: true` keeps a photo blurred and marked "On request". Visitors can
- * email a request, or unlock with the code whose SHA-256 hash is set in
- * NEXT_PUBLIC_GALLERY_ACCESS_HASH. The site is static, so anything you ship in
- * `public/` is still downloadable by a determined visitor: for truly private
- * photos, leave `src` empty and send them by link when someone asks.
+ * Pictures: put files in `public/gallery/<album>/` and they appear at the next build, sorted by
+ * name. An album without pictures is not shown. Everything in `public/` can be downloaded by
+ * anyone, so never put a private photo there.
  */
 
-type Localized = Record<Language, string>;
+export type MentionKind =
+  'award' | 'talk' | 'team' | 'article' | 'research' | 'press' | 'video' | 'post';
 
-export type GalleryIcon =
-  | 'plane'
-  | 'mountain'
-  | 'city'
-  | 'camera'
-  | 'waves'
-  | 'sun'
-  | 'tree'
-  | 'compass';
-
-export type Art = {
-  /** Two hues (0–360) blended into the placeholder artwork. */
-  hues: [number, number];
-  icon: GalleryIcon;
-};
-
-export type JourneyStop = {
+export type Mention = {
   id: string;
-  city: string;
-  country: Localized;
-  /** Airport code shown as the big stamp. */
-  code: string;
-  /** Free-form, e.g. "Apr 2024". */
-  date: Localized;
-  art: Art;
-  src?: string;
-  locked?: boolean;
+  kind: MentionKind;
+  /** Where it was published. */
+  source: string;
+  /** The year, or empty when the page doesn't say. */
+  date: string;
+  title: Text;
+  text: Text;
+  url: string;
 };
 
-export type GalleryCategory = 'cities' | 'aviation' | 'nature' | 'moments';
+const linkedin = 'https://www.linkedin.com/in/usmhic/';
 
-export type GalleryItem = {
-  id: string;
-  title: Localized;
-  place: string;
-  year: string;
-  category: GalleryCategory;
-  art: Art;
-  src?: string;
-  locked?: boolean;
-};
-
-// ── Placeholder entries: replace with your own trips and photos. ──────────────
-
-export const journey: JourneyStop[] = [
+/** Newest first. */
+export const mentions: Mention[] = [
   {
-    id: 'lisbon',
-    city: 'Lisbon',
-    country: { en: 'Portugal', fr: 'Portugal' },
-    code: 'LIS',
-    date: { en: 'Spring', fr: 'Printemps' },
-    art: { hues: [42, 12], icon: 'sun' },
+    id: 'j2di-2026',
+    kind: 'research',
+    source: 'J2DI 2026',
+    date: '',
+    title: {
+      en: 'Reading the thyroid in a heartbeat',
+      fr: 'Lire la thyroïde dans un battement',
+      es: 'Leer la tiroides en un latido',
+      ar: 'حين تبوح النبضة بسرّ الغدة',
+    },
+    text: {
+      en: 'A poster submitted to the doctoral day on intelligent digital transformation, on finding hyperthyroidism in the ECG.',
+      fr: 'Un poster soumis à la journée doctorale sur la transformation digitale intelligente : repérer l’hyperthyroïdie dans l’ECG.',
+      es: 'Un póster presentado a la jornada doctoral sobre transformación digital inteligente: detectar el hipertiroidismo en el ECG.',
+      ar: 'ملصق بحثي قُدّم إلى اليوم الدكتورالي حول التحول الرقمي الذكي، عن كشف فرط نشاط الغدة الدرقية في تخطيط القلب.',
+    },
+    url: 'https://github.com/usmhic/ecg-thyroid',
   },
   {
-    id: 'reykjavik',
-    city: 'Reykjavík',
-    country: { en: 'Iceland', fr: 'Islande' },
-    code: 'KEF',
-    date: { en: 'Winter', fr: 'Hiver' },
-    art: { hues: [168, 210], icon: 'mountain' },
+    id: 'taliware',
+    kind: 'team',
+    source: 'Taliware',
+    date: '',
+    title: {
+      en: 'Lead developer of the Cordoba blockchain',
+      fr: 'Développeur principal de la blockchain Cordoba',
+      es: 'Desarrollador principal de la blockchain Cordoba',
+      ar: 'المطوّر الرئيسي لسلسلة كتل Cordoba',
+    },
+    text: {
+      en: 'On the team page, as software engineer and solutions architect.',
+      fr: 'Sur la page de l’équipe, comme ingénieur logiciel et architecte de solutions.',
+      es: 'En la página del equipo, como ingeniero de software y arquitecto de soluciones.',
+      ar: 'في صفحة الفريق، مهندسَ برمجيات ومعماريَّ حلول.',
+    },
+    url: 'https://taliware.com/people',
   },
   {
-    id: 'istanbul',
-    city: 'Istanbul',
-    country: { en: 'Türkiye', fr: 'Turquie' },
-    code: 'IST',
-    date: { en: 'Autumn', fr: 'Automne' },
-    art: { hues: [200, 330], icon: 'city' },
-    locked: true,
+    id: 'end-of-software',
+    kind: 'article',
+    source: 'Medium',
+    date: '',
+    title: {
+      en: 'The End of Software Development!?',
+      fr: 'The End of Software Development!?',
+      es: 'The End of Software Development!?',
+      ar: 'The End of Software Development!?',
+    },
+    text: {
+      en: 'On writing code with AI, and what is left for us.',
+      fr: 'Écrire du code avec l’IA, et ce qu’il nous reste.',
+      es: 'Sobre programar con IA y lo que nos queda a nosotros.',
+      ar: 'عن كتابة الشيفرة مع الذكاء الاصطناعي، وما يبقى لنا.',
+    },
+    url: 'https://medium.com/@usmhic/the-end-of-software-development-b295a097e201',
   },
   {
-    id: 'tokyo',
-    city: 'Tokyo',
-    country: { en: 'Japan', fr: 'Japon' },
-    code: 'HND',
-    date: { en: 'Summer', fr: 'Été' },
-    art: { hues: [340, 280], icon: 'compass' },
+    id: 'easyengine',
+    kind: 'article',
+    source: 'Medium',
+    date: '2022',
+    title: {
+      en: 'Deploying and managing your websites has never been easier!',
+      fr: 'Deploying and managing your websites has never been easier!',
+      es: 'Deploying and managing your websites has never been easier!',
+      ar: 'Deploying and managing your websites has never been easier!',
+    },
+    text: {
+      en: 'Many websites on one cloud server, with EasyEngine.',
+      fr: 'Plusieurs sites sur un seul serveur cloud, avec EasyEngine.',
+      es: 'Muchas webs en un solo servidor en la nube, con EasyEngine.',
+      ar: 'مواقع كثيرة على خادم سحابي واحد، بأداة EasyEngine.',
+    },
+    url: 'https://medium.com/@usmhic/deploying-and-managing-your-websites-has-never-been-easier-e201ddb12869',
   },
   {
-    id: 'cape-town',
-    city: 'Cape Town',
-    country: { en: 'South Africa', fr: 'Afrique du Sud' },
-    code: 'CPT',
-    date: { en: 'Next', fr: 'Bientôt' },
-    art: { hues: [95, 150], icon: 'waves' },
+    id: 'space-apps-2021',
+    kind: 'award',
+    source: 'LinkedIn',
+    date: '2021',
+    title: {
+      en: 'NASA Space Apps Challenge, Casablanca: first local prize and global finalist',
+      fr: 'NASA Space Apps Challenge, Casablanca : premier prix local et finaliste mondial',
+      es: 'NASA Space Apps Challenge, Casablanca: primer premio local y finalista mundial',
+      ar: 'تحدي ناسا لتطبيقات الفضاء، الدار البيضاء: الجائزة المحلية الأولى ونهائي عالمي',
+    },
+    text: {
+      en: 'October 2021.',
+      fr: 'Octobre 2021.',
+      es: 'Octubre de 2021.',
+      ar: 'أكتوبر 2021.',
+    },
+    url: linkedin,
+  },
+  {
+    id: 'oujda-bootcamp',
+    kind: 'talk',
+    source: 'Space Apps Oujda',
+    date: '2021',
+    title: {
+      en: 'Speaking at the Oujda bootcamp',
+      fr: 'Intervenant au bootcamp d’Oujda',
+      es: 'Ponente en el bootcamp de Uchda',
+      ar: 'متحدثًا في معسكر وجدة',
+    },
+    text: {
+      en: 'A session on the winners of the 2019 challenge, given with two teammates.',
+      fr: 'Une session sur les lauréats de l’édition 2019, avec deux coéquipiers.',
+      es: 'Una sesión sobre los ganadores de 2019, junto a dos compañeros de equipo.',
+      ar: 'جلسة عن الفائزين بتحدي 2019، مع اثنين من رفاق الفريق.',
+    },
+    url: 'https://2021.spaceappschallenge.org/locations/oujda/event/',
+  },
+  {
+    id: 'space-apps-2019',
+    kind: 'award',
+    source: 'NASA Space Apps',
+    date: '2019',
+    title: {
+      en: 'NASA Space Apps Challenge, Morocco: first local prize and global nominee',
+      fr: 'NASA Space Apps Challenge, Maroc : premier prix local et nommé au niveau mondial',
+      es: 'NASA Space Apps Challenge, Marruecos: primer premio local y nominado mundial',
+      ar: 'تحدي ناسا لتطبيقات الفضاء، المغرب: الجائزة المحلية الأولى وترشيح عالمي',
+    },
+    text: {
+      en: 'With team UT, on the “1UP for NASA Earth” challenge.',
+      fr: 'Avec l’équipe UT, sur le défi « 1UP for NASA Earth ».',
+      es: 'Con el equipo UT, en el reto «1UP for NASA Earth».',
+      ar: 'مع فريق UT، في تحدي «1UP for NASA Earth».',
+    },
+    url: 'https://2019.spaceappschallenge.org/challenges/living-our-world/1up-nasa-earth/teams/ut/members/',
   },
 ];
 
-export const galleryItems: GalleryItem[] = [
+export type Album = {
+  /** The folder's name in `public/gallery/`. */
+  id: string;
+  title: Text;
+  lead: Text;
+  /** Figures are shown whole; photos fill their frame. */
+  figures?: boolean;
+  /** File names without extension, for an order that isn't alphabetical. */
+  order?: string[];
+  captions?: Record<string, Text>;
+};
+
+const same = (name: string): Text => ({ en: name, fr: name, es: name, ar: name });
+
+export const albums: Album[] = [
   {
-    id: 'blue-hour',
-    title: { en: 'Blue hour over the rooftops', fr: 'L’heure bleue sur les toits' },
-    place: 'Lisbon',
-    year: '2024',
-    category: 'cities',
-    art: { hues: [215, 260], icon: 'city' },
+    id: 'photos',
+    title: { en: 'Camera roll', fr: 'Pellicule', es: 'Carrete', ar: 'ما رأته العين' },
+    lead: {
+      en: 'Places, light and people.',
+      fr: 'Des lieux, de la lumière et des gens.',
+      es: 'Lugares, luz y gente.',
+      ar: 'أمكنة، وضوء، ووجوه.',
+    },
   },
   {
-    id: 'final-approach',
-    title: { en: 'Final approach', fr: 'Approche finale' },
-    place: 'HND',
-    year: '2024',
-    category: 'aviation',
-    art: { hues: [190, 85], icon: 'plane' },
+    id: 'openings',
+    title: { en: 'Opening lines', fr: 'Premières phrases', es: 'Primeras frases', ar: 'مطالع' },
+    lead: {
+      en: 'The first screen of each project’s website.',
+      fr: 'Le premier écran du site de chaque projet.',
+      es: 'La primera pantalla de la web de cada proyecto.',
+      ar: 'أول ما تقع عليه العين في موقع كل مشروع.',
+    },
+    order: ['moulballon', 'lbeldi', 'skadoosh', 'maalem', 'freesolo', 'localm'],
+    captions: {
+      moulballon: same('Moul Ballon'),
+      lbeldi: same('Lbeldi'),
+      skadoosh: same('Skadoosh'),
+      maalem: same('Maalem'),
+      freesolo: same('FreeSolo'),
+      localm: same('LocalM'),
+    },
   },
   {
-    id: 'black-sand',
-    title: { en: 'Black sand, white noise', fr: 'Sable noir, bruit blanc' },
-    place: 'Vík',
-    year: '2023',
-    category: 'nature',
-    art: { hues: [170, 230], icon: 'waves' },
-  },
-  {
-    id: 'cockpit',
-    title: { en: 'Cockpit at cruise', fr: 'Cockpit en croisière' },
-    place: 'FL370',
-    year: '2023',
-    category: 'aviation',
-    art: { hues: [80, 40], icon: 'compass' },
-    locked: true,
-  },
-  {
-    id: 'ridge',
-    title: { en: 'The ridge before the storm', fr: 'La crête avant l’orage' },
-    place: 'Atlas',
-    year: '2022',
-    category: 'nature',
-    art: { hues: [100, 160], icon: 'mountain' },
-  },
-  {
-    id: 'shipping-night',
-    title: { en: 'Shipping night', fr: 'Nuit de mise en prod' },
-    place: 'Home office',
-    year: '2025',
-    category: 'moments',
-    art: { hues: [75, 130], icon: 'camera' },
-  },
-  {
-    id: 'crossing',
-    title: { en: 'Crossing at rush hour', fr: 'Le passage à l’heure de pointe' },
-    place: 'Shibuya',
-    year: '2024',
-    category: 'cities',
-    art: { hues: [320, 25], icon: 'city' },
-  },
-  {
-    id: 'friends-table',
-    title: { en: 'Long table, old friends', fr: 'Grande tablée, vieux amis' },
-    place: '—',
-    year: '2025',
-    category: 'moments',
-    art: { hues: [30, 350], icon: 'sun' },
-    locked: true,
-  },
-  {
-    id: 'forest-trail',
-    title: { en: 'Morning trail', fr: 'Sentier du matin' },
-    place: 'Sintra',
-    year: '2024',
-    category: 'nature',
-    art: { hues: [120, 70], icon: 'tree' },
+    id: 'heartbeats',
+    figures: true,
+    title: { en: 'Heartbeats', fr: 'Battements', es: 'Latidos', ar: 'نبضات' },
+    lead: {
+      en: 'Figures from my ECG research. Each person’s beat has its own shape.',
+      fr: 'Figures de mes recherches sur l’ECG. Le battement de chacun a sa propre forme.',
+      es: 'Figuras de mi investigación sobre el ECG. El latido de cada persona tiene su forma.',
+      ar: 'رسوم من أبحاثي في تخطيط القلب. لكل إنسان نبضة لا تشبه سواها.',
+    },
+    order: ['beats', 'stages', 'tsne', 'heatmap'],
+    captions: {
+      beats: {
+        en: 'Six people, six heartbeats',
+        fr: 'Six personnes, six battements',
+        es: 'Seis personas, seis latidos',
+        ar: 'ستة أشخاص، وست نبضات',
+      },
+      stages: {
+        en: 'From a recording to one beat',
+        fr: 'D’un enregistrement à un battement',
+        es: 'De una grabación a un latido',
+        ar: 'من التسجيل إلى نبضة واحدة',
+      },
+      tsne: {
+        en: '747 beats from 30 people',
+        fr: '747 battements de 30 personnes',
+        es: '747 latidos de 30 personas',
+        ar: '747 نبضة من 30 شخصًا',
+      },
+      heatmap: {
+        en: 'How well each model knows each person',
+        fr: 'À quel point chaque modèle reconnaît chacun',
+        es: 'Cuánto reconoce cada modelo a cada persona',
+        ar: 'كم يعرف كل نموذج كل شخص',
+      },
+    },
   },
 ];
-
-export const galleryCategories: GalleryCategory[] = ['cities', 'aviation', 'nature', 'moments'];
-
-export const galleryCopy = {
-  en: {
-    navLabel: 'Gallery',
-    eyebrow: 'GALLERY / OFF THE CLOCK',
-    title: 'Places, light & little moments',
-    intro:
-      'Where the curiosity goes when the laptop closes. A travel journal, a camera roll, and a few frames kept for people who ask.',
-    routeLabel: 'The route so far',
-    nextStop: 'next',
-    filterLabel: 'Filter photos',
-    all: 'All',
-    frames: 'frames',
-    categories: { cities: 'Cities', aviation: 'Aviation', nature: 'Nature', moments: 'Moments' },
-    onRequest: 'On request',
-    requestAccess: 'Ask for a peek',
-    view: 'View',
-    close: 'Close',
-    previous: 'Previous',
-    nextItem: 'Next',
-    requestTitle: 'Ask for a peek',
-    requestBody:
-      'Some photos are shared personally rather than published. Say hello and I’ll send them your way.',
-    emailMe: 'Email me',
-    haveCode: 'Have an access code?',
-    code: 'Access code',
-    unlock: 'Unlock',
-    wrongCode: 'That code didn’t work. Double-check it?',
-    unlocked: 'Unlocked. Enjoy the full gallery.',
-    mailSubject: 'Gallery access request',
-    privateCta: 'A few albums stay private.',
-    teaserEyebrow: 'OFF THE CLOCK',
-    teaserTitle: 'Notes from the road',
-    teaserBody:
-      'Travel, aviation and a camera that comes everywhere. A small gallery of places that shaped how I see and build.',
-    teaserCta: 'Open the gallery',
-    backHome: 'Back to work',
-  },
-  fr: {
-    navLabel: 'Galerie',
-    eyebrow: 'GALERIE / HORS DU BUREAU',
-    title: 'Des lieux, de la lumière & des instants',
-    intro:
-      'Là où va la curiosité quand l’ordinateur se ferme. Un carnet de voyage, une pellicule, et quelques images gardées pour ceux qui demandent.',
-    routeLabel: 'L’itinéraire jusqu’ici',
-    nextStop: 'bientôt',
-    filterLabel: 'Filtrer les photos',
-    all: 'Tout',
-    frames: 'images',
-    categories: { cities: 'Villes', aviation: 'Aviation', nature: 'Nature', moments: 'Instants' },
-    onRequest: 'Sur demande',
-    requestAccess: 'Demander un aperçu',
-    view: 'Voir',
-    close: 'Fermer',
-    previous: 'Précédent',
-    nextItem: 'Suivant',
-    requestTitle: 'Demander un aperçu',
-    requestBody:
-      'Certaines photos se partagent en personne plutôt qu’en ligne. Dites bonjour et je vous les envoie.',
-    emailMe: 'M’écrire',
-    haveCode: 'Vous avez un code d’accès ?',
-    code: 'Code d’accès',
-    unlock: 'Déverrouiller',
-    wrongCode: 'Ce code ne fonctionne pas. Vous pouvez vérifier ?',
-    unlocked: 'Déverrouillé. Bonne visite !',
-    mailSubject: 'Demande d’accès à la galerie',
-    privateCta: 'Quelques albums restent privés.',
-    teaserEyebrow: 'HORS DU BUREAU',
-    teaserTitle: 'Carnets de route',
-    teaserBody:
-      'Voyages, aviation et un appareil photo toujours dans le sac. Une petite galerie des lieux qui ont façonné ma façon de voir et de construire.',
-    teaserCta: 'Ouvrir la galerie',
-    backHome: 'Retour aux projets',
-  },
-} satisfies Record<Language, unknown>;
-
-export type GalleryCopy = (typeof galleryCopy)['en'];

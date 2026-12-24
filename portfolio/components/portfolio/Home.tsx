@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Shell } from "@/components/portfolio/Chrome";
+import { LockedEmail } from "@/components/portfolio/Email";
 import { ProjectCard, picture } from "@/components/portfolio/ProjectCard";
+import { Socials } from "@/components/portfolio/Socials";
 import { allPullRequests, companies, openSource, research } from "@/content/projects";
-import { contact } from "@/content/site";
+import { mentions } from "@/content/gallery";
 import { useLanguage } from "@/lib/language";
-import "./portfolio.css";
 
 /** Card widths, in the README's order: three rows of two and one full row. */
 const spans = [7, 5, 5, 7, 12, 6, 6] as const;
@@ -61,41 +63,8 @@ function Section({
   );
 }
 
-function CopyEmail() {
-  const { content } = useLanguage();
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(contact.email);
-      setState("copied");
-    } catch {
-      setState("failed");
-    }
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setState("idle"), 2400);
-  }
-  return (
-    <>
-      <button className="copy" onClick={copy} aria-label={content.contact.copy}>
-        {state === "copied" ? <Check size={20} /> : <Copy size={20} />}
-      </button>
-      <span className="copy-status" role="status">
-        {state === "copied" && content.contact.copied}
-        {state === "failed" && content.contact.copyFailed}
-      </span>
-    </>
-  );
-}
-
-export default function Home() {
-  const { language, content } = useLanguage();
+export function Home() {
+  const { language, content, to } = useLanguage();
   const { hero, sections } = content;
 
   return (
@@ -108,18 +77,11 @@ export default function Home() {
         <div className="hero-foot">
           <p>{hero.intro}</p>
           <p className="hero-links">
-            <a className="pill-button" href={`mailto:${contact.email}`}>
+            <a className="pill-button" href="#contact">
               <Mail size={18} aria-hidden="true" />
               {hero.email}
             </a>
-            <a href={contact.github} target="_blank" rel="noreferrer">
-              <Github size={18} aria-hidden="true" />
-              GitHub
-            </a>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin size={18} aria-hidden="true" />
-              LinkedIn
-            </a>
+            <Socials only={["github", "linkedin"]} />
           </p>
         </div>
       </section>
@@ -137,7 +99,7 @@ export default function Home() {
         </div>
         <a className="text-link" href={allPullRequests} target="_blank" rel="noreferrer">
           {sections.openSource.all}
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ArrowUpRight className="flip" size={16} aria-hidden="true" />
         </a>
       </Section>
 
@@ -159,25 +121,42 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="company" {...sections.company}>
+      <Section id="career" title={sections.career.title} lead={sections.career.lead}>
         <ul className="companies">
           {companies.map((company) => (
             <li key={company.name}>
               <a href={company.url} target="_blank" rel="noreferrer">
                 {company.name}
               </a>
+              <span>{company.text[language]}</span>
             </li>
           ))}
         </ul>
+        <div className="awards">
+          <h3>{sections.career.awards}</h3>
+          <ul>
+            {mentions
+              .filter((mention) => mention.kind === "award")
+              .map((award) => (
+                <li key={award.id}>
+                  <time>{award.date}</time>
+                  <a href={award.url} target="_blank" rel="noreferrer">
+                    {award.title[language]}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+        <Link className="text-link" href={to("/gallery/")}>
+          {sections.career.more}
+          <ArrowUpRight className="flip" size={16} aria-hidden="true" />
+        </Link>
       </Section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">{content.contact.title}</h2>
         <p>{content.contact.text}</p>
-        <div className="contact-email">
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <CopyEmail />
-        </div>
+        <LockedEmail />
       </section>
     </Shell>
   );

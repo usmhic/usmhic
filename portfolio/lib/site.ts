@@ -1,4 +1,9 @@
-export const primarySiteUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://oussama.hichou.me';
-export const githubPagesUrl = process.env.NEXT_PUBLIC_GITHUB_PAGES_URL ?? 'https://usmhic.github.io';
+import type { Language } from '@/content/site';
 
-export const siteOrigins = Array.from(new Set([primarySiteUrl, githubPagesUrl]));
+export const primarySiteUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://oussama.hichou.me';
+
+/** The address of a page in a language. English has no prefix. */
+export const localPath = (language: Language, path = '/') =>
+  language === 'en' ? path : `/${language}${path}`;
+
+export const absoluteUrl = (path: string) => new URL(path, primarySiteUrl).toString();

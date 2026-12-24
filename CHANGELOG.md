@@ -5,6 +5,26 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Arabic, in a literary voice and right to left, and Spanish. Each language has its own address,
+  so search engines can list them: `/`, `/fr/`, `/es/` and `/ar/`.
+- A digital card at `/card/`: a switch turns it over to show the contact details, a contact file
+  and a QR code.
+- The gallery lists where Oussama is mentioned, his accounts, and picture albums read from
+  `public/gallery/`. Its button in the header opens after a press and hold.
+- Structured data, a share picture for each page, and language links in the sitemap.
+
+### Security
+
+- The email address is no longer in the pages or the scripts as text. It appears after a press
+  and hold, and can be hidden again.
+
+### Removed
+
+- The gallery's placeholder trips and pictures, and its access code with the
+  `NEXT_PUBLIC_GALLERY_ACCESS_HASH` setting.
+
 ### Changed
 
 - Redesigned the portfolio home page around the profile README: open source,

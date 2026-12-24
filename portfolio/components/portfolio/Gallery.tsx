@@ -1,302 +1,181 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Lock, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { Shell } from "@/components/portfolio/Chrome";
+import { Socials } from "@/components/portfolio/Socials";
+import { albums as albumList, mentions } from "@/content/gallery";
 import { useLanguage } from "@/lib/language";
-import { usePreference } from "@/lib/preference";
-import {
-  galleryCategories,
-  galleryCopy,
-  galleryItems,
-  journey,
-  type GalleryCategory,
-  type GalleryCopy,
-  type GalleryItem,
-} from "@/content/gallery";
-import { Artwork } from "./Artwork";
-import { Shell } from "./Chrome";
+import type { AlbumPhotos } from "@/lib/albums";
+import "./gallery.css";
 
-const accessHash = (process.env.NEXT_PUBLIC_GALLERY_ACCESS_HASH ?? "").trim().toLowerCase();
-const contactEmail = "me@osas.cloud";
-const pad = (n: number) => String(n).padStart(2, "0");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type Filter = "all" | GalleryCategory;
+type Picture = { src: string; caption: string };
 
-async function sha256(text: string) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-export function Gallery() {
-  const { language } = useLanguage();
-  const copy = galleryCopy[language];
-  const [access, toggleAccess] = usePreference<"locked" | "open">(
-    "osas-gallery-access",
-    "locked",
-    "open",
-  );
-  const unlocked = access === "open";
-  const isLocked = (item: GalleryItem) => Boolean(item.locked) && !unlocked;
-
-  const [filter, setFilter] = useState<Filter>("all");
-  const [requestFor, setRequestFor] = useState<string | null>(null);
-  const [viewing, setViewing] = useState<number | null>(null);
-
-  const items = galleryItems.filter((item) => filter === "all" || item.category === filter);
-  const viewable = items.filter((item) => !isLocked(item));
-
-  const dialogs = (
-    <>
-      <RequestDialog
-        copy={copy}
-        subject={requestFor}
-        onClose={() => setRequestFor(null)}
-        onUnlock={() => {
-          if (!unlocked) toggleAccess();
-        }}
-      />
-      <Lightbox copy={copy} items={viewable} index={viewing} onIndex={setViewing} />
-    </>
-  );
-
-  return (
-    <Shell className="gallery-page" outside={dialogs}>
-        <section className="gallery-hero" aria-labelledby="gallery-title">
-          <Link className="back-link" href="/">
-            <ArrowLeft size={15} />
-            {copy.backHome}
-          </Link>
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h1 id="gallery-title">
-            {copy.title}
-            <span>.</span>
-          </h1>
-          <p className="gallery-intro">{copy.intro}</p>
-
-          {/* The route reads like a boarding pass: one code per stop. */}
-          <ol className="route" aria-label={copy.routeLabel}>
-            {journey.map((stop, i) => {
-              const next = i === journey.length - 1;
-              return (
-                <li key={stop.id} className={next ? "is-next" : undefined}>
-                  <b>{stop.code}</b>
-                  <span>{stop.city}</span>
-                  <small>{next ? copy.nextStop : stop.date[language]}</small>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section className="sheet-section" aria-label={copy.navLabel}>
-          <div className="sheet-toolbar">
-            <div className="project-filters" role="group" aria-label={copy.filterLabel}>
-              {(["all", ...galleryCategories] as Filter[]).map((value) => (
-                <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>
-                  {value === "all" ? copy.all : copy.categories[value]}
-                </button>
-              ))}
-            </div>
-            <span className="sheet-count">
-              {pad(items.length)} {copy.frames}
-            </span>
-          </div>
-
-          <ol className="sheet" key={filter}>
-            {items.map((item, i) => {
-              const locked = isLocked(item);
-              const title = item.title[language];
-              return (
-                <li
-                  key={item.id}
-                  className={locked ? "frame is-locked" : "frame"}
-                  style={{ animationDelay: `${i * 50}ms` }}
-                >
-                  <button
-                    onClick={() =>
-                      locked ? setRequestFor(title) : setViewing(viewable.indexOf(item))
-                    }
-                    aria-label={`${locked ? copy.requestAccess : copy.view}: ${title}`}
-                  >
-                    <span className="frame-photo">
-                      <Artwork art={item.art} src={item.src} alt={title} hidden={locked} />
-                      {locked && <Lock className="frame-lock" aria-hidden="true" />}
-                    </span>
-                    <span className="frame-caption">
-                      <i>{pad(i + 1)}</i>
-                      <strong>{title}</strong>
-                      <small>{locked ? copy.onRequest : `${item.place} · ${item.year}`}</small>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        {!unlocked && (
-          <p className="private-note">
-            <Lock size={15} aria-hidden="true" />
-            {copy.privateCta}
-            <button onClick={() => setRequestFor(copy.navLabel)}>
-              {copy.requestAccess}
-              <ArrowRight size={15} />
-            </button>
-          </p>
-        )}
-    </Shell>
-  );
-}
-
-function useModal(open: boolean) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-  return ref;
-}
-
-function RequestDialog({
-  copy,
-  subject,
+function Viewer({
+  pictures,
+  index,
+  onMove,
   onClose,
-  onUnlock,
 }: {
-  copy: GalleryCopy;
-  subject: string | null;
+  pictures: Picture[];
+  index: number;
+  onMove: (index: number) => void;
   onClose: () => void;
-  onUnlock: () => void;
 }) {
-  const ref = useModal(subject !== null);
-  const [codeState, setCodeState] = useState<"idle" | "wrong" | "ok">("idle");
-  const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(
-    `${copy.mailSubject}: ${subject ?? ""}`,
-  )}&body=${encodeURIComponent(`Hi Oussama,\n\nI'd love to see: ${subject ?? ""}\n\n`)}`;
-
-  async function tryCode(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const code = String(new FormData(event.currentTarget).get("code") ?? "").trim();
-    if (!code) return;
-    try {
-      if ((await sha256(code)) === accessHash) {
-        setCodeState("ok");
-        onUnlock();
-        setTimeout(onClose, 900);
-        return;
-      }
-    } catch {
-      /* crypto.subtle needs a secure context. */
-    }
-    setCodeState("wrong");
-  }
-
+  const { language, content } = useLanguage();
+  const { gallery } = content;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const many = pictures.length > 1;
+  const step = (by: number) => onMove((index + by + pictures.length) % pictures.length);
+  useEffect(() => {
+    dialog.current?.showModal();
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
+  const { src, caption } = pictures[index];
   return (
     <dialog
-      ref={ref}
-      className="pf-dialog"
-      onClose={() => {
-        setCodeState("idle");
-        onClose();
+      ref={dialog}
+      className="viewer"
+      aria-label={caption || gallery.title}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+      onKeyDown={(e) => {
+        const forward = language === "ar" ? "ArrowLeft" : "ArrowRight";
+        const back = language === "ar" ? "ArrowRight" : "ArrowLeft";
+        if (many && e.key === forward) step(1);
+        if (many && e.key === back) step(-1);
       }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-      aria-labelledby="request-title"
     >
-      <div className="dialog-card">
-        <button className="dialog-close" onClick={onClose} aria-label={copy.close}>
-          <X size={18} />
-        </button>
-        <Lock className="dialog-lock" aria-hidden="true" />
-        <h2 id="request-title">{copy.requestTitle}</h2>
-        <p className="dialog-subject">{subject}</p>
-        <p className="dialog-body">{copy.requestBody}</p>
-        <a className="pill-button" href={mailto} onClick={onClose}>
-          {copy.emailMe}
-          <ArrowRight size={17} />
-        </a>
-        {accessHash && (
-          <form className="code-entry" onSubmit={tryCode}>
-            <label htmlFor="gallery-code">{copy.haveCode}</label>
-            <div>
-              <input
-                id="gallery-code"
-                name="code"
-                type="password"
-                placeholder={copy.code}
-                autoComplete="off"
-                onChange={() => setCodeState("idle")}
-              />
-              <button type="submit">{copy.unlock}</button>
-            </div>
-            <p role="status" className={`code-status code-${codeState}`}>
-              {codeState === "wrong" ? copy.wrongCode : codeState === "ok" ? copy.unlocked : ""}
-            </p>
-          </form>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+      <img src={src} alt={caption} />
+      <div className="viewer-bar">
+        <p aria-live="polite">{caption}</p>
+        {many && (
+          <>
+            <button type="button" className="round" onClick={() => step(-1)} aria-label={gallery.previous}>
+              <ArrowLeft className="flip" size={20} />
+            </button>
+            <button type="button" className="round" onClick={() => step(1)} aria-label={gallery.next}>
+              <ArrowRight className="flip" size={20} />
+            </button>
+          </>
         )}
+        <button
+          type="button"
+          className="round"
+          onClick={() => dialog.current?.close()}
+          aria-label={gallery.close}
+        >
+          <X size={20} />
+        </button>
       </div>
     </dialog>
   );
 }
 
-function Lightbox({
-  copy,
-  items,
-  index,
-  onIndex,
-}: {
-  copy: GalleryCopy;
-  items: GalleryItem[];
-  index: number | null;
-  onIndex: (i: number | null) => void;
-}) {
-  const { language } = useLanguage();
-  const ref = useModal(index !== null);
-  const item = index !== null ? items[index] : undefined;
-  const step = (d: number) => {
-    if (index !== null && items.length > 0) onIndex((index + d + items.length) % items.length);
-  };
+export function Gallery({ albums }: { albums: AlbumPhotos[] }) {
+  const { language, content } = useLanguage();
+  const { gallery } = content;
+  const [open, setOpen] = useState<{ album: string; index: number } | null>(null);
+
+  const shown = albums.map(({ id, files }) => {
+    const album = albumList.find((a) => a.id === id)!;
+    const pictures = files.map((file) => ({
+      src: `${basePath}/gallery/${id}/${encodeURIComponent(file)}`,
+      caption: album.captions?.[file.replace(/\.\w+$/, "")]?.[language] ?? "",
+    }));
+    return { ...album, pictures };
+  });
+  const viewed = open && shown.find((album) => album.id === open.album);
 
   return (
-    <dialog
-      ref={ref}
-      className="pf-dialog lightbox"
-      onClose={() => onIndex(null)}
-      onClick={(e) => e.target === e.currentTarget && onIndex(null)}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") step(1);
-        if (e.key === "ArrowLeft") step(-1);
-      }}
-      aria-label={item?.title[language]}
+    <Shell
+      className="is-gallery"
+      outside={
+        viewed && (
+          <Viewer
+            pictures={viewed.pictures}
+            index={open.index}
+            onMove={(index) => setOpen({ album: viewed.id, index })}
+            onClose={() => setOpen(null)}
+          />
+        )
+      }
     >
-      {item && (
-        <figure key={item.id}>
-          <div className="lightbox-photo">
-            <Artwork art={item.art} src={item.src} alt={item.title[language]} />
+      <section className="other-side" aria-labelledby="gallery-title">
+        <div>
+          <h1 id="gallery-title">{gallery.title}</h1>
+          <p>{gallery.intro}</p>
+          <div className="follow">
+            <h2>{gallery.follow}</h2>
+            <p>
+              <Socials />
+            </p>
           </div>
-          <figcaption>
-            <strong>{item.title[language]}</strong>
-            <small>
-              {item.place} · {item.year} · {pad((index ?? 0) + 1)}/{pad(items.length)}
-            </small>
-          </figcaption>
-        </figure>
-      )}
-      <button className="dialog-close" onClick={() => onIndex(null)} aria-label={copy.close}>
-        <X size={20} />
-      </button>
-      {items.length > 1 && (
-        <>
-          <button className="lightbox-nav prev" onClick={() => step(-1)} aria-label={copy.previous}>
-            <ChevronLeft size={24} />
-          </button>
-          <button className="lightbox-nav next" onClick={() => step(1)} aria-label={copy.nextItem}>
-            <ChevronRight size={24} />
-          </button>
-        </>
-      )}
-    </dialog>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+        <img
+          src={`${basePath}/oussama-outdoors.webp`}
+          alt={gallery.portrait}
+          width={460}
+          height={460}
+        />
+      </section>
+
+      <section id="mentions" aria-labelledby="mentions-title">
+        <header className="section-head">
+          <h2 id="mentions-title">{gallery.mentions.title}</h2>
+          <p>{gallery.mentions.lead}</p>
+        </header>
+        <ul className="mentions">
+          {mentions.map((mention) => (
+            <li key={mention.id}>
+              <p className="mention-kind">
+                <strong>{gallery.kinds[mention.kind]}</strong>
+                <span>{[mention.source, mention.date].filter(Boolean).join(", ")}</span>
+              </p>
+              <div>
+                <h3>
+                  <a href={mention.url} target="_blank" rel="noreferrer">
+                    <bdi>{mention.title[language]}</bdi>
+                  </a>
+                </h3>
+                <p>{mention.text[language]}</p>
+              </div>
+              <ArrowUpRight className="flip" size={24} aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {shown.map((album) => (
+        <section id={album.id} key={album.id} aria-labelledby={`${album.id}-title`}>
+          <header className="section-head">
+            <h2 id={`${album.id}-title`}>{album.title[language]}</h2>
+            <p>{album.lead[language]}</p>
+          </header>
+          <ul className={`album${album.figures ? " has-figures" : ""}`}>
+            {album.pictures.map((picture, index) => (
+              <li key={picture.src}>
+                <button
+                  type="button"
+                  onClick={() => setOpen({ album: album.id, index })}
+                  aria-label={`${gallery.open}: ${picture.caption || `${album.title[language]} ${index + 1}`}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                  <img src={picture.src} alt="" loading="lazy" decoding="async" />
+                </button>
+                {picture.caption && <p>{picture.caption}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Shell>
   );
 }

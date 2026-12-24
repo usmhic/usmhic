@@ -2,18 +2,19 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUp, BriefcaseBusiness, Languages, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 import { useTheme } from "@/lib/theme";
-import { mona } from "@/lib/font";
-import { galleryCopy } from "@/content/gallery";
+import { localPath } from "@/lib/site";
+import { languages } from "@/content/site";
+import { HoldButton } from "./Hold";
 
 /** The sections of the home page, in order. */
 const sections = [
   ["open-source", "openSource"],
   ["research", "research"],
-  ["company", "company"],
+  ["career", "career"],
 ] as const;
 
 /** The id of the section in the middle of the screen. */
@@ -39,11 +40,85 @@ function useActiveSection(enabled: boolean) {
   return active;
 }
 
+/** The page's address without its language, such as `/gallery/`. */
+function usePage() {
+  const path = usePathname() ?? "/";
+  const page = path.replace(/^\/(fr|es|ar)(?=\/|$)/, "").replace(/\/?$/, "/");
+  return page.startsWith("/") ? page : `/${page}`;
+}
+
+/** The same page in the other languages. */
+function LanguageLinks() {
+  const { language } = useLanguage();
+  const page = usePage();
+  return languages.map(({ code, name, dir }) => (
+    <Link
+      key={code}
+      href={localPath(code, page)}
+      prefetch={false}
+      lang={code}
+      dir={dir}
+      hrefLang={code}
+      aria-current={code === language ? "true" : undefined}
+    >
+      {name}
+    </Link>
+  ));
+}
+
+function LanguagePicker() {
+  const { content } = useLanguage();
+  const picker = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (event: Event) => {
+      const el = picker.current;
+      if (!el?.open) return;
+      if (event instanceof KeyboardEvent) {
+        if (event.key !== "Escape") return;
+        el.querySelector("summary")?.focus();
+      } else if (el.contains(event.target as Node)) return;
+      el.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, []);
+  return (
+    <details className="language-picker" ref={picker}>
+      <summary aria-label={content.nav.language}>
+        <Languages size={18} />
+      </summary>
+      <div>
+        <LanguageLinks />
+      </div>
+    </details>
+  );
+}
+
+/** The way to the other side, and back. */
+function GalleryButton({ onGallery }: { onGallery: boolean }) {
+  const { content, to } = useLanguage();
+  const router = useRouter();
+  const target = to(onGallery ? "/" : "/gallery/");
+  useEffect(() => router.prefetch(target), [router, target]);
+  const text = onGallery ? content.gallery.backHome : content.nav.gallery;
+  const Icon = onGallery ? BriefcaseBusiness : Sparkles;
+  return (
+    <HoldButton className="gallery-button" label={text} onHold={() => router.push(target)} flood>
+      <Icon size={18} aria-hidden="true" />
+      <span className="gallery-label">{text}</span>
+    </HoldButton>
+  );
+}
+
 function Nav() {
-  const { language, content, toggleLanguage } = useLanguage();
+  const { content, to } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const onGallery = usePathname()?.startsWith("/gallery") ?? false;
-  const active = useActiveSection(!onGallery);
+  const page = usePage();
+  const active = useActiveSection(page === "/");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const { nav } = content;
@@ -70,28 +145,25 @@ function Nav() {
 
   return (
     <header className="portfolio-nav" data-open={open || undefined}>
-      <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
+      <Link className="wordmark" href={to("/")} onClick={() => setOpen(false)}>
         Oussama Hichou
       </Link>
       <nav id="site-menu" aria-label={nav.label} onClick={() => setOpen(false)}>
         {sections.map(([id, key]) => (
-          <Link key={id} href={`/#${id}`} className={active === id ? "is-active" : undefined}>
+          <Link key={id} href={to(`/#${id}`)} className={active === id ? "is-active" : undefined}>
             {nav[key]}
           </Link>
         ))}
-        <Link href="/gallery" aria-current={onGallery ? "page" : undefined}>
-          {galleryCopy[language].navLabel}
+        <Link href={to("/#contact")}>{nav.contact}</Link>
+        <Link href={to("/card/")} aria-current={page === "/card/" ? "page" : undefined}>
+          {nav.card}
         </Link>
-        <Link href="/#contact">{nav.contact}</Link>
+        <div className="menu-languages">
+          <LanguageLinks />
+        </div>
       </nav>
       <div className="nav-settings">
-        <button
-          onClick={toggleLanguage}
-          aria-label={nav.switchToLanguage}
-          lang={language === "fr" ? "en" : "fr"}
-        >
-          {language === "fr" ? "EN" : "FR"}
-        </button>
+        <LanguagePicker />
         <button
           onClick={toggleTheme}
           aria-label={theme === "dark" ? nav.switchToLight : nav.switchToDark}
@@ -99,6 +171,7 @@ function Nav() {
         >
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
+        <GalleryButton onGallery={page === "/gallery/"} />
         <button
           ref={button}
           className="menu-button"
@@ -125,9 +198,9 @@ export function Shell({
   /** Dialogs and other parts that do not belong in `main`. */
   outside?: ReactNode;
 }) {
-  const { content } = useLanguage();
+  const { content, to } = useLanguage();
   return (
-    <div className={`portfolio ${mona.variable} ${className}`} id="top">
+    <div className={`portfolio ${className}`} id="top">
       <a className="skip-link" href="#main">
         {content.nav.skip}
       </a>
@@ -141,6 +214,8 @@ export function Shell({
         </p>
         <div>
           <span>© {new Date().getFullYear()} Oussama Hichou</span>
+          <Link href={to("/gallery/")}>{content.nav.gallery}</Link>
+          <Link href={to("/card/")}>{content.nav.card}</Link>
           <a href="#top">
             {content.nav.top}
             <ArrowUp size={16} />
