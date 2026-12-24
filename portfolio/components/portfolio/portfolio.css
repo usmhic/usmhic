@@ -647,19 +647,20 @@ body:has(.portfolio) {
   }
 }
 /* A wide panel puts the words beside the screens. */
+/* Only the full-width card puts its text beside the picture. */
 @container project (min-width: 800px) {
-  .project-text {
+  .span-12 .project-text {
     width: 40%;
     padding-block: clamp(32px, 5cqi, 64px);
   }
-  .project-screens {
+  .span-12 .project-screens {
     position: absolute;
     inset-block: clamp(32px, 5cqi, 64px) 0;
     inset-inline: 42% 0;
     margin: 0;
     padding: 0;
   }
-  .project-screens .screen {
+  .span-12 .project-screens .screen {
     height: 100%;
     aspect-ratio: auto;
   }
@@ -836,7 +837,7 @@ body:has(.portfolio) {
   color: var(--pf-ink);
 }
 
-/* ── Arabic: read from the right, titles in Ruqaa, text in Naskh ─────────── */
+/* ── Arabic: read from the right, titles in Maghribi, text in Naskh ──────── */
 [dir='rtl'] .flip {
   scale: -1 1;
 }
@@ -847,21 +848,38 @@ body:has(.portfolio) {
 [lang='ar'] .portfolio :is(h1, h2, h3, .motto, .about, .wordmark, .companies a) {
   letter-spacing: 0;
 }
-[lang='ar'] .portfolio :is(h1, h2, .awards h3, .mentions h3, .motto) {
-  font-family: var(--font-mona), var(--font-ruqaa), serif;
-  font-weight: 700;
-  line-height: 1.4;
+[lang='ar']
+  .portfolio
+  :is(h1, h2, .awards h3, .mentions h3, .motto, .about, .other-side > div > p, .albums strong) {
+  font-family: var(--font-mona), var(--font-maghribi), serif;
+}
+/* The font has one thin weight: a hairline outline gives titles their colour. */
+[lang='ar'] .portfolio :is(h1, h2, .awards h3, .mentions h3, .motto, .albums strong) {
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-text-stroke: 0.014em currentColor;
+}
+[lang='ar'] .portfolio :is(.awards h3, .mentions h3) {
+  font-size: 1.6rem;
+}
+[lang='ar'] .portfolio .albums strong {
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+}
+[lang='ar'] .portfolio .other-side > div > p {
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+}
+[lang='ar'] .portfolio .other-side .follow h2 {
+  font-family: var(--font-naskh), serif;
+  font-weight: 600;
+  -webkit-text-stroke: 0;
 }
 [lang='ar'] .hero h1 {
-  font-size: clamp(2.6rem, 7.6vw, 7.4rem);
+  font-size: clamp(2.6rem, 8.4vw, 8.6rem);
+  text-wrap: balance;
 }
 [lang='ar'] .about {
   max-width: 48ch;
   line-height: 1.75;
-}
-[lang='ar'] .portfolio .card-front h1 {
-  font-family: var(--font-mona), sans-serif;
-  line-height: 0.94;
 }
 
 @media (max-width: 479px) {

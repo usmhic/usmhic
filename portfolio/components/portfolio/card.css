@@ -130,8 +130,9 @@
   color: #fff;
 }
 [lang='ar'] .portfolio .digital-card h1 {
-  font-family: var(--font-mona), sans-serif;
+  font-weight: 780;
   line-height: 0.98;
+  -webkit-text-stroke: 0;
 }
 
 /* Wide: who on one side, where to find them on the other. */

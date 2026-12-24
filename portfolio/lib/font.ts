@@ -1,4 +1,5 @@
-import { Aref_Ruqaa, Mona_Sans, Noto_Naskh_Arabic } from "next/font/google";
+import { Mona_Sans, Noto_Naskh_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 
 /** GitHub's typeface: the page follows a GitHub README, so it speaks in its voice. */
 export const mona = Mona_Sans({
@@ -9,11 +10,11 @@ export const mona = Mona_Sans({
   adjustFontFallback: false,
 });
 
-/** Arabic is written by hand for the titles (Ruqaa) and set in Naskh for reading. */
-export const ruqaa = Aref_Ruqaa({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-ruqaa",
+/** Arabic titles are in Maghribi, the hand of Morocco and al-Andalus; small text is in Naskh. */
+export const maghribi = localFont({
+  src: "./fonts/bouazzi-maghribi/BouazziMaghribi-Regular.woff2",
+  weight: "400",
+  variable: "--font-maghribi",
   adjustFontFallback: false,
   preload: false,
 });

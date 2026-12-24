@@ -7,7 +7,9 @@ project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Arabic, in a literary voice and right to left, and Spanish. Each language has its own address,
+- Fixed project pictures covering the top of the home page on screens wider than about 1500 px.
+- Arabic, in a literary voice and right to left, with titles in a Maghribi-Andalusi hand, and
+  Spanish. Each language has its own address,
   so search engines can list them: `/`, `/fr/`, `/es/` and `/ar/`.
 - A digital card at `/card/`: one screen with quick links and a QR code. A press and hold
   shows the email and a contact file.

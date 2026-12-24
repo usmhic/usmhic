@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LanguageProvider } from "@/lib/language";
 import { ThemeProvider } from "@/lib/theme";
-import { mona, naskh, ruqaa } from "@/lib/font";
+import { maghribi, mona, naskh } from "@/lib/font";
 import { languages, type Language } from "@/content/site";
 import "@/app/global.css";
 import "./portfolio.css";
@@ -11,7 +11,7 @@ const theme = `try{if(localStorage.getItem("osas-theme")==="dark"){const r=docum
 
 export function Document({ language, children }: { language: Language; children: ReactNode }) {
   const { dir } = languages.find((l) => l.code === language)!;
-  const arabic = language === "ar" ? `${ruqaa.variable} ${naskh.variable}` : "";
+  const arabic = language === "ar" ? `${maghribi.variable} ${naskh.variable}` : "";
   return (
     <html
       lang={language}
