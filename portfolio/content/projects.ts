@@ -84,7 +84,7 @@ export const openSource: Project[] = [
     color: '#1c665e',
     ink: 'light',
     tools: ['Go', 'Docker'],
-    license: 'MIT',
+    license: 'AGPL-3.0',
     links: [
       { label: 'site', url: 'https://usmhic.github.io/localm/' },
       { label: 'docs', url: 'https://usmhic.github.io/localm/docs/' },
@@ -111,7 +111,7 @@ export const openSource: Project[] = [
     color: '#4522b8',
     ink: 'light',
     tools: ['TypeScript', 'React', 'Vite', 'PostgreSQL'],
-    license: 'MIT',
+    license: 'AGPL-3.0',
     links: [
       { label: 'site', url: 'https://usmhic.github.io/skadoosh/' },
       { label: 'source', url: 'https://github.com/usmhic/skadoosh' },
@@ -137,7 +137,7 @@ export const openSource: Project[] = [
     color: '#ff7a2f',
     ink: 'dark',
     tools: ['Java', 'Spring', 'Next.js', 'React', 'PostgreSQL'],
-    license: 'MIT',
+    license: 'AGPL-3.0',
     status: 'building',
     links: [
       { label: 'site', url: 'https://usmhic.github.io/freesolo/' },
@@ -164,7 +164,7 @@ export const openSource: Project[] = [
     color: '#0b6440',
     ink: 'light',
     tools: ['Go', 'TypeScript', 'PostgreSQL', 'Docker'],
-    license: 'MIT',
+    license: 'AGPL-3.0',
     links: [
       { label: 'site', url: 'https://usmhic.github.io/moulballon/' },
       { label: 'source', url: 'https://github.com/usmhic/moulballon' },
@@ -216,7 +216,7 @@ export const openSource: Project[] = [
     color: '#9c1f42',
     ink: 'light',
     tools: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Docker'],
-    license: 'MIT',
+    license: 'AGPL-3.0',
     links: [
       { label: 'site', url: 'https://usmhic.github.io/lbeldi/' },
       { label: 'source', url: 'https://github.com/usmhic/lbeldi' },
